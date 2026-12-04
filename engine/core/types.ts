@@ -1,0 +1,99 @@
+import type React from 'react';
+import type {Ctx} from './pixel/draw';
+import type {Age, OutfitId} from './sprites/uto';
+
+export type Camera = {x: number; y: number; s: number};
+export type CameraSpec = Camera | {from: Camera; to: Camera; ease?: 'linear' | 'inOut' | 'out'; start?: number; end?: number};
+
+export type ActorSpec = {
+  id: string;
+  /** world coordinates: x = centre, y = feet */
+  x: number;
+  y: number;
+  outfit: OutfitId;
+  skin: number;
+  age: Exclude<Age, 'baby'>;
+  /** 'full' = Uto-size rig (12x18), 'mini' = background villager (8x12) */
+  rig?: 'full' | 'mini';
+  anim?: 'idle' | 'walk';
+  flip?: boolean;
+  longHair?: boolean;
+  /** Uto (the mascot: orange scarf, marker, glow) */
+  mascot?: boolean;
+  holdBaby?: boolean;
+  kid?: boolean;
+  /** integer pixel zoom of the rig (Uto's hero shots use 2) */
+  scale?: number;
+  bride?: boolean;
+  tag?: string;
+  tagRow?: number;
+  walk?: {to: number; start: number; end: number};
+  phase?: number;
+  /** held tool drawn next to the actor */
+  prop?: 'hoe' | 'suitcase';
+};
+
+export type Word = {w: string; start: number; end: number};
+export type CaptionChunk = {words: Word[]; start: number; end: number; hl?: string[]};
+
+export type UiSpec =
+  | {type: 'pressFlash'; at: number; dur: number}
+  | {type: 'levelCard'; at: number; dur: number; world?: string; title: string}
+  | {type: 'fact'; at: number; label: string; dur?: number}
+  | {type: 'checkpoint'; at: number; dur: number; label: string; clock?: boolean}
+  | {type: 'choice'; at: number; dur: number; options: string[]; correct: number; revealAt: number}
+  | {type: 'keyword'; at: number; dur: number; text: string}
+  | {type: 'tags'; at: number}
+  | {type: 'endCard'; at: number; logoAt: number; continueAt: number};
+
+export type Env = {f: number; sec: number; lt: number; beat: Beat; cam: Camera; glow: boolean};
+export type SfxName = 'start' | 'fact' | 'checkpoint' | 'pop' | 'select' | 'ship';
+export type SceneSpan = {what: string; start: number; end: number};
+
+/**
+ * A scene = how a beat is drawn + what the engine must know about it.
+ * Factories (`islandScene()`, `mapScene({...})`) live in the episode or in the theme scene kit.
+ */
+export type Scene = {
+  id: string;
+  /** draws the whole pixel canvas (180x320 grid) */
+  draw: (ctx: Ctx, e: Env) => void;
+  /** scripted animations (absolute seconds), checked against the end of the beat by `npm run check` */
+  spans?: (b: Beat) => SceneSpan[];
+  /** extra scene-internal cuts (absolute seconds) that get a pixel dissolve */
+  cuts?: (b: Beat) => number[];
+  /** sound effects triggered by the scene (absolute seconds) */
+  sfx?: (b: Beat) => {at: number; name: SfxName}[];
+  /** DOM overlay drawn above the canvas (1080x1920 space) */
+  overlay?: React.FC<{beat: Beat; sec: number}>;
+};
+
+export type Beat = {
+  id: string;
+  start: number;
+  end: number;
+  scene: Scene;
+  /** pixel dissolve at the start of the beat (default true; never on the first beat) */
+  dissolve?: boolean;
+  camera?: CameraSpec;
+  actors?: ActorSpec[];
+  ui: UiSpec[];
+  /** words with real timings (from faster-whisper alignment) */
+  words: Word[];
+  /** words highlighted in accent colour (lowercase, no punctuation) */
+  hl: string[];
+  sepia?: boolean;
+};
+
+export type EpisodeData = {
+  id: string;
+  title: string;
+  /** theme id (see engine/themes) */
+  theme: string;
+  /** path given to staticFile() */
+  voice: string;
+  durationSec: number;
+  hud: {level: string; total: number; showFrom: number};
+  beats: Beat[];
+  audio: {musicDb: number; sfxDb: number};
+};

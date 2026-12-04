@@ -3,12 +3,32 @@
 Chaîne de reels / TikTok / Shorts d'anecdotes (histoire, cinéma, culture G, géographie…) en pixel art,
 habillée comme un jeu rétro : chaque vidéo est un niveau, Uto est la mascotte.
 
-- [PLAN.md](PLAN.md) : plan, décisions, DA, chaîne de production
-- [da/habillage.md](da/habillage.md) : l'univers « partie de jeu »
-- [guide-sujets.md](guide-sujets.md) et [script/_brief-modele.md](script/_brief-modele.md) : préparer un sujet
-- [script/episode-01.md](script/episode-01.md) : épisode 1 (Tristan da Cunha), script et fact-check
-- [moteur/](moteur/) : projet Remotion (rendu vidéo), voir [moteur/README.md](moteur/README.md)
-- `audio/` : voix (Gemini TTS Charon), musique et SFX 8-bit générés
-- `rendu/` : exports (dernière version : `rendu/episode-01-v4.mp4`)
+Les règles du projet (DA, 3 couches de code, commandes) sont dans [CLAUDE.md](CLAUDE.md). Le plan et la DA sont dans [docs/](docs/).
 
-La vidéo de référence analysée dans [reference/analyse.md](reference/analyse.md) n'est pas versionnée (contenu tiers).
+## Commandes
+
+Depuis la racine, après `npm install` (et un `tools/.venv` avec `faster-whisper` pour l'alignement).
+
+| Commande | Rôle |
+|---|---|
+| `npm run new -- <slug>` | crée `episodes/<slug>/` depuis le modèle |
+| `npm run tts -- <slug> [--takes 3]` | prises TTS (`OPENROUTER_API_KEY` dans l'environnement ou `.env`) |
+| `npm run align -- <slug> <prise>` | atempo, Whisper, `voix/words.json`, `video/timeline.json` |
+| `npm run studio` | prévisualisation de tous les épisodes |
+| `npm run still -- <slug> <frame>` | image fixe dans `out/<slug>/` |
+| `npm run render -- <slug>` | `out/<slug>/<slug>_vNN.mp4` (après `check`) |
+| `npm run check` | typecheck, frontières d'import, palette, zones, timing de tous les épisodes |
+
+Un nouvel épisode est détecté automatiquement (`tools/sync-assets.mjs`) : aucune modification de `engine/`.
+
+## Structure
+
+```
+engine/core/        commun à toutes les vidéos (pixel, UI de jeu, Uto, rendu, timing, audio)
+engine/themes/<monde>/   thème, palette et kit de scènes d'un monde
+engine/entry/       point d'entrée Remotion (Root, FontTest)
+episodes/<slug>/    brief, script, voix/, video/ (index.ts, scenes/, timeline.json)
+assets/             musiques (par monde) et SFX
+tools/              scripts (tts, align, check, render, still, new, sync-assets)
+docs/  lab/  out/   documentation, explorations, rendus (out/ non versionné)
+```

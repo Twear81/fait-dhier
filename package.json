@@ -1,0 +1,24 @@
+{
+  "name": "fait-dhier",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "new": "node tools/new.mjs",
+    "tts": "tools/.venv/bin/python tools/tts.py",
+    "align": "node tools/align.mjs",
+    "sync": "node tools/sync-assets.mjs",
+    "studio": "node tools/sync-assets.mjs && remotion studio engine/entry/index.ts",
+    "still": "node tools/still.mjs",
+    "render": "node tools/render.mjs",
+    "check": "node tools/check.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "@types/react": "^19.3.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548",
+    "typescript": "^7.0.2"
+  }
+}

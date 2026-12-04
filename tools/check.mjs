@@ -1,0 +1,119 @@
+// npm run check : sync, typecheck, import boundaries, palette, layout, timing of ALL episodes. Exit code 1 on failure.
+import {execFileSync, spawnSync} from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const bin = (n) => path.join(root, 'node_modules/.bin', n);
+let failed = 0;
+const step = (name, fn) => {
+  const errs = fn();
+  if (errs.length) {
+    failed++;
+    console.log(`FAIL ${name}`);
+    errs.slice(0, 40).forEach((e) => console.log('  ' + e));
+    if (errs.length > 40) console.log(`  ... ${errs.length - 40} more`);
+  } else console.log(`ok   ${name}`);
+};
+const run = (cmd, args) => {
+  const r = spawnSync(cmd, args, {cwd: root, encoding: 'utf8'});
+  return {code: r.status, out: (r.stdout || '') + (r.stderr || '')};
+};
+const walk = (dir, exts, out = []) => {
+  if (!fs.existsSync(dir)) return out;
+  for (const e of fs.readdirSync(dir, {withFileTypes: true})) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) {
+      if (e.name === 'generated' || e.name === 'node_modules') continue;
+      walk(p, exts, out);
+    } else if (exts.some((x) => e.name.endsWith(x))) out.push(p);
+  }
+  return out;
+};
+const rel = (p) => path.relative(root, p);
+const codeFiles = [...walk(path.join(root, 'engine'), ['.ts', '.tsx']), ...walk(path.join(root, 'episodes'), ['.ts', '.tsx'])];
+
+execFileSync('node', [path.join(root, 'tools/sync-assets.mjs')], {cwd: root, stdio: 'ignore'});
+
+// 1. typecheck
+step('tsc', () => {
+  const r = run(bin('tsc'), ['--noEmit', '-p', '.']);
+  return r.code ? r.out.split('\n').filter(Boolean) : [];
+});
+
+// 2. import boundaries: core -> nothing else; themes -> core/themes only (never episodes); episodes -> core + own theme (never another episode)
+step('import boundaries', () => {
+  const errs = [];
+  const re = /(?:from|import)\s*\(?\s*['"](\.[^'"]*)['"]/g;
+  for (const f of codeFiles) {
+    const r = rel(f).split(path.sep);
+    const layer = r[0] === 'engine' ? (r[1] === 'core' ? 'core' : r[1] === 'themes' ? 'themes' : 'other') : 'episode';
+    if (layer === 'other') continue;
+    const src = fs.readFileSync(f, 'utf8');
+    src.split('\n').forEach((line, i) => {
+      for (const m of line.matchAll(re)) {
+        const target = rel(path.resolve(path.dirname(f), m[1])).split(path.sep);
+        const inTheme = target[0] === 'engine' && target[1] === 'themes';
+        const inEpisodes = target[0] === 'episodes';
+        const where = `${rel(f)}:${i + 1}`;
+        if (layer === 'core' && (inTheme || inEpisodes)) errs.push(`${where} core must not import ${m[1]}`);
+        if (layer === 'themes' && inEpisodes) errs.push(`${where} a theme must not import ${m[1]}`);
+        if (layer === 'themes' && inTheme && target[2] !== r[2] && r[2] !== 'index.ts' && target[2] !== 'index.ts') errs.push(`${where} a theme must not import another theme (${m[1]})`);
+        if (layer === 'episode' && inEpisodes && target[1] !== r[1]) errs.push(`${where} an episode must not import another episode (${m[1]})`);
+        if (layer === 'episode' && inTheme) {
+          const theme = fs.readFileSync(path.join(root, 'episodes', r[1], 'video/index.ts'), 'utf8').match(/theme:\s*['"]([^'"]+)['"]/)?.[1];
+          if (theme && target[2] !== theme) errs.push(`${where} episode of theme "${theme}" imports theme "${target[2]}"`);
+        }
+      }
+    });
+  }
+  return errs;
+});
+
+// 3. palette: no hex literal outside palette files
+step('palette (no hex outside palette.ts)', () => {
+  const errs = [];
+  for (const f of codeFiles) {
+    if (path.basename(f) === 'palette.ts') continue;
+    fs.readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
+      const code = line.replace(/\/\/.*$/, '');
+      const m = code.match(/#[0-9a-fA-F]{8}\b|#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/);
+      if (m) errs.push(`${rel(f)}:${i + 1} hex literal ${m[0]}`);
+    });
+  }
+  return errs;
+});
+
+// 4. layout: zones consistent, symmetric margins
+step('layout (zones)', () => {
+  const src = fs.readFileSync(path.join(root, 'engine/core/layout.ts'), 'utf8');
+  const num = (re) => Number(re.exec(src)?.[1]);
+  const CANVAS_W = 1080;
+  const z = (n) => ({y: num(new RegExp(`${n}:\\s*\\{y:\\s*(\\d+)`)), h: num(new RegExp(`${n}:\\s*\\{y:\\s*\\d+,\\s*h:\\s*(\\d+)`))});
+  const hud = z('hud'), banner = z('banner'), action = z('action'), caption = z('caption');
+  const margin = num(/MARGIN\s*=\s*(\d+)/), cw = CANVAS_W - 2 * margin;
+  const cx = /CX\s*=\s*CANVAS\.w\s*\/\s*2/.test(src) ? CANVAS_W / 2 : NaN;
+  const errs = [];
+  if (hud.y + hud.h > banner.y) errs.push('HUD overlaps the banner');
+  if (banner.y + banner.h > action.y) errs.push('banner overlaps the action zone');
+  if (action.y + action.h > caption.y) errs.push('action zone overlaps the captions');
+  if (caption.y + caption.h > 1920 * 0.76 + 1) errs.push('captions go below 76 % of the height');
+  if (margin * 2 + cw !== 1080) errs.push(`margins not symmetric: 2x${margin} + ${cw} != 1080`);
+  if (cx !== 540) errs.push(`CX is ${cx}, expected 540`);
+  return errs;
+});
+
+// 5. timing of every episode (esbuild bundle of tools/check-timing.ts)
+step('timing (all episodes)', () => {
+  const out = path.join(root, 'out/.check-timing.cjs');
+  fs.mkdirSync(path.dirname(out), {recursive: true});
+  const b = run(bin('esbuild'), ['tools/check-timing.ts', '--bundle', '--platform=node', '--format=cjs', '--jsx=automatic', '--loader:.json=json', '--log-level=error', `--outfile=${out}`]);
+  if (b.code) return b.out.split('\n').filter(Boolean);
+  const r = run('node', [out]);
+  console.log(r.out.trim().split('\n').map((l) => '       ' + l).join('\n'));
+  return r.code ? ['timing violations (see above)'] : [];
+});
+
+console.log(failed ? `\ncheck: ${failed} step(s) failed` : '\ncheck: all good');
+process.exit(failed ? 1 : 0);

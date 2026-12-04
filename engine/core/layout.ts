@@ -1,0 +1,15 @@
+/** Layout constants of the 1080x1920 frame (see CLAUDE.md: zones and margins). */
+export const U = 8; // one logical pixel in final resolution (135x240 grid x8)
+export const CANVAS = {w: 1080, h: 1920};
+/** Strict vertical layout (px on 1080x1920). */
+export const ZONE = {
+  hud: {y: 64, h: 96},
+  banner: {y: 192, h: 232}, // 10-22 %
+  action: {y: 440, h: 752}, // 23-62 %
+  caption: {y: 1232, h: 224}, // 64-76 %
+};
+/** Symmetric horizontal margins: 96 px each side (grid-snapped). */
+export const MARGIN = 96;
+export const CONTENT_W = CANVAS.w - MARGIN * 2; // 888
+export const CX = CANVAS.w / 2;
+

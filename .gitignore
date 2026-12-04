@@ -3,8 +3,9 @@ node_modules/
 .venv/
 __pycache__/
 
-# Copies générées par `npm run sync`
-moteur/public/audio/
+# Copies et fichiers générés par `npm run sync` (tools/sync-assets.mjs)
+public/
+engine/generated/
 
 # Contenu tiers (vidéo de référence) : à garder en local uniquement
 docs/reference/ref.mp4

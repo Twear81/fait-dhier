@@ -1,900 +1,990 @@
 {
- "duration": 60.5421875,
+ "duration": 60.5081875,
  "words": [
   {
    "w": "Tu",
    "start": 0.0,
-   "end": 0.38
+   "end": 0.34
   },
   {
    "w": "viens",
-   "start": 0.38,
-   "end": 0.62
+   "start": 0.34,
+   "end": 0.54
   },
   {
    "w": "de",
-   "start": 0.62,
-   "end": 0.74
+   "start": 0.54,
+   "end": 0.66
   },
   {
    "w": "naître",
-   "start": 0.74,
-   "end": 1.0
+   "start": 0.66,
+   "end": 0.92
   },
   {
    "w": "sur",
-   "start": 1.0,
-   "end": 1.52
+   "start": 0.92,
+   "end": 1.54
   },
   {
    "w": "l",
-   "start": 1.52,
-   "end": 1.72
+   "start": 1.54,
+   "end": 1.7
   },
   {
    "w": "'île",
-   "start": 1.72,
-   "end": 1.82
+   "start": 1.7,
+   "end": 1.86
   },
   {
    "w": "habitée",
-   "start": 1.82,
-   "end": 2.18
+   "start": 1.86,
+   "end": 2.46
   },
   {
    "w": "la",
-   "start": 2.18,
-   "end": 2.44
+   "start": 2.46,
+   "end": 2.68
   },
   {
    "w": "plus",
-   "start": 2.44,
+   "start": 2.68,
    "end": 2.9
   },
   {
    "w": "isolée",
    "start": 2.9,
-   "end": 3.38
+   "end": 3.52
   },
   {
    "w": "du",
-   "start": 3.38,
-   "end": 3.46
-  },
-  {
-   "w": "monde.",
-   "start": 3.46,
+   "start": 3.52,
    "end": 3.66
   },
   {
+   "w": "monde.",
+   "start": 3.66,
+   "end": 3.94
+  },
+  {
    "w": "Bienvenue",
-   "start": 4.42,
-   "end": 4.98
+   "start": 4.78,
+   "end": 5.22
   },
   {
    "w": "à",
-   "start": 4.98,
-   "end": 5.44
+   "start": 5.22,
+   "end": 5.78
   },
   {
    "w": "Tristan",
-   "start": 5.44,
-   "end": 5.94
+   "start": 5.78,
+   "end": 6.1
   },
   {
-   "w": "d",
-   "start": 5.94,
-   "end": 6.06
+   "w": "de",
+   "start": 6.1,
+   "end": 6.2
   },
   {
-   "w": "'Acunia.",
-   "start": 6.06,
-   "end": 6.38
+   "w": "Cunha.",
+   "start": 6.2,
+   "end": 6.5
   },
   {
    "w": "240",
-   "start": 7.06,
-   "end": 7.52
+   "start": 7.2,
+   "end": 7.72
   },
   {
    "w": "habitants,",
-   "start": 7.52,
-   "end": 8.12
+   "start": 7.72,
+   "end": 8.24
   },
   {
    "w": "un",
    "start": 8.36,
-   "end": 8.8
+   "end": 8.52
   },
   {
    "w": "seul",
-   "start": 8.8,
-   "end": 8.98
+   "start": 8.52,
+   "end": 8.72
   },
   {
    "w": "village.",
-   "start": 8.98,
-   "end": 9.32
+   "start": 8.72,
+   "end": 9.06
   },
   {
    "w": "Tu",
-   "start": 9.74,
-   "end": 10.22
+   "start": 9.46,
+   "end": 9.86
   },
   {
    "w": "t",
-   "start": 10.22,
-   "end": 10.32
+   "start": 9.86,
+   "end": 9.96
   },
   {
    "w": "'appelles",
-   "start": 10.32,
-   "end": 10.56
+   "start": 9.96,
+   "end": 10.2
   },
   {
-   "w": "Hugo",
-   "start": 10.56,
-   "end": 10.96
+   "w": "Otto",
+   "start": 10.2,
+   "end": 10.74
   },
   {
    "w": "Glass.",
-   "start": 10.96,
-   "end": 11.28
+   "start": 10.74,
+   "end": 11.14
   },
   {
    "w": "Normal,",
-   "start": 11.96,
-   "end": 12.34
+   "start": 11.68,
+   "end": 12.04
   },
   {
-   "w": "ici",
-   "start": 12.66,
-   "end": 12.9
+   "w": "ici,",
+   "start": 12.5,
+   "end": 12.76
+  },
+  {
+   "w": "il",
+   "start": 12.9,
+   "end": 13.08
   },
   {
    "w": "n",
-   "start": 12.9,
-   "end": 13.04
+   "start": 13.08,
+   "end": 13.14
   },
   {
-   "w": "'existent",
-   "start": 13.04,
-   "end": 13.34
+   "w": "'existe",
+   "start": 13.14,
+   "end": 13.4
   },
   {
    "w": "que",
-   "start": 13.34,
-   "end": 13.48
+   "start": 13.4,
+   "end": 13.54
   },
   {
    "w": "7",
-   "start": 13.48,
-   "end": 13.76
+   "start": 13.54,
+   "end": 13.78
   },
   {
    "w": "noms",
-   "start": 13.76,
+   "start": 13.78,
    "end": 13.94
   },
   {
    "w": "de",
    "start": 13.94,
-   "end": 14.0
+   "end": 14.02
   },
   {
    "w": "famille.",
-   "start": 14.0,
+   "start": 14.02,
    "end": 14.26
   },
   {
    "w": "Tes",
    "start": 14.82,
-   "end": 15.18
+   "end": 15.14
   },
   {
    "w": "plus",
-   "start": 15.18,
-   "end": 15.34
+   "start": 15.14,
+   "end": 15.28
   },
   {
    "w": "proches",
-   "start": 15.34,
-   "end": 15.54
+   "start": 15.28,
+   "end": 15.46
   },
   {
    "w": "voisins,",
-   "start": 15.54,
-   "end": 15.82
+   "start": 15.46,
+   "end": 15.72
   },
   {
    "w": "à",
-   "start": 16.16,
-   "end": 16.58
+   "start": 16.0,
+   "end": 16.18
   },
   {
    "w": "plus",
-   "start": 16.58,
-   "end": 16.72
+   "start": 16.18,
+   "end": 16.38
   },
   {
    "w": "de",
-   "start": 16.72,
-   "end": 16.88
+   "start": 16.38,
+   "end": 16.54
   },
   {
    "w": "2400",
-   "start": 16.88,
-   "end": 17.52
+   "start": 16.54,
+   "end": 17.3
   },
   {
-   "w": "km.",
-   "start": 17.52,
-   "end": 17.8
+   "w": "kilomètres.",
+   "start": 17.3,
+   "end": 17.72
   },
   {
    "w": "Pas",
-   "start": 18.62,
-   "end": 18.8
+   "start": 18.5,
+   "end": 18.64
   },
   {
    "w": "d",
-   "start": 18.8,
-   "end": 18.86
+   "start": 18.64,
+   "end": 18.72
   },
   {
    "w": "'aéroport,",
-   "start": 18.86,
-   "end": 19.3
+   "start": 18.72,
+   "end": 19.1
   },
   {
    "w": "6",
-   "start": 19.72,
-   "end": 20.06
+   "start": 19.6,
+   "end": 19.86
   },
   {
    "w": "jours",
-   "start": 20.06,
-   "end": 20.26
+   "start": 19.86,
+   "end": 20.02
   },
   {
    "w": "de",
-   "start": 20.26,
-   "end": 20.38
+   "start": 20.02,
+   "end": 20.12
   },
   {
    "w": "bateau",
-   "start": 20.38,
-   "end": 20.62
+   "start": 20.12,
+   "end": 20.32
   },
   {
    "w": "depuis",
-   "start": 20.62,
-   "end": 20.76
+   "start": 20.32,
+   "end": 20.46
   },
   {
    "w": "le",
-   "start": 20.76,
-   "end": 20.9
+   "start": 20.46,
+   "end": 20.58
   },
   {
    "w": "Cap.",
-   "start": 20.9,
-   "end": 21.0
+   "start": 20.58,
+   "end": 20.7
   },
   {
    "w": "Ton",
-   "start": 21.64,
-   "end": 21.92
+   "start": 21.18,
+   "end": 21.58
   },
   {
    "w": "code",
-   "start": 21.92,
-   "end": 22.08
+   "start": 21.58,
+   "end": 21.72
   },
   {
    "w": "postal,",
-   "start": 22.08,
-   "end": 22.48
+   "start": 21.72,
+   "end": 22.06
   },
   {
-   "w": "TDCU1ZZ,",
-   "start": 22.9,
+   "w": "T",
+   "start": 22.56,
+   "end": 22.68
+  },
+  {
+   "w": "-D",
+   "start": 22.68,
+   "end": 23.0
+  },
+  {
+   "w": "-C",
+   "start": 23.0,
+   "end": 23.38
+  },
+  {
+   "w": "-U",
+   "start": 23.38,
+   "end": 23.7
+  },
+  {
+   "w": "-1",
+   "start": 23.7,
+   "end": 23.96
+  },
+  {
+   "w": "-Z",
+   "start": 23.96,
    "end": 24.18
+  },
+  {
+   "w": "-Z,",
+   "start": 24.18,
+   "end": 24.38
   },
   {
    "w": "a",
    "start": 24.56,
-   "end": 24.84
+   "end": 24.86
   },
   {
    "w": "été",
-   "start": 24.84,
+   "start": 24.86,
    "end": 24.98
   },
   {
    "w": "créé",
    "start": 24.98,
-   "end": 25.28
+   "end": 25.22
   },
   {
    "w": "juste",
-   "start": 25.28,
-   "end": 25.58
+   "start": 25.22,
+   "end": 25.64
   },
   {
    "w": "pour",
-   "start": 25.58,
-   "end": 25.8
+   "start": 25.64,
+   "end": 25.82
   },
   {
    "w": "commander",
-   "start": 25.8,
-   "end": 26.14
+   "start": 25.82,
+   "end": 26.1
   },
   {
    "w": "sur",
-   "start": 26.14,
-   "end": 26.38
+   "start": 26.1,
+   "end": 26.3
   },
   {
    "w": "Internet.",
-   "start": 26.38,
-   "end": 26.68
+   "start": 26.3,
+   "end": 26.58
   },
   {
    "w": "Le",
-   "start": 26.96,
-   "end": 27.52
+   "start": 26.88,
+   "end": 27.26
   },
   {
    "w": "colis,",
-   "start": 27.52,
-   "end": 27.76
+   "start": 27.26,
+   "end": 27.46
   },
   {
    "w": "lui,",
-   "start": 27.84,
-   "end": 27.94
+   "start": 27.5,
+   "end": 27.6
   },
   {
    "w": "met",
-   "start": 28.4,
-   "end": 28.56
+   "start": 27.9,
+   "end": 28.04
   },
   {
    "w": "des",
-   "start": 28.56,
-   "end": 28.72
+   "start": 28.04,
+   "end": 28.18
   },
   {
    "w": "semaines",
-   "start": 28.72,
-   "end": 29.22
+   "start": 28.18,
+   "end": 28.46
   },
   {
    "w": "à",
-   "start": 29.22,
-   "end": 29.54
+   "start": 28.46,
+   "end": 28.58
   },
   {
    "w": "arriver.",
-   "start": 29.54,
-   "end": 29.74
+   "start": 28.58,
+   "end": 28.78
   },
   {
    "w": "À",
-   "start": 30.0,
-   "end": 30.54
+   "start": 28.78,
+   "end": 29.56
   },
   {
    "w": "6",
-   "start": 30.54,
-   "end": 30.72
+   "start": 29.56,
+   "end": 29.72
   },
   {
    "w": "ans,",
-   "start": 30.72,
-   "end": 30.86
+   "start": 29.72,
+   "end": 29.84
   },
   {
    "w": "une",
-   "start": 31.04,
-   "end": 31.36
+   "start": 30.0,
+   "end": 30.3
   },
   {
    "w": "seule",
-   "start": 31.36,
-   "end": 31.54
+   "start": 30.3,
+   "end": 30.46
   },
   {
    "w": "école.",
-   "start": 31.54,
-   "end": 31.74
+   "start": 30.46,
+   "end": 30.7
   },
   {
    "w": "La",
-   "start": 32.16,
-   "end": 32.52
+   "start": 31.16,
+   "end": 31.56
   },
   {
    "w": "moitié",
-   "start": 32.52,
-   "end": 32.74
+   "start": 31.56,
+   "end": 31.76
   },
   {
    "w": "de",
-   "start": 32.74,
-   "end": 32.84
+   "start": 31.76,
+   "end": 31.84
   },
   {
    "w": "ta",
-   "start": 32.84,
-   "end": 32.88
+   "start": 31.84,
+   "end": 31.92
   },
   {
-   "w": "classe,",
-   "start": 32.88,
-   "end": 33.12
+   "w": "classe",
+   "start": 31.92,
+   "end": 32.16
   },
   {
-   "w": "tes",
-   "start": 33.54,
-   "end": 33.8
+   "w": "?",
+   "start": 32.16,
+   "end": 32.42
+  },
+  {
+   "w": "Tes",
+   "start": 32.42,
+   "end": 32.82
   },
   {
    "w": "cousins.",
-   "start": 33.8,
-   "end": 34.02
+   "start": 32.82,
+   "end": 33.02
   },
   {
    "w": "À",
-   "start": 34.56,
-   "end": 34.86
+   "start": 33.56,
+   "end": 33.96
   },
   {
    "w": "16",
-   "start": 34.86,
-   "end": 35.04
+   "start": 33.96,
+   "end": 34.16
   },
   {
    "w": "ans,",
-   "start": 35.04,
-   "end": 35.18
+   "start": 34.16,
+   "end": 34.26
   },
   {
    "w": "tu",
-   "start": 35.6,
-   "end": 35.66
+   "start": 34.5,
+   "end": 34.6
   },
   {
    "w": "pêches",
-   "start": 35.66,
-   "end": 35.88
+   "start": 34.6,
+   "end": 34.78
   },
   {
    "w": "la",
-   "start": 35.88,
-   "end": 36.0
+   "start": 34.78,
+   "end": 34.9
   },
   {
    "w": "langouste",
-   "start": 36.0,
-   "end": 36.3
+   "start": 34.9,
+   "end": 35.2
   },
   {
    "w": "avec",
-   "start": 36.3,
-   "end": 36.44
+   "start": 35.2,
+   "end": 35.34
   },
   {
    "w": "ton",
-   "start": 36.44,
-   "end": 36.58
+   "start": 35.34,
+   "end": 35.46
   },
   {
    "w": "père.",
-   "start": 36.58,
-   "end": 36.78
+   "start": 35.46,
+   "end": 35.66
   },
   {
    "w": "C",
-   "start": 37.1,
-   "end": 37.48
+   "start": 36.1,
+   "end": 36.38
   },
   {
    "w": "'est",
-   "start": 37.48,
-   "end": 37.54
+   "start": 36.38,
+   "end": 36.48
   },
   {
    "w": "elle",
-   "start": 37.54,
-   "end": 37.66
+   "start": 36.48,
+   "end": 36.64
   },
   {
    "w": "qui",
-   "start": 37.66,
-   "end": 37.76
+   "start": 36.64,
+   "end": 36.76
   },
   {
    "w": "fait",
-   "start": 37.76,
-   "end": 37.88
+   "start": 36.76,
+   "end": 36.9
   },
   {
    "w": "vivre",
-   "start": 37.88,
-   "end": 38.06
+   "start": 36.9,
+   "end": 37.1
   },
   {
    "w": "l",
-   "start": 38.06,
-   "end": 38.2
+   "start": 37.1,
+   "end": 37.26
   },
   {
    "w": "'île.",
-   "start": 38.2,
-   "end": 38.32
+   "start": 37.26,
+   "end": 37.36
   },
   {
    "w": "Mais",
-   "start": 38.78,
-   "end": 39.12
+   "start": 37.88,
+   "end": 38.28
   },
   {
    "w": "en",
-   "start": 39.12,
-   "end": 39.24
+   "start": 38.28,
+   "end": 38.4
   },
   {
    "w": "1961,",
-   "start": 39.24,
-   "end": 39.78
+   "start": 38.4,
+   "end": 39.02
   },
   {
    "w": "le",
-   "start": 40.3,
-   "end": 40.4
+   "start": 39.64,
+   "end": 39.72
   },
   {
    "w": "volcan",
-   "start": 40.4,
-   "end": 40.6
+   "start": 39.72,
+   "end": 39.96
   },
   {
    "w": "s",
-   "start": 40.6,
-   "end": 40.78
+   "start": 39.96,
+   "end": 40.12
   },
   {
    "w": "'est",
-   "start": 40.78,
-   "end": 40.78
+   "start": 40.12,
+   "end": 40.16
   },
   {
    "w": "réveillé.",
-   "start": 40.78,
-   "end": 41.08
+   "start": 40.16,
+   "end": 40.46
   },
   {
    "w": "Toute",
-   "start": 41.62,
-   "end": 41.86
+   "start": 40.86,
+   "end": 41.18
   },
   {
    "w": "l",
-   "start": 41.86,
-   "end": 42.06
+   "start": 41.18,
+   "end": 41.32
   },
   {
    "w": "'île",
-   "start": 42.06,
-   "end": 42.16
+   "start": 41.32,
+   "end": 41.36
   },
   {
    "w": "a",
-   "start": 42.16,
-   "end": 42.32
+   "start": 41.36,
+   "end": 41.44
   },
   {
    "w": "été",
-   "start": 42.32,
-   "end": 42.48
+   "start": 41.44,
+   "end": 41.56
   },
   {
-   "w": "évacuée,",
-   "start": 42.48,
-   "end": 42.92
+   "w": "évacuée.",
+   "start": 41.56,
+   "end": 41.96
   },
   {
-   "w": "en",
-   "start": 42.98,
-   "end": 43.48
+   "w": "En",
+   "start": 42.36,
+   "end": 42.76
   },
   {
    "w": "Angleterre.",
-   "start": 43.48,
-   "end": 44.14
+   "start": 42.76,
+   "end": 43.48
   },
   {
    "w": "Deux",
-   "start": 44.6,
-   "end": 45.0
+   "start": 44.18,
+   "end": 44.58
   },
   {
    "w": "ans",
-   "start": 45.0,
-   "end": 45.08
+   "start": 44.58,
+   "end": 44.66
   },
   {
    "w": "plus",
-   "start": 45.08,
-   "end": 45.24
+   "start": 44.66,
+   "end": 44.8
   },
   {
    "w": "tard,",
-   "start": 45.24,
-   "end": 45.36
+   "start": 44.8,
+   "end": 44.96
   },
   {
    "w": "presque",
-   "start": 45.68,
-   "end": 45.84
+   "start": 45.22,
+   "end": 45.4
   },
   {
    "w": "tous",
-   "start": 45.84,
-   "end": 46.04
+   "start": 45.4,
+   "end": 45.62
   },
   {
    "w": "sont",
-   "start": 46.04,
-   "end": 46.18
+   "start": 45.62,
+   "end": 45.8
   },
   {
    "w": "rentrés.",
-   "start": 46.18,
-   "end": 46.44
+   "start": 45.8,
+   "end": 46.04
   },
   {
    "w": "Le",
-   "start": 46.8,
-   "end": 47.2
+   "start": 46.34,
+   "end": 46.7
   },
   {
    "w": "port",
-   "start": 47.2,
-   "end": 47.4
+   "start": 46.7,
+   "end": 46.9
   },
   {
    "w": "porte",
-   "start": 47.4,
-   "end": 47.68
+   "start": 46.9,
+   "end": 47.14
   },
   {
    "w": "encore",
-   "start": 47.68,
-   "end": 47.98
+   "start": 47.14,
+   "end": 47.3
   },
   {
    "w": "le",
-   "start": 47.98,
-   "end": 48.18
+   "start": 47.3,
+   "end": 47.44
   },
   {
    "w": "nom",
-   "start": 48.18,
-   "end": 48.3
-  },
-  {
-   "w": "de",
-   "start": 48.3,
-   "end": 48.4
-  },
-  {
-   "w": "village",
-   "start": 48.4,
-   "end": 48.62
-  },
-  {
-   "w": "anglais",
-   "start": 48.62,
-   "end": 48.9
-  },
-  {
-   "w": "qui",
-   "start": 48.9,
-   "end": 49.02
-  },
-  {
-   "w": "les",
-   "start": 49.02,
-   "end": 49.16
-  },
-  {
-   "w": "avait",
-   "start": 49.16,
-   "end": 49.3
-  },
-  {
-   "w": "accueillis,",
-   "start": 49.3,
-   "end": 49.66
-  },
-  {
-   "w": "Calchotte.",
-   "start": 50.08,
-   "end": 50.46
-  },
-  {
-   "w": "À",
-   "start": 51.02,
-   "end": 51.28
-  },
-  {
-   "w": "30",
-   "start": 51.28,
-   "end": 51.46
-  },
-  {
-   "w": "ans,",
-   "start": 51.46,
-   "end": 51.58
-  },
-  {
-   "w": "tu",
-   "start": 51.62,
-   "end": 51.68
-  },
-  {
-   "w": "te",
-   "start": 51.68,
-   "end": 51.76
-  },
-  {
-   "w": "maries.",
-   "start": 51.76,
-   "end": 52.0
-  },
-  {
-   "w": "200",
-   "start": 52.56,
-   "end": 52.8
-  },
-  {
-   "w": "invités,",
-   "start": 52.8,
-   "end": 53.24
-  },
-  {
-   "w": "presque",
-   "start": 53.64,
-   "end": 53.86
-  },
-  {
-   "w": "toute",
-   "start": 53.86,
-   "end": 54.02
-  },
-  {
-   "w": "l",
-   "start": 54.02,
-   "end": 54.18
-  },
-  {
-   "w": "'île.",
-   "start": 54.18,
-   "end": 54.26
-  },
-  {
-   "w": "Et",
-   "start": 54.56,
-   "end": 54.94
-  },
-  {
-   "w": "tu",
-   "start": 54.94,
-   "end": 55.04
-  },
-  {
-   "w": "vieillis",
-   "start": 55.04,
-   "end": 55.34
-  },
-  {
-   "w": "au",
-   "start": 55.34,
-   "end": 55.44
-  },
-  {
-   "w": "bout",
-   "start": 55.44,
-   "end": 55.52
+   "start": 47.44,
+   "end": 47.56
   },
   {
    "w": "du",
-   "start": 55.52,
-   "end": 55.62
+   "start": 47.56,
+   "end": 47.68
   },
   {
-   "w": "monde,",
-   "start": 55.62,
-   "end": 55.84
+   "w": "village",
+   "start": 47.68,
+   "end": 47.9
   },
   {
-   "w": "toujours",
-   "start": 56.26,
-   "end": 56.58
+   "w": "anglais",
+   "start": 47.9,
+   "end": 48.12
+  },
+  {
+   "w": "qui",
+   "start": 48.12,
+   "end": 48.22
+  },
+  {
+   "w": "les",
+   "start": 48.22,
+   "end": 48.36
+  },
+  {
+   "w": "avait",
+   "start": 48.36,
+   "end": 48.5
+  },
+  {
+   "w": "accueillis.",
+   "start": 48.5,
+   "end": 48.84
+  },
+  {
+   "w": "Calchotte.",
+   "start": 49.18,
+   "end": 49.56
+  },
+  {
+   "w": "À",
+   "start": 50.22,
+   "end": 50.54
+  },
+  {
+   "w": "30",
+   "start": 50.54,
+   "end": 50.7
+  },
+  {
+   "w": "ans,",
+   "start": 50.7,
+   "end": 50.8
+  },
+  {
+   "w": "tu",
+   "start": 50.84,
+   "end": 50.92
+  },
+  {
+   "w": "te",
+   "start": 50.92,
+   "end": 51.0
+  },
+  {
+   "w": "maries.",
+   "start": 51.0,
+   "end": 51.22
+  },
+  {
+   "w": "200",
+   "start": 51.72,
+   "end": 51.96
+  },
+  {
+   "w": "invités.",
+   "start": 51.96,
+   "end": 52.38
+  },
+  {
+   "w": "Presque",
+   "start": 52.82,
+   "end": 53.04
+  },
+  {
+   "w": "toute",
+   "start": 53.04,
+   "end": 53.2
+  },
+  {
+   "w": "l",
+   "start": 53.2,
+   "end": 53.32
+  },
+  {
+   "w": "'île.",
+   "start": 53.32,
+   "end": 53.42
+  },
+  {
+   "w": "Et",
+   "start": 54.04,
+   "end": 54.26
+  },
+  {
+   "w": "tu",
+   "start": 54.26,
+   "end": 54.4
+  },
+  {
+   "w": "vieillis",
+   "start": 54.4,
+   "end": 54.78
+  },
+  {
+   "w": "au",
+   "start": 54.78,
+   "end": 55.04
+  },
+  {
+   "w": "bout",
+   "start": 55.04,
+   "end": 55.14
+  },
+  {
+   "w": "du",
+   "start": 55.14,
+   "end": 55.28
+  },
+  {
+   "w": "monde.",
+   "start": 55.28,
+   "end": 55.5
+  },
+  {
+   "w": "Toujours",
+   "start": 56.04,
+   "end": 56.34
   },
   {
    "w": "à",
-   "start": 56.58,
-   "end": 56.76
+   "start": 56.34,
+   "end": 56.46
   },
   {
    "w": "planter",
-   "start": 56.76,
-   "end": 56.96
+   "start": 56.46,
+   "end": 56.64
   },
   {
    "w": "des",
-   "start": 56.96,
-   "end": 57.06
+   "start": 56.64,
+   "end": 56.76
   },
   {
    "w": "patates.",
-   "start": 57.06,
-   "end": 57.36
+   "start": 56.76,
+   "end": 57.0
   },
   {
    "w": "Niveau",
-   "start": 57.96,
-   "end": 58.32
+   "start": 57.66,
+   "end": 58.06
   },
   {
-   "w": "terminé,",
-   "start": 58.32,
-   "end": 58.68
+   "w": "terminé.",
+   "start": 58.06,
+   "end": 58.38
   },
   {
-   "w": "où",
-   "start": 58.88,
-   "end": 59.34
+   "w": "Où",
+   "start": 59.0,
+   "end": 59.28
   },
   {
    "w": "vas",
+   "start": 59.28,
+   "end": 59.34
+  },
+  {
+   "w": "-tu",
    "start": 59.34,
    "end": 59.46
   },
   {
-   "w": "-tu",
-   "start": 59.46,
-   "end": 59.56
-  },
-  {
    "w": "naître",
-   "start": 59.56,
-   "end": 59.7
+   "start": 59.46,
+   "end": 59.62
   },
   {
    "w": "la",
-   "start": 59.7,
-   "end": 59.78
+   "start": 59.62,
+   "end": 59.72
   },
   {
    "w": "prochaine",
-   "start": 59.78,
-   "end": 59.98
+   "start": 59.72,
+   "end": 59.92
   },
   {
    "w": "fois",
-   "start": 59.98,
-   "end": 60.16
+   "start": 59.92,
+   "end": 60.08
   },
   {
    "w": "?",
-   "start": 60.16,
-   "end": 60.28
+   "start": 60.08,
+   "end": 60.12
+  },
+  {
+   "w": "Sous",
+   "start": 60.12,
+   "end": 60.12
+  },
+  {
+   "w": "-titrage",
+   "start": 60.12,
+   "end": 60.12
+  },
+  {
+   "w": "Société",
+   "start": 60.12,
+   "end": 60.12
+  },
+  {
+   "w": "Radio",
+   "start": 60.12,
+   "end": 60.12
+  },
+  {
+   "w": "-Canada",
+   "start": 60.12,
+   "end": 60.14
+  },
+  {
+   "w": "Sous",
+   "start": 60.14,
+   "end": 60.14
+  },
+  {
+   "w": "-titrage",
+   "start": 60.14,
+   "end": 60.14
+  },
+  {
+   "w": "Société",
+   "start": 60.14,
+   "end": 60.14
+  },
+  {
+   "w": "Radio",
+   "start": 60.14,
+   "end": 60.14
+  },
+  {
+   "w": "-Canada",
+   "start": 60.14,
+   "end": 60.48
   }
  ]
 }

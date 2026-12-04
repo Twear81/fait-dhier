@@ -1,0 +1,85 @@
+import {chunkWords} from './captions';
+import {fitUi} from './timing';
+import type {Beat, CaptionChunk, EpisodeData, Word} from './types';
+import type {UtoSkin} from './sprites/utoSkin';
+
+export type TimelineJson = {duration: number; beats: {id: string; words: Word[]}[]};
+
+const clean = (w: string) => w.toLowerCase().replace(/[.,:;?!…«»\s\u00a0\u202f]/g, '');
+/** silence appended after the last word (end card) */
+const TAIL = 4.0;
+
+/** Helpers over timeline.json (word timings from the Whisper alignment). Beat boundaries = middle of the pauses. */
+export const makeTimeline = (tl: TimelineJson) => {
+  const voiceEnd = tl.beats[tl.beats.length - 1].words.at(-1)!.end;
+  const duration = Math.round((voiceEnd + TAIL) * 10) / 10;
+  const bounds = tl.beats.map((b, i) => {
+    const first = b.words[0].start;
+    const prevEnd = i ? tl.beats[i - 1].words.at(-1)!.end : 0;
+    return {start: i ? (prevEnd + first) / 2 : 0, end: 0};
+  });
+  bounds.forEach((b, i) => (b.end = i < bounds.length - 1 ? bounds[i + 1].start : duration));
+  const index = (id: string) => {
+    const i = tl.beats.findIndex((b) => b.id === id);
+    if (i < 0) throw new Error(`beat "${id}" not found in timeline.json`);
+    return i;
+  };
+  const words = (id: string) => tl.beats[index(id)].words;
+  return {
+    voiceEnd,
+    duration,
+    words,
+    /** {start, end} of a beat in seconds */
+    T: (id: string) => bounds[index(id)],
+    /** id + start + end + words, to spread at the top of a Beat */
+    spec: (id: string): Pick<Beat, 'id' | 'start' | 'end' | 'words'> => ({id, start: bounds[index(id)].start, end: bounds[index(id)].end, words: words(id)}),
+    /** time of the first word of beat `id` that starts with `prefix` (lowercase, no punctuation) */
+    at: (id: string, prefix: string, which: 'start' | 'end' = 'start') => {
+      const w = words(id).find((x) => clean(x.w).startsWith(prefix));
+      if (!w) throw new Error(`word "${prefix}" not found in beat ${id}`);
+      return w[which];
+    },
+  };
+};
+export type Timeline = ReturnType<typeof makeTimeline>;
+
+export type EpisodeDef = {
+  /** e.g. "geo-01-tristan-da-cunha": also the Remotion composition id */
+  slug: string;
+  /** theme id (engine/themes) */
+  theme: string;
+  /** voice file, relative to the video/ folder of the episode (read by tools/sync-assets.mjs) */
+  voice: string;
+  title: string;
+  hud: {level: string; total: number; showFrom: number};
+  audio?: {musicDb: number; sfxDb: number};
+  /** Uto's skin of the day */
+  skin: UtoSkin;
+  timeline: TimelineJson;
+  beats: (t: Timeline, skin: UtoSkin) => Beat[];
+};
+
+export type EpisodeBundle = {slug: string; data: EpisodeData; chunks: CaptionChunk[]};
+
+/** Declares an episode: builds the beats from the timeline, fits every UI element inside its beat, chunks the captions. */
+export const defineEpisode = (def: EpisodeDef): EpisodeBundle => {
+  const t = makeTimeline(def.timeline);
+  const beats = def.beats(t, def.skin);
+  beats.forEach((b) => {
+    b.ui = b.ui.map((u) => fitUi(b, u));
+  });
+  return {
+    slug: def.slug,
+    chunks: chunkWords(beats),
+    data: {
+      id: def.slug,
+      title: def.title,
+      theme: def.theme,
+      voice: `episodes/${def.slug}/voice.wav`,
+      durationSec: t.duration,
+      hud: def.hud,
+      audio: def.audio ?? {musicDb: -18, sfxDb: -6},
+      beats,
+    },
+  };
+};
