@@ -80,6 +80,7 @@ On ne modifie jamais `core` pour un besoin propre à un épisode : on ajoute un 
 ## Façon de travailler
 
 - Avant de produire un épisode : `brief.md` puis `script.md` validés par l'utilisateur (voir docs/pipeline.md).
+- Skills Remotion officiels versionnés dans le repo (`.agents/skills/`, liés depuis `.claude/skills/`) : avant d'écrire ou de modifier du code Remotion, agent comme sous-agent, charger `remotion-best-practices` (routeur vers les autres). Les règles de ce fichier et de la bible DA priment sur ces skills. Mise à jour : `npx remotion skills update`.
 - Le travail de code React lourd peut être délégué à un sous-agent Sonnet avec une spec précise. La DA et la relecture des images restent chez l'agent principal.
 - Relire soi-même les stills (ouvrir les PNG) avant d'annoncer un rendu. Ne jamais déclarer « terminé » sans avoir lancé `npm run check`.
 - Commits : un commit par étape cohérente, message en français.
