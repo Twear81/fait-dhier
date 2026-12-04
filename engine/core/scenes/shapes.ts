@@ -10,6 +10,13 @@ export const CAP_TOP = 205;
 
 export const FG_TOP = 246;
 
+/**
+ * Ambient motion stops at the caption line (bible: nothing animated behind the captions nor in the bottom 24 %).
+ * Time to use for an ambient element drawn at screen row `y`: `t` above the captions, frozen (0) from CAP_TOP down.
+ * Elements that travel (particles, rain) are skipped instead once they reach CAP_TOP.
+ */
+export const ambient = (y: number, t: number) => (y < CAP_TOP ? t : 0);
+
 export const bands = (ctx: Ctx, list: [PalKey, number, number][]) => list.forEach(([k, y0, y1]) => rect(ctx, k, 0, y0, W, y1 - y0));
 
 /** 6-band vertical sky gradient from the top to the horizon `hy` (cool at the top, warm haze at the horizon). */
@@ -52,7 +59,7 @@ export const specks = (ctx: Ctx, f: number, n: number, key: PalKey, y0: number, 
   for (let i = 0; i < n; i++) {
     const x = (((hash2(i, seed) * W + t * vx + Math.sin(t * 1.3 + i) * 2) % W) + W) % W;
     const y = (((hash2(i, seed + 7) * (y1 - y0) + t * vy) % (y1 - y0)) + (y1 - y0)) % (y1 - y0) + y0;
-    if (y < ACTION_TOP - 20) continue;
+    if (y < ACTION_TOP - 20 || y + size > CAP_TOP) continue;
     rect(ctx, key, x, y, size, size);
   }
 };
@@ -64,7 +71,7 @@ export const fgGrass = (ctx: Ctx, f: number, y0 = 250, dark: PalKey = 'g3', mid:
   for (let i = 0; i < 26; i++) {
     const x = Math.round(hash2(i, 21) * W);
     const y = y0 + 4 + Math.round(hash2(i, 22) * 60);
-    const sway = Math.round(Math.sin(f / 18 + i) * 1);
+    const sway = Math.round(Math.sin(ambient(y - 2, f) / 18 + i) * 1);
     rect(ctx, dark, x, y, 1, 3);
     rect(ctx, light, x + sway, y - 2, 1, 2);
     rect(ctx, dark, x - 2, y + 1, 1, 2);

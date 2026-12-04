@@ -2,7 +2,7 @@ import {PalKey} from '../../../core/palette';
 import {aRect, clamp, Ctx, easeInOut, easeOut, ellipse, H, hash2, lerp, line, pixelate, px, rect, W} from '../../../core/pixel/draw';
 import type {Env} from '../../../core/types';
 import {drawActors} from '../../../core/scenes/actors';
-import {ACTION_BOTTOM, bands, cloud, clouds, gable, gull, house, ridge, rock, skyDay, specks, vignette} from '../../../core/scenes/shapes';
+import {ACTION_BOTTOM, ambient, bands, cloud, clouds, gable, gull, house, ridge, rock, skyDay, specks, vignette} from '../../../core/scenes/shapes';
 import {boat, fgRocks, fgSwell, ring, sea} from './shapes';
 
 /* ================================================================== ocean (distance) */
@@ -15,12 +15,13 @@ export const drawOcean = (ctx: Ctx, e: Env, c0: number, c1: number) => {
   ellipse(ctx, 'seaLight', cx, cy, 58, 26);
   // glints and cloud shadows
   for (let i = 0; i < 34; i++) {
-    const x = Math.round(((hash2(i, 3) * W + e.lt * (2 + (i % 4))) % W));
     const y = 80 + Math.round(hash2(i, 4) * 170);
-    if (Math.floor(e.lt * 2 + i) % 3) rect(ctx, 'seaLight', x, y, 3 + (i % 3), 1);
+    const g = ambient(y, e.lt);
+    const x = Math.round(((hash2(i, 3) * W + g * (2 + (i % 4))) % W));
+    if (Math.floor(g * 2 + i) % 3) rect(ctx, 'seaLight', x, y, 3 + (i % 3), 1);
   }
   for (let i = 0; i < 3; i++) {
-    const x = ((hash2(i, 12) * (W + 80) + e.lt * 5) % (W + 80)) - 40;
+    const x = ((hash2(i, 12) * (W + 80) + ambient(90 + i * 55 + 14, e.lt) * 5) % (W + 80)) - 40;
     aRect(ctx, 'sea3', 0.3, x, 90 + i * 55, 60, 14);
   }
   const t = easeOut(clamp((e.lt - c0) / (c1 - c0)));

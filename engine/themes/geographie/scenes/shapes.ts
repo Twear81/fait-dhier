@@ -1,5 +1,5 @@
 import {PalKey} from '../../../core/palette';
-import {rock} from '../../../core/scenes/shapes';
+import {ambient, rock} from '../../../core/scenes/shapes';
 import {Ctx, H, W, ellipse, hash2, px, rect, aRect} from '../../../core/pixel/draw';
 
 /** Banded sea (5 depth bands) with scrolling wave glints, a sun glitter column and optional reflection hook. */
@@ -13,7 +13,7 @@ export const sea = (ctx: Ctx, hy: number, lt: number, glintX = 95) => {
     const y = hy + 3 + Math.round(Math.pow(r / 17, 1.6) * (H - hy - 14));
     const len = 3 + Math.round(r / 2.2);
     const sp = 14 + r * 3;
-    const off = (lt * (4 + r * 0.8) * (r % 2 ? 1 : -1) + r * 17) % sp;
+    const off = (ambient(y, lt) * (4 + r * 0.8) * (r % 2 ? 1 : -1) + r * 17) % sp;
     for (let x = -sp + off; x < W; x += sp) {
       const jx = x + Math.round(hash2(r, Math.round((x - off) / sp)) * 6);
       rect(ctx, r < 3 ? 'foam' : r < 8 ? 'seaLight' : 'sea1', jx, y, len, 1);
@@ -21,14 +21,16 @@ export const sea = (ctx: Ctx, hy: number, lt: number, glintX = 95) => {
   }
   // sun glitter column
   for (let i = 0; i < 9; i++) {
-    const y = hy + 4 + i * 6 + (Math.floor(lt * 3 + i) % 2);
+    const g = ambient(hy + 5 + i * 6, lt);
+    const y = hy + 4 + i * 6 + (Math.floor(g * 3 + i) % 2);
     const w = 2 + (i % 3) * 3;
-    if (Math.floor(lt * 2.5 + i * 1.7) % 3) rect(ctx, 'haze', glintX - w / 2 + Math.sin(lt + i) * 2, y, w, 1);
+    if (Math.floor(g * 2.5 + i * 1.7) % 3) rect(ctx, 'haze', glintX - w / 2 + Math.sin(g + i) * 2, y, w, 1);
   }
 };
 
-/** Foreground swell silhouette for the bottom 24 % (dark, low contrast, gently moving). */
-export const fgSwell = (ctx: Ctx, lt: number, base = 262, key: PalKey = 'sea3', crest: PalKey = 'sea2') => {
+/** Foreground swell silhouette for the bottom 24 % (dark, low contrast; still, since it sits under the captions). */
+export const fgSwell = (ctx: Ctx, time: number, base = 262, key: PalKey = 'sea3', crest: PalKey = 'sea2') => {
+  const lt = ambient(base - 5, time);
   for (let x = 0; x < W; x++) {
     const y = base + Math.round(Math.sin(x * 0.07 + lt * 1.2) * 3 + Math.sin(x * 0.19 - lt * 0.8) * 1.2);
     rect(ctx, key, x, y, 1, H - y);
@@ -76,7 +78,8 @@ export const boat = (ctx: Ctx, cx: number, wy: number, len: number, o: {hull?: P
 };
 
 /** Dark foreground rocks with surf foam for the bottom of the sea shots (low contrast, nothing important). */
-export const fgRocks = (ctx: Ctx, lt: number) => {
+export const fgRocks = (ctx: Ctx, time: number) => {
+  const lt = ambient(H - 30, time);
   rock(ctx, 20, H + 2, 70, 46, 'r1', 'r2', 'r3');
   rock(ctx, 168, H + 2, 56, 34, 'r1', 'r2', 'r3');
   rock(ctx, 62, H + 2, 26, 14, 'r1', 'r2', 'r3');

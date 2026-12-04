@@ -2,7 +2,7 @@ import {PalKey} from '../../../core/palette';
 import {aRect, clamp, Ctx, easeInOut, easeOut, ellipse, H, hash2, lerp, line, pixelate, px, rect, W} from '../../../core/pixel/draw';
 import type {Env} from '../../../core/types';
 import {drawActors} from '../../../core/scenes/actors';
-import {ACTION_BOTTOM, bands, cloud, clouds, gable, gull, house, ridge, rock, skyDay, specks, vignette} from '../../../core/scenes/shapes';
+import {ACTION_BOTTOM, ambient, bands, cloud, clouds, gable, gull, house, ridge, rock, skyDay, specks, vignette} from '../../../core/scenes/shapes';
 import {boat, fgRocks, fgSwell, ring, sea} from './shapes';
 
 /* ================================================================== world map (hook) */
@@ -80,7 +80,8 @@ export const drawMap = (ctx: Ctx, e: Env, z0: number, z1: number, TRISTAN: MapTa
   for (let i = 0; i < 60; i++) {
     const gx = Math.round(hash2(i, 71) * W);
     const gy2 = Math.round(hash2(i, 72) * H);
-    if (!land[gy2 * W + gx] && Math.floor(e.lt * 2 + i) % 3) rect(ctx, i % 2 ? 'seaLight' : 'sea1', (gx + Math.floor(e.lt * 3)) % W, gy2, 3 + (i % 3), 1);
+    const g = ambient(gy2, e.lt);
+    if (!land[gy2 * W + gx] && Math.floor(g * 2 + i) % 3) rect(ctx, i % 2 ? 'seaLight' : 'sea1', (gx + Math.floor(g * 3)) % W, gy2, 3 + (i % 3), 1);
   }
   const pulse = Math.floor(e.f / 5) % 4;
   ring(ctx, 'accent', cx, cy, R + 8 + pulse * 3, R + 8 + pulse * 3, 0);
@@ -97,8 +98,9 @@ export const drawMap = (ctx: Ctx, e: Env, z0: number, z1: number, TRISTAN: MapTa
   const cover = 1 - smoothStep(0.25, 0.7, t);
   if (cover > 0.05) {
     for (let i = 0; i < 9; i++) {
-      const x = Math.round(((hash2(i, 61) * (W + 80) - e.lt * (4 + (i % 3) * 3)) % (W + 80) + W + 80) % (W + 80)) - 40;
-      cloud(ctx, x, 70 + Math.round(hash2(i, 62) * 190), 26 + (i % 3) * 10, 0.72 * cover);
+      const y = 70 + Math.round(hash2(i, 62) * 190);
+      const x = Math.round(((hash2(i, 61) * (W + 80) - ambient(y + 8, e.lt) * (4 + (i % 3) * 3)) % (W + 80) + W + 80) % (W + 80)) - 40;
+      cloud(ctx, x, y, 26 + (i % 3) * 10, 0.72 * cover);
     }
   }
 };

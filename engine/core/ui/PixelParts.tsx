@@ -56,7 +56,7 @@ export const PixelSprite: React.FC<{
   );
 };
 
-/** Pixel box: fill + 6px border with notched corners (box-shadow trick) + hard drop shadow. */
+/** Pixel box: fill + U (8 px) border with notched corners (box-shadow trick) + hard drop shadow. */
 export const PixelBox: React.FC<{
   x: number;
   y: number;

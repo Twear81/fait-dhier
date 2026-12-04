@@ -13,7 +13,7 @@ L'univers de jeu (modes, grammaire du niveau, collection de skins) est décrit d
 2. **La clarté avant le détail.** Un spectateur doit comprendre chaque plan en 0,5 s sur un téléphone.
 3. **Une seule cible par plan.** Le regard sait toujours où aller. Uto est la cible quand il est à l'écran.
 4. **Le jeu raconte.** Chaque élément d'interface (checkpoint, fait débloqué, choix, inventaire…) porte une information. Aucun n'est décoratif.
-5. **Le mouvement ne s'arrête jamais.** Chaque plan a au moins une animation d'ambiance (vagues, nuages, particules, respiration d'Uto).
+5. **Le mouvement ne s'arrête jamais.** Chaque plan a au moins une animation d'ambiance (vagues, nuages, particules, respiration d'Uto), au-dessus de la ligne des sous-titres.
 
 ## 2. Format technique
 
@@ -46,6 +46,9 @@ L'univers de jeu (modes, grammaire du niveau, collection de skins) est décrit d
 
 - Marges horizontales **symétriques de 96 px**, toute l'UI centrée, bords calés sur la grille de 8 px.
 - Rien d'important dans le bas 24 %, mais **jamais de zone vide** : on y met du premier plan peu contrasté.
+- **Ambiance figée sous la ligne des sous-titres** (64 % et en dessous) : pas de particules, de pluie, d'herbe qui ondule ni de vagues qui défilent.
+  Dans le code, `ambient(y, t)` (`engine/core/scenes/shapes.ts`) fige le temps des éléments d'ambiance à partir de `CAP_TOP` et `specks` s'arrête à cette ligne.
+  Seuls un mouvement de caméra ou un zoom scénarisé peuvent déplacer ce décor.
 
 ## 3. Couleur
 
@@ -117,7 +120,7 @@ La **v3/v4** est la bonne zone :
 
 | Usage | Police | Règles |
 |---|---|---|
-| Sous-titres, bannières, mots-clés | **Jersey 10** | chiffres et accents lisibles. Sous-titres : 2 lignes max, ~28 caractères par ligne, coupure à la ponctuation, lignes équilibrées |
+| Sous-titres, bannières, mots-clés | **Jersey 10** | chiffres et accents lisibles. Sous-titres : 2 lignes max, ~28 caractères par ligne, coupure à la ponctuation, lignes équilibrées, jamais de bloc qui finit sur un mot outil (« qui », « le », « de »…) |
 | Petits libellés d'UI (HUD, « MONDE 1 · GÉOGRAPHIE ») | **Silkscreen** | capitales uniquement, courts |
 
 - Mot-clé en haut : 4 mots max, en accent orange.
@@ -141,7 +144,7 @@ Tous les composants vivent dans `engine/core/ui` et prennent la couleur et le ca
 | Sous-titres | sous-titres | toujours |
 | Écran de fin (NIVEAU TERMINÉ, logo, crédits-sources, CONTINUE ?) | plein écran | 3–4 s |
 
-Cadres : bordures en blocs de 6 px, coin coupé, ombre portée de 6 px. La **matière** du cadre change selon le monde (voir les fiches).
+Cadres : bordures en blocs de 8 px (la grille d'UI `U`), coin coupé, ombre portée de 8 px. La **matière** du cadre change selon le monde (voir les fiches).
 
 ## 10. Mouvement
 
@@ -171,7 +174,7 @@ Chaque monde peut ajouter ses propres sons d'ambiance.
 ## 13. Contrôle qualité visuel (avant chaque rendu final)
 
 - [ ] Chaque plan a une seule cible, et c'est Uto ou l'objet du fait.
-- [ ] Rien d'animé sous les sous-titres, rien d'important dans le bas 24 %.
+- [ ] Rien d'animé derrière ni sous les sous-titres (hors caméra), rien d'important dans le bas 24 %.
 - [ ] UI centrée, marges symétriques.
 - [ ] Aucune animation coupée par le beat suivant (`npm run check`).
 - [ ] L'accent orange n'apparaît que sur Uto, le sablier et les infos clés.

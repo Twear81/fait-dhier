@@ -2,7 +2,7 @@ import {PalKey} from '../../../../engine/core/palette';
 import {aRect, clamp, Ctx, easeInOut, easeOut, ellipse, H, hash2, lerp, line, pixelate, px, rect, W} from '../../../../engine/core/pixel/draw';
 import type {Env} from '../../../../engine/core/types';
 import {drawActors} from '../../../../engine/core/scenes/actors';
-import {ACTION_BOTTOM, bands, cloud, clouds, fgGrass, gable, gull, house, ridge, skyDay, specks, vignette} from '../../../../engine/core/scenes/shapes';
+import {ACTION_BOTTOM, ambient, bands, CAP_TOP, cloud, clouds, fgGrass, gable, gull, house, ridge, skyDay, specks, vignette} from '../../../../engine/core/scenes/shapes';
 import {sea, fgSwell, fgRocks, ring, boat} from '../../../../engine/themes/geographie/scenes/shapes';
 
 /* ================================================================== ground scenes */
@@ -24,7 +24,7 @@ const tree = (ctx: Ctx, x: number, base: number, s = 1) => {
 
 /* ---- potato field: soil, rows of leafy potato plants, dug-up potatoes, basket ---- */
 const potatoClump = (ctx: Ctx, cx: number, base: number, s: number, f: number, seed: number, dark = false) => {
-  const sw = Math.round(Math.sin(f / 22 + seed) * (s > 1.6 ? 1 : 0));
+  const sw = Math.round(Math.sin(ambient(base - 6, f) / 22 + seed) * (s > 1.6 ? 1 : 0));
   const L: [PalKey, PalKey, PalKey] = dark ? ['g2', 'g3', 'g4'] : ['g1', 'g2', 'g3'];
   ellipse(ctx, 'wood3', cx, base, Math.round(5 * s), Math.max(1, Math.round(1.4 * s))); // mound shadow
   ellipse(ctx, 'wood2', cx, base - 1, Math.round(4 * s), Math.max(1, Math.round(1.1 * s)));
@@ -91,7 +91,6 @@ const potatoForeground = (ctx: Ctx, e: Env) => {
   for (let x = -6, i = 0; x < W + 20; x += 34, i++) potatoClump(ctx, x + (i % 2) * 6, 284 + (i % 2) * 6, 2.8, e.f, i * 5, true);
   for (let x = 10, i = 0; x < W + 20; x += 48, i++) potatoClump(ctx, x, 316, 3.6, e.f, i * 3 + 1, true);
   for (let i = 0; i < 16; i++) px(ctx, 'wood2', Math.round(hash2(i, 77) * W), 262 + Math.round(hash2(i, 78) * 54));
-  specks(ctx, e.f, 10, 'sun', 250, 316, 3, -6, 51);
 };
 
 export const drawGround = (ctx: Ctx, e: Env, kind: 'school' | 'street' | 'wedding' | 'potato') => {
@@ -229,6 +228,7 @@ export const drawGround = (ctx: Ctx, e: Env, kind: 'school' | 'street' | 'weddin
       const x = Math.round(hash2(i, 2) * (W + 20) - ((e.lt * (near ? 16 : 9)) % 20));
       const sp = near ? 150 : 90;
       const y = Math.round((hash2(i, 4) * 190 + e.lt * sp) % 190) + 60;
+      if (y + (near ? 5 : 3) > CAP_TOP) continue; // no rain behind the captions
       rect(ctx, near ? 'cream' : 'rain', x, y, 1, near ? 5 : 3);
     }
     // foreground railing silhouette

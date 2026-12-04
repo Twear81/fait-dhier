@@ -1,11 +1,16 @@
 import type {Beat, UiSpec} from './types';
+import {FPS} from './layout';
 
 /** Every in-beat animation must be finished (and its element gone or holding) this long before the beat ends. */
 export const MARGIN_END = 0.5;
 /** hourglass flight from the banner to the HUD counter: starts FLY_DELAY after the unlock, lasts FLY_DUR */
 export const FLY_DELAY = 0.5;
 export const FLY_DUR = 0.6;
-export const FACT_DUR = 1.8;
+/** bible §9: FAIT DÉBLOQUÉ 1.5 s, checkpoint 1.2 s */
+export const FACT_DUR = 1.5;
+export const CHECKPOINT_DUR = 1.2;
+/** bible §10: UI pop-in in 8 frames */
+export const POP_DUR = 8 / FPS;
 /** name tags: stagger between two tags, duration of one fall */
 export const TAG_STAGGER = 0.15;
 export const TAG_FALL = 0.3;

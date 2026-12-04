@@ -62,7 +62,7 @@ On ne modifie jamais `core` pour un besoin propre à un épisode : on ajoute un 
 - 1080×1920, 30 fps. Art sur grille logique **180×320, ×6**, nearest-neighbour, coordonnées entières.
 - Couleurs de l'art uniquement depuis les palettes (base + monde). Pas de couleur en dur dans les scènes.
 - Zones verticales : HUD 3–9 % · bannière 10–22 % · **action 23–62 %** · sous-titres 64–76 % · bas 24 % décor seul.
-  Marges horizontales symétriques de 96 px, UI centrée. Rien qui bouge sous les sous-titres.
+  Marges horizontales symétriques de 96 px, UI centrée. Aucune animation d'ambiance derrière ni sous les sous-titres (`ambient()` dans `engine/core/scenes/shapes.ts`).
 - Une seule cible visuelle par plan, et Uto est la cible quand il est à l'écran.
 - Chaque animation se termine ≥ 0,5 s avant la fin de son beat (vérifié par `npm run check`).
 - L'écharpe orange d'Uto est présente sur tous les skins.

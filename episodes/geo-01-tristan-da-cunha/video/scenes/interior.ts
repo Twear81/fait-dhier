@@ -82,7 +82,6 @@ export const drawInterior = (ctx: Ctx, e: Env) => {
   rect(ctx, 'wood2', 14, 240, 5, H - 240);
   rect(ctx, 'wood2', 25, 240, 5, H - 240);
   rect(ctx, 'wood1', 0, 236, 38, 2);
-  specks(ctx, e.f, 8, 'haze', 240, 316, 2, -3, 37);
   vignette(ctx, 0.2);
 };
 

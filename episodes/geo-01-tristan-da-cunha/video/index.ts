@@ -2,7 +2,7 @@ import {drawIsland, flashbackScene, groundScene, interiorScene, islandScene} fro
 import {defineEpisode} from '../../../engine/core/defineEpisode';
 import {endScene} from '../../../engine/core/scenes';
 import {utoActor} from '../../../engine/core/sprites/utoSkin';
-import {limit, MARGIN_END} from '../../../engine/core/timing';
+import {CHECKPOINT_DUR, limit, MARGIN_END} from '../../../engine/core/timing';
 import type {ActorSpec} from '../../../engine/core/types';
 import {fishingScene, harbourScene, mapScene, oceanScene, shipScene} from '../../../engine/themes/geographie';
 import timeline from './timeline.json';
@@ -107,14 +107,14 @@ export default defineEpisode({
           ...[118, 134, 150].map((x, i) => MINI(`k${i + 3}`, x, 168, {kid: true, outfit: OUTFITS_CYCLE[i + 3], skin: i + 1, flip: true})),
         ],
         hl: ['école', 'cousins'],
-        ui: [{type: 'checkpoint', at: T('07').start, dur: 1.8, label: '6 ANS'}],
+        ui: [{type: 'checkpoint', at: T('07').start, dur: CHECKPOINT_DUR, label: '6 ANS'}],
       },
       {
         ...spec('08'),
         scene: fishingScene(),
         actors: [UTO('teen', 66, 181), MINI('pere', 104, 181, {outfit: 'fisherman', skin: 2, flip: true})],
         hl: ['langouste'],
-        ui: [{type: 'checkpoint', at: T('08').start, dur: 1.8, label: '16 ANS'}],
+        ui: [{type: 'checkpoint', at: T('08').start, dur: CHECKPOINT_DUR, label: '16 ANS'}],
       },
       {
         ...spec('09'),
@@ -147,7 +147,7 @@ export default defineEpisode({
           UTO('adult', 80, 182),
         ],
         hl: ['trente', 'cents', 'invités'],
-        ui: [{type: 'checkpoint', at: T('11').start, dur: 1.8, label: '30 ANS'}],
+        ui: [{type: 'checkpoint', at: T('11').start, dur: CHECKPOINT_DUR, label: '30 ANS'}],
       },
       {
         ...spec('12'),

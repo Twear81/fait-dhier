@@ -9,7 +9,8 @@ import {
 import type {ActorSpec, CaptionChunk} from '../types';
 import {actorPos, RIG_H} from '../scenes/actors';
 import {PixelBox, PixelSprite} from './PixelParts';
-import {FLY_DUR} from '../timing';
+import {FACT_DUR, FLY_DUR, POP_DUR} from '../timing';
+import {isWeak} from '../captions';
 import {BANNER, BANNER_CY, CANVAS, CONTENT_W, CX, labelText, MARGIN, outline, text, U, ZONE} from '../typography';
 
 /** absolute frame / seconds (UI specs are in absolute seconds, even inside a <Timed> Sequence) */
@@ -137,14 +138,14 @@ const Sparkle: React.FC<{x: number; y: number; size: number; color: PalKey}> = (
   </div>
 );
 
-export const FactUnlocked: React.FC<{at: number; label: string; dur?: number}> = ({at, label, dur = 1.8}) => {
+export const FactUnlocked: React.FC<{at: number; label: string; dur?: number}> = ({at, label, dur = FACT_DUR}) => {
   const th = useTheme();
   const A = th.accent;
   const {sec} = useSec();
   const t = sec - at;
   if (t < 0 || t > dur) return null;
   const outT = clamp((t - (dur - 0.25)) / 0.25);
-  const sc = outT > 0 ? 1 - outT * 0.6 : popScale(t / 0.3);
+  const sc = outT > 0 ? 1 - outT * 0.6 : popScale(t / POP_DUR);
   const {y, h} = BANNER;
   const sparks = Array.from({length: 14}, (_, i) => {
     const start = rnd(i + 11) * 0.5;
@@ -205,7 +206,7 @@ export const Checkpoint: React.FC<{at: number; dur: number; label: string; clock
   const {sec, f} = useSec();
   const t = sec - at;
   if (t < 0 || t > dur) return null;
-  const inP = easeOut(clamp(t / 0.3));
+  const inP = easeOut(clamp(t / POP_DUR));
   const outP = easeOut(clamp((t - (dur - 0.3)) / 0.3));
   const dx = snap(-1200 * (1 - inP) + 1200 * outP);
   return (
@@ -234,7 +235,7 @@ export const Choice: React.FC<{at: number; dur: number; options: string[]; corre
   const t = sec - at;
   if (t < 0 || t > dur) return null;
   const outT = clamp((t - (dur - 0.25)) / 0.25);
-  const sc = outT > 0 ? 1 - outT * 0.5 : popScale(t / 0.3);
+  const sc = outT > 0 ? 1 - outT * 0.5 : popScale(t / POP_DUR);
   const revealed = sec >= revealAt;
   const hover = choiceHoverAt(sec, at, revealAt, options.length, correct);
   const bw = (CONTENT_W - 24) / 2;
@@ -270,7 +271,7 @@ export const Keyword: React.FC<{at: number; dur: number; text: string}> = ({at, 
   const {sec} = useSec();
   const t = sec - at;
   if (t < 0 || t > dur) return null;
-  const inP = clamp(t / 0.3);
+  const inP = clamp(t / POP_DUR);
   const lines = word.split('\n');
   const size = lines.length > 1 ? 104 : 136;
   const tilt = (1 - easeOut(inP)) * -8;
@@ -319,8 +320,9 @@ export const Caption: React.FC<{chunks: CaptionChunk[]}> = ({chunks}) => {
           {words.map((w, i) => {
             const spoken = i <= cur;
             const isCur = i === cur && !done;
-            // short words (<= 2 letters) stick to the next one, the last word sticks to the previous one: no orphan lines
-            const glue = i < words.length - 1 && (clean(w.w).length <= 2 || i === words.length - 2);
+            // short and function words stick to the next one, the last word sticks to the previous one: no line ends on
+            // « qui » or « le », no orphan word
+            const glue = i < words.length - 1 && (clean(w.w).length <= 2 || isWeak(w) || i === words.length - 2);
             return (
               <React.Fragment key={i}>
                 <span
@@ -418,13 +420,13 @@ export const EndCard: React.FC<{at: number; logoAt: number; continueAt: number; 
     <>
       {!logo && (
         <>
-          <div style={{position: 'absolute', inset: 0, transform: `scale(${popScale(t / 0.3)})`, transformOrigin: `${CX}px ${BANNER_CY}px`}}>
+          <div style={{position: 'absolute', inset: 0, transform: `scale(${popScale(t / POP_DUR)})`, transformOrigin: `${CX}px ${BANNER_CY}px`}}>
             <Panel y={BANNER.y} h={BANNER.h} fill="ink" border="accent">
               <div style={{...text(120, A), position: 'absolute', width: CONTENT_W, textAlign: 'center', top: 40, textShadow: `${U}px ${U}px 0 ${PAL.r3}`}}>NIVEAU TERMINÉ</div>
             </Panel>
           </div>
           {t > 0.5 && (
-            <div style={{position: 'absolute', left: MARGIN, width: CONTENT_W, top: ZONE.action.y + 3 * U, display: 'flex', justifyContent: 'center', gap: 24, transform: `scale(${popScale((t - 0.5) / 0.3)})`}}>
+            <div style={{position: 'absolute', left: MARGIN, width: CONTENT_W, top: ZONE.action.y + 3 * U, display: 'flex', justifyContent: 'center', gap: 24, transform: `scale(${popScale((t - 0.5) / POP_DUR)})`}}>
               {Array.from({length: total}, (_, i) => (
                 <PixelSprite key={i} rows={HOURGLASS} legend={HOURGLASS_LEGEND} scale={8} />
               ))}
@@ -440,7 +442,7 @@ export const EndCard: React.FC<{at: number; logoAt: number; continueAt: number; 
       )}
       {logo && (
         <>
-          <div style={{position: 'absolute', inset: 0, transform: `scale(${popScale(lt / 0.3)})`, transformOrigin: `${CX}px ${BANNER_CY}px`}}>
+          <div style={{position: 'absolute', inset: 0, transform: `scale(${popScale(lt / POP_DUR)})`, transformOrigin: `${CX}px ${BANNER_CY}px`}}>
             <Panel y={BANNER.y} h={BANNER.h} fill="ink" border="cream">
               <div style={{position: 'absolute', left: 0, width: CONTENT_W, top: 0, height: BANNER.h, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 32}}>
                 <PixelSprite rows={HOURGLASS} legend={HOURGLASS_LEGEND} scale={12} />
