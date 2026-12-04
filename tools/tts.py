@@ -1,6 +1,7 @@
 """Generates TTS takes (voice Charon) from the fenced block under "## Texte envoyé au TTS" of script.md.
 
-Usage: tts.py <slug> [--takes N]      ->  episodes/<slug>/voix/take1.wav ... takeN.wav
+Usage: tts.py <slug> [--takes N]      ->  N new takes in episodes/<slug>/voix/, numbered after the existing ones
+(take1..take3 the first time, then take4..take6, ...): an existing take is never overwritten.
 The key OPENROUTER_API_KEY comes from the environment or from the .env at the repo root (never printed).
 """
 import argparse, concurrent.futures as cf, json, os, pathlib, re, sys, urllib.request
@@ -40,5 +41,8 @@ def run(t):
     return t
 
 
+existing = [int(m.group(1)) for f in out.iterdir() if (m := re.fullmatch(r"take(\d+)\.wav", f.name))]
+first = max(existing, default=0) + 1
 with cf.ThreadPoolExecutor(min(a.takes, 4)) as ex:
-    print("takes:", list(ex.map(run, range(1, a.takes + 1))))
+    done = list(ex.map(run, range(first, first + a.takes)))
+print("new takes:", ", ".join(f"voix/take{t}.wav" for t in done))

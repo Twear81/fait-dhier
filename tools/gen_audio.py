@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Generate chiptune audio for the reel-pixel channel (stdlib only).
+"""Generate the chiptune audio of Fait d'hier (stdlib only).
 
 Outputs (44.1 kHz, 16-bit, mono WAV, peak -3 dBFS):
-  musique/theme-geo.wav   ~32 s seamless loop, 105 BPM, C major, 14 bars
-  sfx/start.wav, fact.wav, checkpoint.wav, pop.wav, select.wav, ship.wav
+  assets/musique/theme-geo.wav   ~32 s seamless loop, 105 BPM, C major, 14 bars
+  assets/sfx/start.wav, fact.wav, checkpoint.wav, pop.wav, select.wav, ship.wav
 
 Channels for the theme: NES-like pulse lead (25% duty, vibrato, soft
 envelope), triangle bass, soft triangle pad, noise hi-hat and light kick.
-Run: python3 gen_audio.py
+Run from the repo root: python3 tools/gen_audio.py  (overwrites the files in assets/)
 """
 import math
 import os
@@ -18,9 +18,9 @@ from array import array
 
 SR = 44100
 PEAK = 10 ** (-3 / 20)  # -3 dBFS
-HERE = os.path.dirname(os.path.abspath(__file__))
-MUSIC_DIR = os.path.join(HERE, "musique")
-SFX_DIR = os.path.join(HERE, "sfx")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MUSIC_DIR = os.path.join(ROOT, "assets", "musique")
+SFX_DIR = os.path.join(ROOT, "assets", "sfx")
 
 
 # ---------------------------------------------------------------- primitives

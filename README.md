@@ -7,12 +7,16 @@ Les règles du projet (DA, 3 couches de code, commandes) sont dans [CLAUDE.md](C
 
 ## Commandes
 
-Depuis la racine, après `npm install` (et un `tools/.venv` avec `faster-whisper` pour l'alignement).
+Depuis la racine, après `npm install`. Pour l'alignement (`npm run align`), il faut aussi l'environnement Python et `ffmpeg` :
+
+```
+uv venv -p 3.12 tools/.venv && uv pip install -p tools/.venv -r tools/requirements.txt
+```
 
 | Commande | Rôle |
 |---|---|
 | `npm run new -- <slug>` | crée `episodes/<slug>/` depuis le modèle |
-| `npm run tts -- <slug> [--takes 3]` | prises TTS (`OPENROUTER_API_KEY` dans l'environnement ou `.env`) |
+| `npm run tts -- <slug> [--takes 3]` | nouvelles prises TTS, numérotées après les existantes (`OPENROUTER_API_KEY` dans l'environnement ou `.env`) |
 | `npm run align -- <slug> <prise>` | atempo, Whisper, `voix/words.json`, `video/timeline.json` |
 | `npm run studio` | prévisualisation de tous les épisodes |
 | `npm run still -- <slug> <frame>` | image fixe dans `out/<slug>/` |

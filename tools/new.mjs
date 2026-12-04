@@ -21,8 +21,35 @@ for (const d of ['voix', 'video/scenes']) fs.mkdirSync(path.join(dest, d), {recu
 const theme = worlds[slug.split('-')[0]];
 // video/index.ts is only created once the voice is aligned (timeline.json), so that the studio never loads an unfinished episode
 const note = path.join(dest, 'video/README.md');
+const T = '`'.repeat(3);
 fs.writeFileSync(
   note,
-  `# ${slug}\n\nTheme : \`${theme}\`. Apres \`npm run align -- ${slug} <prise>\`, creer \`index.ts\` avec\n\`defineEpisode({slug: '${slug}', theme: '${theme}', voice: '../voix/final.wav', skin, timeline, beats})\`\n(voir episodes/geo-01-tristan-da-cunha/video/index.ts). Les scenes uniques vont dans \`scenes/\`.\n`,
+  `# ${slug}
+
+Thème : \`${theme}\`. Une fois la voix alignée (\`npm run align -- ${slug} <prise>\`, qui crée \`timeline.json\`),
+créer \`index.ts\` ici (modèle complet : episodes/geo-01-tristan-da-cunha/video/index.ts) :
+
+${T}ts
+import {defineEpisode} from '../../../engine/core/defineEpisode';
+import timeline from './timeline.json';
+
+export default defineEpisode({
+  slug: '${slug}',
+  theme: '${theme}',
+  voice: '../voix/final.wav',
+  title: 'Titre affiché',
+  hud: {level: 'Titre court', total: 5, showFrom: 0}, // total = nombre de faits à débloquer
+  credits: ['source 1', 'source 2'], // sources de l'écran de fin (cf. fact-check de script.md)
+  skin: {outfit: 'fisherman'}, // skin d'Uto du jour
+  // audio: {musicDb: -18, sfxDb: 0}, // optionnel
+  timeline,
+  beats: (t, skin) => [
+    // {...t.spec('01'), scene, hl: [], ui: []}, un objet par beat de timeline.json
+  ],
+});
+${T}
+
+Les scènes uniques à l'épisode vont dans \`scenes/\`. L'épisode n'apparaît dans le Studio qu'une fois \`index.ts\` et \`../voix/final.wav\` présents.
+`,
 );
 console.log(`created episodes/${slug}/ (${fs.readdirSync(dest).join(', ')}), theme ${theme}`);
