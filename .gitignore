@@ -7,11 +7,13 @@ __pycache__/
 moteur/public/audio/
 
 # Contenu tiers (vidéo de référence) : à garder en local uniquement
-reference/ref.mp4
-reference/contact.png
+docs/reference/ref.mp4
+docs/reference/contact.png
+
+# Résultats de rendu (vidéos, stills) : jamais versionnés
+out/
 
 # Divers
-out/
 .DS_Store
 *.log
 .env*

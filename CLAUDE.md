@@ -1,0 +1,85 @@
+# Fait d'hier : règles du projet
+
+Chaîne de vidéos verticales (Reels / TikTok / Shorts, ~60 s) d'anecdotes en pixel art, habillées comme un jeu rétro.
+Chaque vidéo est un **niveau**, chaque thème est un **monde**, la mascotte s'appelle **Uto**.
+Langue du contenu : français.
+
+## Arborescence
+
+```
+fait-dhier/
+├── CLAUDE.md               ← ce fichier (règles, à lire en premier)
+├── docs/
+│   ├── PLAN.md             ← historique des décisions
+│   ├── pipeline.md         ← étapes de production d'un épisode + définition de « terminé »
+│   ├── guide-sujets.md     ← comment creuser un sujet
+│   ├── da/
+│   │   ├── 00-bible.md     ← DA transversale (s'applique à TOUT)
+│   │   ├── univers.md      ← l'univers « partie de jeu » (modes, grammaire, collection)
+│   │   └── theme-*.md      ← une fiche par monde (géographie, histoire, cinéma, culture G)
+│   └── reference/          ← analyses de vidéos de référence (les vidéos tierces ne sont pas versionnées)
+├── episodes/
+│   ├── _modele/            ← modèle copié par `npm run new`
+│   └── <slug>/             ← TOUT ce qui concerne un épisode
+│       ├── brief.md        ← idée, angle, faits (rempli avec l'utilisateur)
+│       ├── script.md       ← beats, texte TTS, fact-check + sources
+│       ├── voix/           ← prises TTS, final.wav, words.json
+│       └── video/          ← code Remotion propre à l'épisode
+│           ├── index.ts    ← defineEpisode({...}) : thème, skin, beats
+│           ├── scenes/     ← scènes uniques à cet épisode
+│           └── timeline.json (généré par l'alignement)
+├── engine/                 ← moteur Remotion partagé
+│   ├── core/               ← commun à TOUTES les vidéos
+│   └── themes/<monde>/     ← commun à un monde
+├── assets/                 ← musiques (par monde) et SFX partagés
+├── tools/                  ← scripts (tts, alignement, checks, rendu, création d'épisode)
+├── lab/                    ← explorations (tests de voix…), jamais utilisées en production
+└── out/                    ← RÉSULTATS de rendu, jamais versionnés (git-ignorés)
+    └── <slug>/<slug>_vNN.mp4, stills
+```
+
+**Slug d'épisode** : `<monde>-<NN>-<sujet>`, en minuscules ASCII avec tirets. Exemple : `geo-01-tristan-da-cunha`.
+Préfixes de monde : `geo`, `hist`, `cine`, `cg`.
+
+## Les 3 couches du code (règle d'or)
+
+| Couche | Contient | Peut importer |
+|---|---|---|
+| `engine/core` | Grille pixel, palette de base, zones de layout, polices, UI de jeu (HUD, sous-titres, FAIT DÉBLOQUÉ, checkpoint, choix, carte de niveau, écran de fin), rig d'Uto + âges, PNJ génériques, particules, ciels, transitions, rendu d'épisode, timing, mix audio | rien d'autre que lui-même |
+| `engine/themes/<monde>` | `ThemeConfig` (couleurs, cadre d'UI, musique, libellé du monde), palette du monde, **kit de scènes réutilisables** du monde (ex. géo : carte du monde, océan, côte, village) | `core` |
+| `episodes/<slug>/video` | Beats, skin d'Uto du jour, scènes uniques | `core` + **son** thème (jamais un autre épisode) |
+
+**Règle de promotion** : on code d'abord dans l'épisode.
+Dès qu'un élément sert à **2 épisodes du même monde**, il monte dans le thème.
+Dès qu'il sert à **2 mondes**, il monte dans `core`.
+On ne modifie jamais `core` pour un besoin propre à un épisode : on ajoute un paramètre ou un point d'extension.
+
+## Règles DA non négociables (détails dans docs/da/00-bible.md)
+
+- 1080×1920, 30 fps. Art sur grille logique **180×320, ×6**, nearest-neighbour, coordonnées entières.
+- Couleurs de l'art uniquement depuis les palettes (base + monde). Pas de couleur en dur dans les scènes.
+- Zones verticales : HUD 3–9 % · bannière 10–22 % · **action 23–62 %** · sous-titres 64–76 % · bas 24 % décor seul.
+  Marges horizontales symétriques de 96 px, UI centrée. Rien qui bouge sous les sous-titres.
+- Une seule cible visuelle par plan, et Uto est la cible quand il est à l'écran.
+- Chaque animation se termine ≥ 0,5 s avant la fin de son beat (vérifié par `npm run check`).
+- L'écharpe orange d'Uto est présente sur tous les skins.
+- Texte TTS : écrire « Uteau » pour Uto, épeler les sigles, écrire les nombres en lettres.
+
+## Commandes (depuis la racine)
+
+| Commande | Rôle |
+|---|---|
+| `npm run new -- <slug>` | crée `episodes/<slug>/` depuis le modèle |
+| `npm run tts -- <slug> [--takes 3]` | génère les prises Charon depuis le bloc TTS de `script.md` (clé `OPENROUTER_API_KEY` dans `.env`) |
+| `npm run align -- <slug> <prise>` | atempo, transcription Whisper, `words.json`, `timeline.json` |
+| `npm run studio` | prévisualisation de tous les épisodes |
+| `npm run still -- <slug> <frame>` | image fixe dans `out/<slug>/` |
+| `npm run render -- <slug>` | vidéo dans `out/<slug>/<slug>_vNN.mp4` (numéro auto), après `check` |
+| `npm run check` | typecheck + timing + palette + zones |
+
+## Façon de travailler
+
+- Avant de produire un épisode : `brief.md` puis `script.md` validés par l'utilisateur (voir docs/pipeline.md).
+- Le travail de code React lourd peut être délégué à un sous-agent Sonnet avec une spec précise. La DA et la relecture des images restent chez l'agent principal.
+- Relire soi-même les stills (ouvrir les PNG) avant d'annoncer un rendu. Ne jamais déclarer « terminé » sans avoir lancé `npm run check`.
+- Commits : un commit par étape cohérente, message en français.
