@@ -1,0 +1,17 @@
+# Dépendances et environnements
+node_modules/
+.venv/
+__pycache__/
+
+# Copies générées par `npm run sync`
+moteur/public/audio/
+
+# Contenu tiers (vidéo de référence) : à garder en local uniquement
+reference/ref.mp4
+reference/contact.png
+
+# Divers
+out/
+.DS_Store
+*.log
+.env*

@@ -1,0 +1,59 @@
+# Brief sujet : [titre provisoire]
+
+> Copie ce fichier en `script/brief-<sujet>.md` et remplis ce que tu peux. Le vrac est bienvenu.
+> Repères : [guide-sujets.md](../guide-sujets.md)
+
+## Express
+- **Le fait en une phrase :**
+- **Ce qui m'a fait réagir (et quand) :**
+- **« Tu » est… (où, quand, qui) :**
+- **L'image que je vois :**
+- **Sources :**
+
+## Faits (du plus fort au plus faible)
+| # | Fait | Certitude (sûr / probable / légende) | Source | Idée visuelle (§4) |
+|---|---|---|---|---|
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
+
+- **Le retournement :**
+- **La fausse croyance à démonter :**
+- **La question quiz A/B :**
+
+## Ton
+- Émotion finale visée :
+- Ton : complice / sérieux / absurde / épique
+- Limites ou sensibilités :
+
+## Jeu
+- Monde : Géo / Histoire / Cinéma / Culture G / autre :
+- Mode : Nouvelle partie / Voyage dans le temps / Coulisses / Speedrun / Boss / Game over / Easter egg / nouveau :
+- Durée envisagée :
+
+## Visuel
+- Lieu, époque, saison, heure, lumière :
+- Décors indispensables (3 à 5) :
+- Objets iconiques :
+- Références (liens, images) :
+- Clichés à éviter :
+
+## Uto
+- Skin (tenue, couleurs, accessoire) :
+- Geste signature :
+- Nom du skin :
+- Âges ou étapes traversés :
+
+## PNJ et répliques
+-
+
+## Son
+- Ambiance :
+- Bruitages spécifiques :
+- Prononciations délicates :
+
+## Série
+- Suite ou épisode jumeau possible :
+- Format récurrent ?
+
+## Notes en vrac
