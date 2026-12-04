@@ -1,5 +1,7 @@
 /** Layout constants of the 1080x1920 frame (see CLAUDE.md: zones and margins). */
-export const U = 8; // one logical pixel in final resolution (135x240 grid x8)
+/** UI grid step in final px: UI edges, borders and offsets snap to 8 px (bible: « bords calés sur la grille de 8 px »).
+ * Not the art grid: the art is drawn on 180x320 logical px scaled x6 (SCALE in pixel/draw.ts). */
+export const U = 8;
 export const CANVAS = {w: 1080, h: 1920};
 export const FPS = 30;
 /** Strict vertical layout (px on 1080x1920). */

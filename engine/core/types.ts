@@ -98,6 +98,7 @@ export type EpisodeData = {
   durationSec: number;
   hud: {level: string; total: number; showFrom: number};
   beats: Beat[];
+  /** musicDb: music level under speech; sfxDb: offset added to every SFX level of SFX_DB (0 = as designed) */
   audio: {musicDb: number; sfxDb: number};
   /** sources scrolled on the end card (first line = heading) */
   credits: string[];

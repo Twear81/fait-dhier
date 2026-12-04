@@ -52,7 +52,8 @@ export type EpisodeDef = {
   voice: string;
   title: string;
   hud: {level: string; total: number; showFrom: number};
-  audio?: {musicDb: number; sfxDb: number};
+  /** musicDb: music level under speech (default -18); sfxDb: offset on every SFX level (default 0) */
+  audio?: {musicDb?: number; sfxDb?: number};
   /** sources shown on the end card, e.g. ['tristandacunha.org', 'BBC News (2005)'] */
   credits: string[];
   /** Uto's skin of the day */
@@ -80,7 +81,7 @@ export const defineEpisode = (def: EpisodeDef): EpisodeBundle => {
       voice: `episodes/${def.slug}/voice.wav`,
       durationSec: t.duration,
       hud: def.hud,
-      audio: def.audio ?? {musicDb: -18, sfxDb: -6},
+      audio: {musicDb: def.audio?.musicDb ?? -18, sfxDb: def.audio?.sfxDb ?? 0},
       credits: ['SOURCES', ...def.credits],
       beats,
     },

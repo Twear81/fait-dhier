@@ -17,7 +17,7 @@ export default defineEpisode({
   voice: '../voix/final.wav',
   title: 'Tristan da Cunha',
   hud: {level: 'Tristan da Cunha', total: 5, showFrom: 0},
-  audio: {musicDb: -18, sfxDb: -6},
+  audio: {musicDb: -18},
   skin: {outfit: 'fisherman'},
   credits: ['tristandacunha.org', 'Wikipédia', 'BBC News (2005)', 'History Today', 'Hansard (1961)', 'LADbible (2023)'],
   timeline,

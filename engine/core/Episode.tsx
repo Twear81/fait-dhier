@@ -166,7 +166,7 @@ export const Episode: React.FC<{data: EpisodeData; chunks: CaptionChunk[]; guide
         <Audio name="Voix" src={staticFile(data.voice)} volume={dbToGain(MIX_DB)} />
         {music && <Music src={music} gain={plan.musicGain} />}
         {plan.sfx.map((e, i) => (
-          <Audio key={i} name={`sfx ${e.name}`} from={Math.round(e.at * fps)} src={staticFile(e.file)} volume={dbToGain(MIX_DB + e.db)} />
+          <Audio key={i} name={`sfx ${e.name}`} from={Math.round(e.at * fps)} src={staticFile(e.file)} volume={dbToGain(MIX_DB + data.audio.sfxDb + e.db)} />
         ))}
       </AbsoluteFill>
     </ThemeProvider>
