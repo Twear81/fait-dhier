@@ -1,7 +1,7 @@
 # Brief sujet : [titre provisoire]
 
-> Copie ce fichier en `script/brief-<sujet>.md` et remplis ce que tu peux. Le vrac est bienvenu.
-> Repères : [guide-sujets.md](../guide-sujets.md)
+> Créé par `npm run new -- <slug>` dans `episodes/<slug>/brief.md` : remplis ce que tu peux. Le vrac est bienvenu.
+> Repères : [guide-sujets.md](../../docs/guide-sujets.md)
 
 ## Express
 - **Le fait en une phrase :**
