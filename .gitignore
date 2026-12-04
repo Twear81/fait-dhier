@@ -7,6 +7,12 @@ __pycache__/
 public/
 engine/generated/
 
+# Audio de travail : gardé en local, pas versionné (seuls voix/final.wav et voix/words.json le sont)
+episodes/*/voix/*.wav
+!episodes/*/voix/final.wav
+lab/**/*.wav
+lab/**/*.mp3
+
 # Contenu tiers (vidéo de référence) : à garder en local uniquement
 docs/reference/ref.mp4
 docs/reference/contact.png
@@ -17,4 +23,6 @@ out/
 # Divers
 .DS_Store
 *.log
-.env*
+.env
+.env.*
+!.env.example

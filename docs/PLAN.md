@@ -157,6 +157,9 @@ Tu écoutes, tu choisis. La voix choisie (description ou échantillon de référ
 
 ## 8. Étapes
 
+> Historique : les chemins de cette section et de la suivante (`script/`, `audio/`, `moteur/`, `rendu/`) sont ceux du prototype.
+> L'arborescence actuelle est décrite dans [CLAUDE.md](../CLAUDE.md).
+
 | # | Étape | Livrable |
 |---|---|---|
 | 1 | Script FR + fact-check + découpage en beats | `script/episode-01.md` |
@@ -169,7 +172,9 @@ Tu écoutes, tu choisis. La voix choisie (description ou échantillon de référ
 
 Les étapes 2 et 3 sont indépendantes et peuvent se faire en parallèle.
 
-## Arborescence
+## Arborescence (obsolète)
+
+> Remplacée par celle de [CLAUDE.md](../CLAUDE.md) (`docs/`, `episodes/<slug>/`, `engine/`, `tools/`, `out/`).
 
 ```
 reel-pixel/

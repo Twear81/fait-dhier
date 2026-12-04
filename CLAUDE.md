@@ -23,7 +23,7 @@ fait-dhier/
 │   └── <slug>/             ← TOUT ce qui concerne un épisode
 │       ├── brief.md        ← idée, angle, faits (rempli avec l'utilisateur)
 │       ├── script.md       ← beats, texte TTS, fact-check + sources
-│       ├── voix/           ← prises TTS, final.wav, words.json
+│       ├── voix/           ← prises TTS (locales, non versionnées), final.wav, words.json
 │       └── video/          ← code Remotion propre à l'épisode
 │           ├── index.ts    ← defineEpisode({...}) : thème, skin, beats
 │           ├── scenes/     ← scènes uniques à cet épisode
@@ -70,7 +70,7 @@ On ne modifie jamais `core` pour un besoin propre à un épisode : on ajoute un 
 | Commande | Rôle |
 |---|---|
 | `npm run new -- <slug>` | crée `episodes/<slug>/` depuis le modèle |
-| `npm run tts -- <slug> [--takes 3]` | génère les prises Charon depuis le bloc TTS de `script.md` (clé `OPENROUTER_API_KEY` dans `.env`) |
+| `npm run tts -- <slug> [--takes 3]` | génère de nouvelles prises Charon depuis le bloc TTS de `script.md`, numérotées après les existantes (clé `OPENROUTER_API_KEY` dans `.env`) |
 | `npm run align -- <slug> <prise>` | atempo, transcription Whisper, `words.json`, `timeline.json` |
 | `npm run studio` | prévisualisation de tous les épisodes |
 | `npm run still -- <slug> <frame>` | image fixe dans `out/<slug>/` |
