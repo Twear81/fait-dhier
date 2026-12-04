@@ -20,7 +20,7 @@ Chaque étape a un **livrable** et une **validation**. On ne passe pas à l'éta
 - [ ] `npm run check` passe (types, timing, palette, zones, imports).
 - [ ] Check-list visuelle de la [bible §13](da/00-bible.md) cochée sur les stills.
 - [ ] Prononciation vérifiée à l'écoute (noms propres, sigles, Uto).
-- [ ] Tous les faits ✅ ou marqués ⚠️ assumés dans `script.md`, et les sources dans l'écran de fin.
+- [ ] Tous les faits ✅ ou marqués ⚠️ assumés dans `script.md`, et les sources dans l'écran de fin (champ `credits` de `video/index.ts`).
 - [ ] Durée conforme au mode, accroche lisible sans le son.
 - [ ] Commit fait. Les vidéos restent dans `out/`, qui n'est pas versionné.
 
@@ -31,7 +31,7 @@ Chaque étape a un **livrable** et une **validation**. On ne passe pas à l'éta
 | une scène qui ne sert qu'à cet épisode | `episodes/<slug>/video/scenes/` |
 | une scène utile à d'autres épisodes du même monde | `engine/themes/<monde>/` (règle de promotion) |
 | un composant utile à tous les mondes | `engine/core/` |
-| une musique ou un SFX | `assets/` |
+| une musique ou un SFX | `assets/musique/` ou `assets/sfx/<nom>.wav` (nom exact : start, fact, checkpoint, pop, select, ship) |
 | un test, un essai de voix | `lab/` |
 | une vidéo ou un still rendu | `out/<slug>/` (automatique) |
 | une décision de DA | `docs/da/` (bible si transversale, fiche de monde sinon) |

@@ -25,14 +25,17 @@ fait-dhier/
 │       ├── script.md       ← beats, texte TTS, fact-check + sources
 │       ├── voix/           ← prises TTS (locales, non versionnées), final.wav, words.json
 │       └── video/          ← code Remotion propre à l'épisode
-│           ├── index.ts    ← defineEpisode({...}) : thème, skin, beats
+│           ├── index.ts    ← defineEpisode({...}) : thème, skin, sources (credits), beats
 │           ├── scenes/     ← scènes uniques à cet épisode
 │           └── timeline.json (généré par l'alignement)
 ├── engine/                 ← moteur Remotion partagé
 │   ├── core/               ← commun à TOUTES les vidéos
-│   └── themes/<monde>/     ← commun à un monde
-├── assets/                 ← musiques (par monde) et SFX partagés
-├── tools/                  ← scripts (tts, alignement, checks, rendu, création d'épisode)
+│   ├── themes/<monde>/     ← commun à un monde
+│   ├── entry/              ← point d'entrée Remotion (une composition par épisode)
+│   └── generated/          ← registre des épisodes et des assets (généré par `npm run sync`, git-ignoré)
+├── assets/                 ← musiques (par monde) et SFX partagés (`sfx/<nom>.wav`, nom exact attendu par le moteur)
+├── public/                 ← copies pour staticFile() (générées par `npm run sync`, git-ignorées)
+├── tools/                  ← scripts (tts, alignement, checks, rendu, création d'épisode) + requirements.txt (venv Python)
 ├── lab/                    ← explorations (tests de voix…), jamais utilisées en production
 └── out/                    ← RÉSULTATS de rendu, jamais versionnés (git-ignorés)
     └── <slug>/<slug>_vNN.mp4, stills
@@ -72,6 +75,7 @@ On ne modifie jamais `core` pour un besoin propre à un épisode : on ajoute un 
 | `npm run new -- <slug>` | crée `episodes/<slug>/` depuis le modèle |
 | `npm run tts -- <slug> [--takes 3]` | génère de nouvelles prises Charon depuis le bloc TTS de `script.md`, numérotées après les existantes (clé `OPENROUTER_API_KEY` dans `.env`) |
 | `npm run align -- <slug> <prise>` | atempo, transcription Whisper, `words.json`, `timeline.json` |
+| `npm run sync` | régénère `engine/generated/` et `public/` (lancé automatiquement par studio, still, render, check) |
 | `npm run studio` | prévisualisation de tous les épisodes |
 | `npm run still -- <slug> <frame>` | image fixe dans `out/<slug>/` |
 | `npm run render -- <slug>` | vidéo dans `out/<slug>/<slug>_vNN.mp4` (numéro auto), après `check` |
