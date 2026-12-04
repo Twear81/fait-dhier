@@ -2,7 +2,7 @@ import React from 'react';
 import {useTime} from '../time';
 import {PAL, col, PalKey} from '../palette';
 import {useTheme} from '../theme/ThemeConfig';
-import {clamp, easeOut, rnd} from '../pixel/draw';
+import {clamp, easeOut, rnd, SCALE} from '../pixel/draw';
 import {
   FLAG_LEGEND, FLAG_WAVE, HOURGLASS, HOURGLASS_LEGEND, PLAY, PLAY_LEGEND,
 } from '../sprites/props';
@@ -10,7 +10,7 @@ import type {ActorSpec, CaptionChunk} from '../types';
 import {actorPos, RIG_H} from '../scenes/actors';
 import {PixelBox, PixelSprite} from './PixelParts';
 import {FLY_DUR} from '../timing';
-import {CONTENT_W, CX, labelText, MARGIN, outline, text, U, ZONE} from '../typography';
+import {BANNER, BANNER_CY, CANVAS, CONTENT_W, CX, labelText, MARGIN, outline, text, U, ZONE} from '../typography';
 
 /** absolute frame / seconds (UI specs are in absolute seconds, even inside a <Timed> Sequence) */
 export const useSec = useTime;
@@ -58,7 +58,7 @@ export const Hud: React.FC<{level: string; total: number; count: number; lastInc
         <div style={{...text(40, 'cream'), position: 'absolute', left: 104, top: 28}}>{level.toUpperCase()}</div>
       </PixelBox>
       <PixelBox
-        x={1080 - MARGIN - HUD_W}
+        x={CANVAS.w - MARGIN - HUD_W}
         y={y}
         w={HUD_W}
         h={h}
@@ -79,6 +79,8 @@ export const Hud: React.FC<{level: string; total: number; count: number; lastInc
 };
 
 /* ---------------- PRESS START flash (0.3 s) ---------------- */
+/** the PRESS START band sits in the action zone */
+const PRESS_Y = ZONE.action.y + 45 * U;
 export const PressFlash: React.FC<{at: number; dur: number}> = ({at, dur}) => {
   const th = useTheme();
   const A = th.accent;
@@ -91,7 +93,7 @@ export const PressFlash: React.FC<{at: number; dur: number}> = ({at, dur}) => {
       {white && <div style={{position: 'absolute', inset: 0, background: PAL.cream}} />}
       <div
         style={{
-          position: 'absolute', left: 0, width: 1080, top: 800, height: 120, background: PAL.ink,
+          position: 'absolute', left: 0, width: CANVAS.w, top: PRESS_Y, height: 15 * U, background: PAL.ink,
           display: 'flex', justifyContent: 'center', alignItems: 'center', opacity: f % 4 < 3 ? 1 : 0.0,
           boxShadow: `0 -${U}px 0 0 ${PAL[A]}, 0 ${U}px 0 0 ${PAL[A]}`,
         }}
@@ -113,9 +115,9 @@ export const LevelCard: React.FC<{at: number; dur: number; world?: string; title
   const inP = easeOut(clamp(t / 0.35));
   const outP = easeOut(clamp((t - (dur - 0.3)) / 0.3));
   const dy = snap(-320 * (1 - inP) - 320 * outP);
-  const y = 200 + dy;
+  const y = ZONE.banner.y + U + dy;
   return (
-    <Panel y={y} h={216} fill={th.levelCard.fill} border="ink">
+    <Panel y={y} h={ZONE.banner.h - 2 * U} fill={th.levelCard.fill} border="ink">
       <div style={{position: 'absolute', left: 0, top: 0, width: CONTENT_W, height: 64, background: PAL[th.levelCard.head]}} />
       <div style={{position: 'absolute', left: 24, top: 8}}>
         <PixelSprite rows={th.world.icon.rows} legend={th.world.icon.legend} scale={6} outline={false} />
@@ -143,8 +145,7 @@ export const FactUnlocked: React.FC<{at: number; label: string; dur?: number}> =
   if (t < 0 || t > dur) return null;
   const outT = clamp((t - (dur - 0.25)) / 0.25);
   const sc = outT > 0 ? 1 - outT * 0.6 : popScale(t / 0.3);
-  const y = 208;
-  const h = 200;
+  const {y, h} = BANNER;
   const sparks = Array.from({length: 14}, (_, i) => {
     const start = rnd(i + 11) * 0.5;
     const life = (t - start) / 0.8;
@@ -160,7 +161,7 @@ export const FactUnlocked: React.FC<{at: number; label: string; dur?: number}> =
   });
   return (
     <>
-      <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `scale(${sc})`, transformOrigin: `${CX}px ${y + h / 2}px`}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: CANVAS.w, height: CANVAS.h, transform: `scale(${sc})`, transformOrigin: `${CX}px ${y + h / 2}px`}}>
         <Panel y={y} h={h} fill="ink" border="accent">
           <div style={{position: 'absolute', left: 0, width: CONTENT_W, top: 20, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 24}}>
             <PixelSprite rows={HOURGLASS} legend={HOURGLASS_LEGEND} scale={6} />
@@ -208,8 +209,8 @@ export const Checkpoint: React.FC<{at: number; dur: number; label: string; clock
   const outP = easeOut(clamp((t - (dur - 0.3)) / 0.3));
   const dx = snap(-1200 * (1 - inP) + 1200 * outP);
   return (
-    <div style={{position: 'absolute', left: dx, top: 0, width: 1080, height: 1920}}>
-      <Panel y={208} h={200} fill="ink" border="cream">
+    <div style={{position: 'absolute', left: dx, top: 0, width: CANVAS.w, height: CANVAS.h}}>
+      <Panel y={BANNER.y} h={BANNER.h} fill="ink" border="cream">
         <div style={{position: 'absolute', left: 48, top: 40}}>
           {clock ? <ClockSprite angleSteps={Math.floor(t * 12)} /> : <PixelSprite rows={FLAG_WAVE(Math.floor(f / 6))} legend={FLAG_LEGEND} scale={8} style={{marginTop: -16}} />}
         </div>
@@ -237,15 +238,16 @@ export const Choice: React.FC<{at: number; dur: number; options: string[]; corre
   const revealed = sec >= revealAt;
   const hover = choiceHoverAt(sec, at, revealAt, options.length, correct);
   const bw = (CONTENT_W - 24) / 2;
-  const y = 216;
+  const y = ZONE.banner.y + 3 * U;
+  const h = ZONE.banner.h - 7 * U;
   return (
-    <div style={{position: 'absolute', inset: 0, transform: `scale(${sc})`, transformOrigin: `${CX}px ${y + 88}px`}}>
+    <div style={{position: 'absolute', inset: 0, transform: `scale(${sc})`, transformOrigin: `${CX}px ${y + h / 2}px`}}>
       {options.map((o, i) => {
         const isCorrect = revealed && i === correct;
         const flashOn = isCorrect && Math.floor((sec - revealAt) * 6) % 2 === 0;
         const dim = revealed && i !== correct;
         return (
-          <PixelBox key={i} x={MARGIN + i * (bw + 24)} y={y} w={bw} h={176} fill={flashOn ? A : 'ink'}
+          <PixelBox key={i} x={MARGIN + i * (bw + 24)} y={y} w={bw} h={h} fill={flashOn ? A : 'ink'}
             border={isCorrect ? A : hover === i ? 'cream' : th.frame} style={{opacity: dim ? 0.5 : 1}}>
             <div style={{...labelText(28, flashOn ? 'ink' : 'sky2'), position: 'absolute', left: 0, width: bw, textAlign: 'center', top: 20}}>{i === 0 ? 'CHOIX A' : 'CHOIX B'}</div>
             <div style={{...text(80, flashOn ? 'ink' : 'cream'), position: 'absolute', left: 0, width: bw, textAlign: 'center', top: 72}}>{o}</div>
@@ -349,7 +351,8 @@ export const HourglassFly: React.FC<{at: number; from: [number, number]}> = ({at
   const t = (sec - at) / FLY_DUR;
   if (t < 0 || t > 1) return null;
   const e = easeOut(t);
-  const to: [number, number] = [1080 - MARGIN - 368 + 24 + 28, ZONE.hud.y + 48];
+  // lands on the hourglass icon of the right HUD box
+  const to: [number, number] = [CANVAS.w - MARGIN - HUD_W + 52, ZONE.hud.y + 48];
   const x = from[0] + (to[0] - from[0]) * e;
   const y = from[1] + (to[1] - from[1]) * e - Math.sin(e * Math.PI) * 80;
   const sc = [1.5, 1.5, 1.25, 1.25, 1, 1, 1, 1, 1][Math.min(8, Math.floor(t * 9))];
@@ -381,12 +384,12 @@ export const NameTags: React.FC<{at: number; actors: ActorSpec[]; stagger?: numb
         const sx = actorPos(a, sec);
         const headTop = a.y - (a.rig === 'mini' ? RIG_H.mini : RIG_H.full);
         const row = a.tagRow ?? i % 2;
-        const targetY = snap(headTop * 6 - 96 - row * 80);
+        const targetY = snap(headTop * SCALE - 96 - row * 80);
         const y = snap(targetY - (1 - bounceOut(t)) * 500);
         const hero = !!a.hero;
         const w = snap(a.tag!.length * 18 + 40);
         return (
-          <div key={a.id} style={{position: 'absolute', left: snap(sx * 6 - w / 2), top: y, width: w}}>
+          <div key={a.id} style={{position: 'absolute', left: snap(sx * SCALE - w / 2), top: y, width: w}}>
             <PixelBox x={0} y={0} w={w} h={64} fill="ink" border={hero ? A : 'r4'} shadow={false}>
               <div style={{...text(40, hero ? A : 'cream'), position: 'absolute', width: w, textAlign: 'center', top: 16}}>{a.tag}</div>
             </PixelBox>
@@ -415,13 +418,13 @@ export const EndCard: React.FC<{at: number; logoAt: number; continueAt: number; 
     <>
       {!logo && (
         <>
-          <div style={{position: 'absolute', inset: 0, transform: `scale(${popScale(t / 0.3)})`, transformOrigin: `${CX}px 308px`}}>
-            <Panel y={208} h={200} fill="ink" border="accent">
+          <div style={{position: 'absolute', inset: 0, transform: `scale(${popScale(t / 0.3)})`, transformOrigin: `${CX}px ${BANNER_CY}px`}}>
+            <Panel y={BANNER.y} h={BANNER.h} fill="ink" border="accent">
               <div style={{...text(120, A), position: 'absolute', width: CONTENT_W, textAlign: 'center', top: 40, textShadow: `${U}px ${U}px 0 ${PAL.r3}`}}>NIVEAU TERMINÉ</div>
             </Panel>
           </div>
           {t > 0.5 && (
-            <div style={{position: 'absolute', left: MARGIN, width: CONTENT_W, top: 464, display: 'flex', justifyContent: 'center', gap: 24, transform: `scale(${popScale((t - 0.5) / 0.3)})`}}>
+            <div style={{position: 'absolute', left: MARGIN, width: CONTENT_W, top: ZONE.action.y + 3 * U, display: 'flex', justifyContent: 'center', gap: 24, transform: `scale(${popScale((t - 0.5) / 0.3)})`}}>
               {Array.from({length: total}, (_, i) => (
                 <PixelSprite key={i} rows={HOURGLASS} legend={HOURGLASS_LEGEND} scale={8} />
               ))}
@@ -429,7 +432,7 @@ export const EndCard: React.FC<{at: number; logoAt: number; continueAt: number; 
             </div>
           )}
           {t > 1.2 && (
-            <div style={{position: 'absolute', left: MARGIN, width: CONTENT_W, top: 584, textAlign: 'center', ...text(64, A), textShadow: `${outline('ink', 8)}`, opacity: f % 10 < 8 ? 1 : 0.4}}>
+            <div style={{position: 'absolute', left: MARGIN, width: CONTENT_W, top: ZONE.action.y + 18 * U, textAlign: 'center', ...text(64, A), textShadow: `${outline('ink', 8)}`, opacity: f % 10 < 8 ? 1 : 0.4}}>
               SKIN DÉBLOQUÉ
             </div>
           )}
@@ -437,9 +440,9 @@ export const EndCard: React.FC<{at: number; logoAt: number; continueAt: number; 
       )}
       {logo && (
         <>
-          <div style={{position: 'absolute', inset: 0, transform: `scale(${popScale(lt / 0.3)})`, transformOrigin: `${CX}px 308px`}}>
-            <Panel y={208} h={200} fill="ink" border="cream">
-              <div style={{position: 'absolute', left: 0, width: CONTENT_W, top: 0, height: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 32}}>
+          <div style={{position: 'absolute', inset: 0, transform: `scale(${popScale(lt / 0.3)})`, transformOrigin: `${CX}px ${BANNER_CY}px`}}>
+            <Panel y={BANNER.y} h={BANNER.h} fill="ink" border="cream">
+              <div style={{position: 'absolute', left: 0, width: CONTENT_W, top: 0, height: BANNER.h, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 32}}>
                 <PixelSprite rows={HOURGLASS} legend={HOURGLASS_LEGEND} scale={12} />
                 <div style={{...text(104, 'cream'), lineHeight: 0.92}}>
                   FAIT <span style={{color: PAL[A]}}>D'HIER</span>

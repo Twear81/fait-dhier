@@ -101,6 +101,20 @@ step('layout (zones)', () => {
   if (caption.y + caption.h > 1920 * 0.76 + 1) errs.push('captions go below 76 % of the height');
   if (margin * 2 + cw !== 1080) errs.push(`margins not symmetric: 2x${margin} + ${cw} != 1080`);
   if (cx !== 540) errs.push(`CX is ${cx}, expected 540`);
+  if (!/BANNER = \{y: ZONE\.banner\.y \+ \d+ \* U, h: ZONE\.banner\.h - \d+ \* U\}/.test(src)) errs.push('BANNER must stay derived from ZONE.banner');
+  return errs;
+});
+
+// 4b. the UI must place itself from layout.ts: no frame size literal anywhere else
+step('layout literals (no 1080 / 1920 outside layout.ts)', () => {
+  const errs = [];
+  for (const f of codeFiles) {
+    if (rel(f) === path.join('engine', 'core', 'layout.ts')) continue;
+    fs.readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
+      const m = line.replace(/\/\/.*$/, '').match(/\b(1080|1920)\b/);
+      if (m) errs.push(`${rel(f)}:${i + 1} literal ${m[1]}: use CANVAS.w / CANVAS.h / ZONE`);
+    });
+  }
   return errs;
 });
 

@@ -1,6 +1,6 @@
 /** Géographie scene kit: reusable scenes for every episode of the world "Géographie". */
 import React from 'react';
-import {pixelate} from '../../../core/pixel/draw';
+import {pixelate, SCALE} from '../../../core/pixel/draw';
 import {drawActors} from '../../../core/scenes/actors';
 import {FPS, text} from '../../../core/typography';
 import type {Scene} from '../../../core/types';
@@ -55,7 +55,7 @@ export const harbourScene = (o: {sign: {top: string; bottom: string}}): Scene =>
   draw: drawHarbour,
   sfx: (b) => [{at: b.start + 0.1, name: 'ship'}],
   overlay: () => (
-    <div style={{position: 'absolute', left: 6 * 105, width: 6 * 66, top: 6 * 121, height: 6 * 28, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
+    <div style={{position: 'absolute', left: SCALE * 105, width: SCALE * 66, top: SCALE * 121, height: SCALE * 28, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
       <div style={{...text(80, 'ink'), lineHeight: 0.9}}>{o.sign.top}</div>
       <div style={{...text(64, 'roofBlue'), lineHeight: 0.9}}>{o.sign.bottom}</div>
     </div>

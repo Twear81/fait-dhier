@@ -2,7 +2,7 @@ import {loadFont as loadJersey} from '@remotion/google-fonts/Jersey10';
 import {loadFont as loadSilk} from '@remotion/google-fonts/Silkscreen';
 import type React from 'react';
 import {col, PalKey} from './palette';
-export {CANVAS, CONTENT_W, CX, FPS, MARGIN, U, ZONE} from './layout';
+export {BANNER, BANNER_CY, CANVAS, CONTENT_W, CX, FPS, MARGIN, U, ZONE} from './layout';
 import {U} from './layout';
 
 /** Captions + big titles: Jersey 10 (best readability of the pixel fonts tested, see docs/da/00-bible.md) */

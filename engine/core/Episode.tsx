@@ -10,7 +10,7 @@ import {clamp, easeInOut, easeOut, lerp} from './pixel/draw';
 import {SceneView} from './scenes';
 import {Beat, Camera, CameraSpec, CaptionChunk, EpisodeData, UiSpec} from './types';
 import {Caption, Checkpoint, Choice, EndCard, FactUnlocked, Hud, HourglassFly, Keyword, LevelCard, NameTags, PressFlash} from './ui/GameUi';
-import {CX, fontFamily, ZONE} from './typography';
+import {BANNER_CY, CANVAS, CX, fontFamily, MARGIN, ZONE} from './typography';
 import {FACT_DUR, FLY_DELAY, FLY_DUR, limit, TAG_FALL, TAG_STAGGER} from './timing';
 import {frameWindow, Timed, useTime} from './time';
 
@@ -145,7 +145,7 @@ export const Episode: React.FC<{data: EpisodeData; chunks: CaptionChunk[]; guide
           return <Timed key={i} name={`${b.id} · fait débloqué`} {...w(u.at, u.at + dur)}><FactUnlocked at={u.at} label={u.label} dur={dur} /></Timed>;
         })}
         {plan.gains.map((t, i) => (
-          <Timed key={i} name="sablier → HUD" {...w(t + FLY_DELAY, t + FLY_DELAY + FLY_DUR)}><HourglassFly at={t + FLY_DELAY} from={[CX, 308]} /></Timed>
+          <Timed key={i} name="sablier → HUD" {...w(t + FLY_DELAY, t + FLY_DELAY + FLY_DUR)}><HourglassFly at={t + FLY_DELAY} from={[CX, BANNER_CY]} /></Timed>
         ))}
         {plan.allUi.map(({u}, i) =>
           u.type === 'pressFlash' ? <Timed key={i} name="press start" {...w(u.at, u.at + u.dur)}><PressFlash at={u.at} dur={u.dur} /></Timed> : null,
@@ -154,12 +154,13 @@ export const Episode: React.FC<{data: EpisodeData; chunks: CaptionChunk[]; guide
 
         {guides && (
           <>
-            {[ZONE.hud.y, ZONE.banner.y, ZONE.action.y, ZONE.caption.y, ZONE.caption.y + ZONE.caption.h, 1456].map((y, i) => (
+            {/* last line: top of the bottom 24 % (decor only), same y as the caption bottom, drawn in magenta */}
+            {[ZONE.hud.y, ZONE.banner.y, ZONE.action.y, ZONE.caption.y, ZONE.caption.y + ZONE.caption.h, ZONE.caption.y + ZONE.caption.h].map((y, i) => (
               <div key={i} style={{position: 'absolute', left: 0, right: 0, top: y, height: 2, background: i % 2 ? PAL.guideMagenta : PAL.guideCyan}} />
             ))}
             <div style={{position: 'absolute', top: 0, bottom: 0, left: CX - 1, width: 2, background: PAL.guideRed}} />
-            <div style={{position: 'absolute', top: 0, bottom: 0, left: 96, width: 2, background: PAL.guideRed}} />
-            <div style={{position: 'absolute', top: 0, bottom: 0, left: 982, width: 2, background: PAL.guideRed}} />
+            <div style={{position: 'absolute', top: 0, bottom: 0, left: MARGIN, width: 2, background: PAL.guideRed}} />
+            <div style={{position: 'absolute', top: 0, bottom: 0, left: CANVAS.w - MARGIN - 2, width: 2, background: PAL.guideRed}} />
           </>
         )}
 

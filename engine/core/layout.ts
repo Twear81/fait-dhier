@@ -16,3 +16,8 @@ export const MARGIN = 96;
 export const CONTENT_W = CANVAS.w - MARGIN * 2; // 888
 export const CX = CANVAS.w / 2;
 
+/** Panels of the banner zone (FAIT DÉBLOQUÉ, checkpoint, end card): 2 UI steps inside the zone. */
+export const BANNER = {y: ZONE.banner.y + 2 * U, h: ZONE.banner.h - 4 * U};
+/** vertical centre of the banner panels (pop-in origin, hourglass take-off) */
+export const BANNER_CY = BANNER.y + BANNER.h / 2;
+
