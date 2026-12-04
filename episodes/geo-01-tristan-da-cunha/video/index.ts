@@ -19,6 +19,7 @@ export default defineEpisode({
   hud: {level: 'Tristan da Cunha', total: 5, showFrom: 0},
   audio: {musicDb: -18, sfxDb: -6},
   skin: {outfit: 'fisherman'},
+  credits: ['tristandacunha.org', 'Wikipédia', 'BBC News (2005)', 'History Today', 'Hansard (1961)', 'LADbible (2023)'],
   timeline,
   beats: (t, skin) => {
     const {at, spec, T} = t;
@@ -32,7 +33,7 @@ export default defineEpisode({
       MINI('green', 30, 172, {tag: 'Green', tagRow: 0, outfit: 'red', skin: 1, longHair: true}),
       MINI('hagan', 46, 174, {tag: 'Hagan', tagRow: 1, outfit: 'blue', skin: 2}),
       MINI('lavarello', 62, 172, {tag: 'Lavarello', tagRow: 0, outfit: 'grey', skin: 3}),
-      {...UTO('adult', 90, 190), id: 'glass-ma', tag: 'Glass', tagRow: 0, outfit: 'wool', longHair: true, holdBaby: true, flip: false, mascot: false},
+      {...UTO('adult', 90, 190), id: 'glass-ma', tag: 'Glass', hero: true, tagRow: 0, outfit: 'wool', longHair: true, holdBaby: true, flip: false, mascot: false},
       MINI('repetto', 118, 172, {tag: 'Repetto', tagRow: 0, outfit: 'green', skin: 2}),
       MINI('rogers', 134, 174, {tag: 'Rogers', tagRow: 1, outfit: 'red', skin: 4, kid: true}),
       MINI('swain', 150, 172, {tag: 'Swain', tagRow: 0, outfit: 'fisherman', skin: 3}),

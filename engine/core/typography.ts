@@ -2,10 +2,10 @@ import {loadFont as loadJersey} from '@remotion/google-fonts/Jersey10';
 import {loadFont as loadSilk} from '@remotion/google-fonts/Silkscreen';
 import type React from 'react';
 import {col, PalKey} from './palette';
-export {CANVAS, CONTENT_W, CX, MARGIN, U, ZONE} from './layout';
+export {CANVAS, CONTENT_W, CX, FPS, MARGIN, U, ZONE} from './layout';
 import {U} from './layout';
 
-/** Captions + big titles: Jersey 10 (best readability of the tested pixel fonts, see rendu/font-test.png) */
+/** Captions + big titles: Jersey 10 (best readability of the pixel fonts tested, see docs/da/00-bible.md) */
 export const fontFamily = loadJersey('normal', {subsets: ['latin', 'latin-ext']}).fontFamily;
 /** Small capital-only UI labels */
 export const fontUi = loadSilk('normal', {weights: ['400', '700'], subsets: ['latin', 'latin-ext']}).fontFamily;

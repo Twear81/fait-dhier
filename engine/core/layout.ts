@@ -1,6 +1,7 @@
 /** Layout constants of the 1080x1920 frame (see CLAUDE.md: zones and margins). */
 export const U = 8; // one logical pixel in final resolution (135x240 grid x8)
 export const CANVAS = {w: 1080, h: 1920};
+export const FPS = 30;
 /** Strict vertical layout (px on 1080x1920). */
 export const ZONE = {
   hud: {y: 64, h: 96},

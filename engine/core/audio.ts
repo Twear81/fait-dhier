@@ -3,6 +3,13 @@ import type {EpisodeData, SfxName, UiSpec} from './types';
 export const dbToGain = (db: number) => Math.pow(10, db / 20);
 
 /**
+ * Master trim applied to every source. All our files are mono: <Audio> from @remotion/media copies a mono source to
+ * both channels at full level (the legacy remotion <Audio> used to put it 3 dB lower), so without this trim the mix
+ * is 3 dB louder than designed and the voice peaks hit 0 dBFS.
+ */
+export const MIX_DB = -3;
+
+/**
  * SFX level: files are normalised to -3 dBFS peak and the voice peaks at 0 dBFS, so -19 dB puts SFX peaks at
  * -22 dB relative to the voice peaks. pop/select (UI ticks) sit 4 dB lower.
  */

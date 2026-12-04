@@ -26,6 +26,8 @@ export type ActorSpec = {
   scale?: number;
   bride?: boolean;
   tag?: string;
+  /** name tag drawn in the accent colour (the family of Uto) */
+  hero?: boolean;
   tagRow?: number;
   walk?: {to: number; start: number; end: number};
   phase?: number;
@@ -46,7 +48,8 @@ export type UiSpec =
   | {type: 'tags'; at: number}
   | {type: 'endCard'; at: number; logoAt: number; continueAt: number};
 
-export type Env = {f: number; sec: number; lt: number; beat: Beat; cam: Camera; glow: boolean};
+/** f = absolute frame, sec = absolute seconds, lt = seconds since the beat start */
+export type Env = {f: number; fps: number; sec: number; lt: number; beat: Beat; cam: Camera; glow: boolean};
 export type SfxName = 'start' | 'fact' | 'checkpoint' | 'pop' | 'select' | 'ship';
 export type SceneSpan = {what: string; start: number; end: number};
 
@@ -96,4 +99,6 @@ export type EpisodeData = {
   hud: {level: string; total: number; showFrom: number};
   beats: Beat[];
   audio: {musicDb: number; sfxDb: number};
+  /** sources scrolled on the end card (first line = heading) */
+  credits: string[];
 };

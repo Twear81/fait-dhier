@@ -26,7 +26,7 @@ Un nouvel épisode est détecté automatiquement (`tools/sync-assets.mjs`) : auc
 ```
 engine/core/        commun à toutes les vidéos (pixel, UI de jeu, Uto, rendu, timing, audio)
 engine/themes/<monde>/   thème, palette et kit de scènes d'un monde
-engine/entry/       point d'entrée Remotion (Root, FontTest)
+engine/entry/       point d'entrée Remotion (Root)
 episodes/<slug>/    brief, script, voix/, video/ (index.ts, scenes/, timeline.json)
 assets/             musiques (par monde) et SFX
 tools/              scripts (tts, align, check, render, still, new, sync-assets)

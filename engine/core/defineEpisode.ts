@@ -53,6 +53,8 @@ export type EpisodeDef = {
   title: string;
   hud: {level: string; total: number; showFrom: number};
   audio?: {musicDb: number; sfxDb: number};
+  /** sources shown on the end card, e.g. ['tristandacunha.org', 'BBC News (2005)'] */
+  credits: string[];
   /** Uto's skin of the day */
   skin: UtoSkin;
   timeline: TimelineJson;
@@ -79,6 +81,7 @@ export const defineEpisode = (def: EpisodeDef): EpisodeBundle => {
       durationSec: t.duration,
       hud: def.hud,
       audio: def.audio ?? {musicDb: -18, sfxDb: -6},
+      credits: ['SOURCES', ...def.credits],
       beats,
     },
   };

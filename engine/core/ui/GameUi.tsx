@@ -1,8 +1,8 @@
 import React from 'react';
-import {useCurrentFrame, useVideoConfig} from 'remotion';
+import {useTime} from '../time';
 import {PAL, col, PalKey} from '../palette';
 import {useTheme} from '../theme/ThemeConfig';
-import {clamp, easeOut, rnd, hash2} from '../pixel/draw';
+import {clamp, easeOut, rnd} from '../pixel/draw';
 import {
   FLAG_LEGEND, FLAG_WAVE, HOURGLASS, HOURGLASS_LEGEND, PLAY, PLAY_LEGEND,
 } from '../sprites/props';
@@ -12,11 +12,8 @@ import {PixelBox, PixelSprite} from './PixelParts';
 import {FLY_DUR} from '../timing';
 import {CONTENT_W, CX, labelText, MARGIN, outline, text, U, ZONE} from '../typography';
 
-export const useSec = () => {
-  const f = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  return {f, sec: f / fps, fps};
-};
+/** absolute frame / seconds (UI specs are in absolute seconds, even inside a <Timed> Sequence) */
+export const useSec = useTime;
 
 const snap = (v: number, step = U) => Math.round(v / step) * step;
 /** stepped pop-in scale (keeps edges chunky) */
@@ -386,7 +383,7 @@ export const NameTags: React.FC<{at: number; actors: ActorSpec[]; stagger?: numb
         const row = a.tagRow ?? i % 2;
         const targetY = snap(headTop * 6 - 96 - row * 80);
         const y = snap(targetY - (1 - bounceOut(t)) * 500);
-        const hero = a.tag === 'Glass';
+        const hero = !!a.hero;
         const w = snap(a.tag!.length * 18 + 40);
         return (
           <div key={a.id} style={{position: 'absolute', left: snap(sx * 6 - w / 2), top: y, width: w}}>
@@ -401,13 +398,11 @@ export const NameTags: React.FC<{at: number; actors: ActorSpec[]; stagger?: numb
   );
 };
 
-void hash2;
-
 /* ---------------- End card (niveau terminé -> logo -> credits -> continue) ---------------- */
-const CREDITS = [
-  'SOURCES', 'tristandacunha.org', 'Wikipédia', 'BBC News (2005)', 'History Today', 'Hansard (1961)', 'LADbible (2023)',
-];
-export const EndCard: React.FC<{at: number; logoAt: number; continueAt: number; end: number}> = ({at, logoAt, continueAt, end}) => {
+/** `credits`: first line = heading (accent), then one source per line. `total` = facts of the level (all unlocked). */
+export const EndCard: React.FC<{at: number; logoAt: number; continueAt: number; end: number; total: number; credits: string[]}> = ({
+  at, logoAt, continueAt, end, total, credits,
+}) => {
   const th = useTheme();
   const A = th.accent;
   const {sec, f} = useSec();
@@ -427,10 +422,10 @@ export const EndCard: React.FC<{at: number; logoAt: number; continueAt: number; 
           </div>
           {t > 0.5 && (
             <div style={{position: 'absolute', left: MARGIN, width: CONTENT_W, top: 464, display: 'flex', justifyContent: 'center', gap: 24, transform: `scale(${popScale((t - 0.5) / 0.3)})`}}>
-              {[0, 1, 2, 3, 4].map((i) => (
+              {Array.from({length: total}, (_, i) => (
                 <PixelSprite key={i} rows={HOURGLASS} legend={HOURGLASS_LEGEND} scale={8} />
               ))}
-              <div style={{...text(64, 'cream'), marginLeft: 16, alignSelf: 'center'}}>5/5</div>
+              <div style={{...text(64, 'cream'), marginLeft: 16, alignSelf: 'center'}}>{total}/{total}</div>
             </div>
           )}
           {t > 1.2 && (
@@ -454,7 +449,7 @@ export const EndCard: React.FC<{at: number; logoAt: number; continueAt: number; 
           </div>
           <div style={{position: 'absolute', left: MARGIN, width: CONTENT_W, top: ZONE.action.y, height: ZONE.action.h, overflow: 'hidden'}}>
             <div style={{position: 'absolute', left: 0, width: CONTENT_W, top: ZONE.action.h - lt * 310, textAlign: 'center'}}>
-              {CREDITS.map((c, i) => (
+              {credits.map((c, i) => (
                 <div key={c} style={{...(i === 0 ? labelText(40, A) : text(72, 'cream')), marginBottom: 40, textShadow: outline('ink', 8)}}>{c}</div>
               ))}
             </div>

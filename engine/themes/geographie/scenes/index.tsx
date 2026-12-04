@@ -2,13 +2,16 @@
 import React from 'react';
 import {pixelate} from '../../../core/pixel/draw';
 import {drawActors} from '../../../core/scenes/actors';
-import {text} from '../../../core/typography';
+import {FPS, text} from '../../../core/typography';
 import type {Scene} from '../../../core/types';
 import {drawMap, MapTarget} from './map';
 import {drawOcean} from './ocean';
 import {drawFishing, drawHarbour, drawShip} from './sea';
 
 export type {MapTarget};
+
+/** pixelation block sizes of the map -> scene swap, one per frame */
+const SWAP_SIZES = [2, 3, 5, 8, 12, 12, 8, 5, 3, 2];
 
 /**
  * World map: fast zoom on `target` (Atlantic -> island), then a quick pixelation swap to the scene drawn by `then`.
@@ -17,13 +20,15 @@ export type {MapTarget};
 export const mapScene = (o: {zoom: {start: number; end: number}; target: MapTarget; then: Scene['draw']}): Scene => ({
   id: 'geo:map',
   draw: (ctx, e) => {
-    const SIZES = [2, 3, 5, 8, 12, 12, 8, 5, 3, 2];
-    const i = Math.floor((e.lt - o.zoom.end) * 30);
-    if (e.lt < o.zoom.end + 5 / 30) drawMap(ctx, e, o.zoom.start, o.zoom.end, o.target);
+    // one block size per frame, the scene swap happens in the middle of the ramp
+    // counted in whole frames: a float product like (lt - end) * fps lands on 4.9999 instead of 5
+    const i = Math.round(e.lt * e.fps) - Math.round(o.zoom.end * e.fps);
+    if (i < SWAP_SIZES.length / 2) drawMap(ctx, e, o.zoom.start, o.zoom.end, o.target);
     else o.then(ctx, e);
-    if (i >= 0 && i < SIZES.length) pixelate(ctx, SIZES[i]);
+    if (i >= 0 && i < SWAP_SIZES.length) pixelate(ctx, SWAP_SIZES[i]);
   },
-  spans: (b) => [{what: 'map-zoom', start: b.start, end: b.start + o.zoom.end + 5 / 30 + 10 / 30}],
+  // the ramp lasts SWAP_SIZES.length frames (FPS is fixed by the bible, see layout.ts)
+  spans: (b) => [{what: 'map-zoom', start: b.start, end: b.start + o.zoom.end + SWAP_SIZES.length / FPS}],
 });
 
 /** Distance view: a sea with a dashed circle growing around the destination. `circle` in seconds relative to the beat. */

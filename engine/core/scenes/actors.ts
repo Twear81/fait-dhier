@@ -14,7 +14,7 @@ export const actorPos = (a: ActorSpec, sec: number): number => {
 };
 
 /** Actors live in grid coordinates: x = centre, y = feet. */
-export const drawActor = (ctx: Ctx, a: ActorSpec, frame: number, sec: number, shade: PalKey = 'g3', glow = false) => {
+export const drawActor = (ctx: Ctx, a: ActorSpec, frame: number, sec: number, fps: number, shade: PalKey = 'g3', glow = false) => {
   const sx = Math.round(actorPos(a, sec));
   const sy = a.y;
   const moving = !!a.walk && sec >= a.walk.start && sec <= a.walk.end;
@@ -30,7 +30,7 @@ export const drawActor = (ctx: Ctx, a: ActorSpec, frame: number, sec: number, sh
   } else {
     drawMini(ctx, sx, sy, {outfit: a.outfit, skin: a.skin, t, flip, kid: a.kid, bride: a.bride, walk: a.anim === 'walk' || moving});
   }
-    if (a.prop === 'hoe') {
+  if (a.prop === 'hoe') {
     const dir = flip ? -1 : 1;
     line(ctx, 'wood3', sx + dir * 9, sy - 15, sx + dir * 9, sy);
     line(ctx, 'wood2', sx + dir * 10, sy - 15, sx + dir * 10, sy);
@@ -45,7 +45,7 @@ export const drawActor = (ctx: Ctx, a: ActorSpec, frame: number, sec: number, sh
   }
   if (a.holdBaby) {
     // swaddled baby cradled against the chest (face visible), a small heart pulsing above
-    const bob = Math.floor(((frame + (a.phase ?? 0)) / 30) * 2) % 2;
+    const bob = Math.floor(((frame + (a.phase ?? 0)) / fps) * 2) % 2;
     const dir = flip ? -1 : 1;
     const bx = sx - 6 - dir * 6;
     const by = sy - 11 + bob;
@@ -53,8 +53,8 @@ export const drawActor = (ctx: Ctx, a: ActorSpec, frame: number, sec: number, sh
     ellipse(ctx, 'cream', bx + 6, by + 6, 10, 9);
     ctx.globalAlpha = 1;
     drawSprite(ctx, BABY3, glow ? {...BABY3_LEGEND, S: 'accentLight'} : BABY3_LEGEND, bx, by, {flip});
-    
-    const hp = ((frame + (a.phase ?? 0)) / 30) % 1.6;
+
+    const hp = ((frame + (a.phase ?? 0)) / fps) % 1.6;
     if (hp < 1.1) drawSprite(ctx, HEART, HEART_LEGEND, bx + 4 + dir * 9, by - 7 - Math.floor(hp * 5), {outline: null});
   }
 };
@@ -69,4 +69,4 @@ export const drawActors = (
   [...(e.beat.actors ?? [])]
     .map((a) => (mapper ? mapper(a) : a))
     .sort((a, b) => a.y - b.y)
-    .forEach((a) => drawActor(ctx, a, e.f, e.sec, shade, e.glow));
+    .forEach((a) => drawActor(ctx, a, e.f, e.sec, e.fps, shade, e.glow));
