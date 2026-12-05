@@ -118,6 +118,51 @@ step('layout literals (no 1080 / 1920 outside layout.ts)', () => {
   return errs;
 });
 
+// 4c. worlds: engine/themes/worlds.json is the single list (slug prefix -> theme folder); every world is complete and
+//    every episode belongs to a listed world, with the matching `theme:`
+step('worlds (themes, fiches, episode prefixes)', () => {
+  const errs = [];
+  const worlds = JSON.parse(fs.readFileSync(path.join(root, 'engine/themes/worlds.json'), 'utf8'));
+  const registry = fs.readFileSync(path.join(root, 'engine/themes/index.ts'), 'utf8');
+  const dirs = fs.readdirSync(path.join(root, 'engine/themes'), {withFileTypes: true}).filter((d) => d.isDirectory()).map((d) => d.name);
+  const numbers = new Map();
+  for (const [prefix, id] of Object.entries(worlds)) {
+    if (!/^[a-z]+$/.test(prefix)) errs.push(`worlds.json: prefix "${prefix}" must be lowercase letters`);
+    const dir = path.join(root, 'engine/themes', id);
+    const theme = path.join(dir, 'theme.ts');
+    if (!fs.existsSync(theme)) {
+      errs.push(`worlds.json: ${prefix} -> engine/themes/${id}/theme.ts missing`);
+      continue;
+    }
+    const src = fs.readFileSync(theme, 'utf8');
+    if (!src.includes(`id: '${id}'`)) errs.push(`engine/themes/${id}/theme.ts: id must be '${id}'`);
+    const n = src.match(/number:\s*(\d+)/)?.[1];
+    if (n && numbers.has(n)) errs.push(`engine/themes/${id}/theme.ts: world number ${n} already used by ${numbers.get(n)}`);
+    if (n) numbers.set(n, id);
+    if (!registry.includes(`'./${id}'`)) errs.push(`engine/themes/index.ts: missing import './${id}'`);
+    if (!fs.existsSync(path.join(root, `docs/da/theme-${id}.md`))) errs.push(`docs/da/theme-${id}.md missing (fiche de monde)`);
+  }
+  for (const d of dirs) if (!Object.values(worlds).includes(d)) errs.push(`engine/themes/${d} is not listed in worlds.json`);
+  for (const e of fs.readdirSync(path.join(root, 'episodes'), {withFileTypes: true})) {
+    if (!e.isDirectory() || e.name.startsWith('_')) continue;
+    const m = e.name.match(/^([a-z]+)-\d{2}-[a-z0-9]+(-[a-z0-9]+)*$/);
+    if (!m) {
+      errs.push(`episodes/${e.name}: slug must be <monde>-<NN>-<sujet>`);
+      continue;
+    }
+    if (!worlds[m[1]]) {
+      errs.push(`episodes/${e.name}: unknown world prefix "${m[1]}" (worlds.json)`);
+      continue;
+    }
+    const idx = path.join(root, 'episodes', e.name, 'video/index.ts');
+    if (fs.existsSync(idx)) {
+      const t = fs.readFileSync(idx, 'utf8').match(/theme:\s*'([^']+)'/)?.[1];
+      if (t !== worlds[m[1]]) errs.push(`episodes/${e.name}/video/index.ts: theme '${t}' but the prefix ${m[1]} means '${worlds[m[1]]}'`);
+    }
+  }
+  return errs;
+});
+
 // 5. timing of every episode (esbuild bundle of tools/check-timing.ts)
 step('timing (all episodes)', () => {
   const out = path.join(root, 'out/.check-timing.cjs');

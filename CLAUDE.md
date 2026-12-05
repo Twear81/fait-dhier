@@ -42,7 +42,7 @@ fait-dhier/
 ```
 
 **Slug d'épisode** : `<monde>-<NN>-<sujet>`, en minuscules ASCII avec tirets. Exemple : `geo-01-tristan-da-cunha`.
-Préfixes de monde : `geo`, `hist`, `cine`, `cg`.
+Préfixes de monde : `geo`, `hist`, `cine`, `cg`. La liste qui fait foi est `engine/themes/worlds.json` (préfixe → dossier du thème), utilisée par `npm run new` et vérifiée par `npm run check`.
 
 ## Les 3 couches du code (règle d'or)
 
@@ -79,10 +79,11 @@ On ne modifie jamais `core` pour un besoin propre à un épisode : on ajoute un 
 | `npm run studio` | prévisualisation de tous les épisodes |
 | `npm run still -- <slug> <frame>` | image fixe dans `out/<slug>/` |
 | `npm run render -- <slug>` | vidéo dans `out/<slug>/<slug>_vNN.mp4` (numéro auto), après `check` |
-| `npm run check` | typecheck + timing + palette + zones |
+| `npm run check` | typecheck + imports + palette + zones + mondes + timing |
 
 ## Façon de travailler
 
+- Nouvel épisode ou nouveau monde : suivre le skill `nouvel-episode` (`.claude/skills/nouvel-episode/`), qui déroule docs/pipeline.md avec ses arrêts de validation.
 - Avant de produire un épisode : `brief.md` puis `script.md` validés par l'utilisateur (voir docs/pipeline.md).
 - Skills Remotion officiels versionnés dans le repo (`.agents/skills/`, liés depuis `.claude/skills/`) : avant d'écrire ou de modifier du code Remotion, agent comme sous-agent, charger `remotion-best-practices` (routeur vers les autres). Les règles de ce fichier et de la bible DA priment sur ces skills. Mise à jour : `npx remotion skills update`.
 - Le travail de code React lourd peut être délégué à un sous-agent Sonnet avec une spec précise. La DA et la relecture des images restent chez l'agent principal.

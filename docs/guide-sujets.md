@@ -5,7 +5,7 @@ Plus tu me donnes de matière (même en vrac, même en vocal retranscrit), plus 
 et moins il ressemblera à « une vidéo d'anecdotes de plus ».
 
 - **Pas le temps ?** Réponds juste aux 5 questions express (§1).
-- **Un sujet qui te tient à cœur ?** Parcours les axes (§2 à §5), puis remplis le modèle [script/_brief-modele.md](script/_brief-modele.md).
+- **Un sujet qui te tient à cœur ?** Parcours les axes (§2 à §5), puis remplis le brief de l'épisode (modèle : [episodes/_modele/brief.md](../episodes/_modele/brief.md)).
 - Les cases vides ne posent pas de problème : je proposerai des options pour ce qui manque.
 
 ---
@@ -44,7 +44,7 @@ C'est ce qui rend le format immersif. « Tu » peut être :
 Une question à te poser : **quelle place dans l'histoire offre la meilleure vue sur les faits surprenants ?**
 
 ### D. Le mode de jeu
-Lequel colle le mieux ? (Détails dans [da/habillage.md](da/habillage.md).)
+Lequel colle le mieux ? (Détails dans [da/univers.md](da/univers.md) §3.)
 
 | Mode | Signe qu'il colle |
 |---|---|

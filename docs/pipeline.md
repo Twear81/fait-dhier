@@ -1,10 +1,11 @@
 # Pipeline de production d'un épisode
 
 Chaque étape a un **livrable** et une **validation**. On ne passe pas à l'étape suivante sans validation.
+Le skill `/nouvel-episode` (`.claude/skills/nouvel-episode/`) guide ces étapes une par une, y compris la création d'un nouveau monde.
 
 | # | Étape | Qui | Livrable | Validation |
 |---|---|---|---|---|
-| 0 | **Idée** | toi | quelques lignes ou les 5 questions express ([guide-sujets.md](guide-sujets.md)) | — |
+| 0 | **Idée, monde et mode** | toi + Claude | quelques lignes ou les 5 questions express ([guide-sujets.md](guide-sujets.md)), puis le monde (existant ou nouveau) et le mode de jeu | toi |
 | 1 | **Création** | Claude | `npm run new -- <slug>`, ce qui crée `episodes/<slug>/` | — |
 | 2 | **Brief** | toi + Claude | `brief.md` rempli (angle, faits classés, « tu », mode, skin) | toi |
 | 3 | **Script et fact-check** | Claude | `script.md` : beats, bloc TTS, tableau des sources | toi |
