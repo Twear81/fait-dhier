@@ -19,7 +19,7 @@ Légende UI : `[CARTE]` carte de niveau · `[CP]` checkpoint · `[★]` fait dé
 | … | 4. Montée | | | |
 | … | 5. Retournement | | | |
 | … | 6. Chute | | | |
-| … | 7. Boucle | | NIVEAU TERMINÉ, SKIN DÉBLOQUÉ, crédits, CONTINUE ? | |
+| … | 7. Boucle | | NIVEAU TERMINÉ, SKIN DÉBLOQUÉ, logo | |
 
 ## Texte envoyé au TTS
 

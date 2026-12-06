@@ -6,8 +6,8 @@ import type {UtoSkin} from './sprites/utoSkin';
 export type TimelineJson = {duration: number; beats: {id: string; words: Word[]}[]};
 
 const clean = (w: string) => w.toLowerCase().replace(/[.,:;?!…«»\s\u00a0\u202f]/g, '');
-/** silence appended after the last word (end card) */
-const TAIL = 4.0;
+/** time kept after the last word: the video ends on the closing question, logo on screen */
+const TAIL = 0.8;
 
 /** Helpers over timeline.json (word timings from the Whisper alignment). Beat boundaries = middle of the pauses. */
 export const makeTimeline = (tl: TimelineJson) => {

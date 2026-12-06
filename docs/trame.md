@@ -36,7 +36,7 @@ Pour une autre durée, on garde les proportions (en % de la durée).
 | **4. Montée** | 20–40 s | 33–67 % | 3–4 | 50–60 | Avancer sur **le fil** du mode (âges, heures, étapes, preuves) ; chaque fait plus fort que le précédent | checkpoints, 1–2 FAIT DÉBLOQUÉ |
 | **5. Retournement** | 40–50 s | 67–83 % | 1–2 | 25–35 | « Mais… » : l'événement, la révélation ou la contradiction qui change le regard | checkpoint ou flashback sépia, FAIT DÉBLOQUÉ |
 | **6. Chute** | 50–55 s | 83–92 % | 1 | 10–15 | Le 2ᵉ fait le plus fort, ou l'image émotionnelle qui clôt la vie, la journée, le mythe | aucun pop : on laisse respirer |
-| **7. Boucle** | 55–60 s | 92–100 % | 1 | ≤ 10 | Fermer le niveau, ouvrir le suivant : une question qui renvoie au début ou à la série | NIVEAU TERMINÉ, ⏳ n/n, SKIN DÉBLOQUÉ, crédits, CONTINUE ? |
+| **7. Boucle** | 55–60 s | 92–100 % | 1 | ≤ 10 | Fermer le niveau, ouvrir le suivant : une question qui renvoie au début ou à la série | NIVEAU TERMINÉ, ⏳ n/n, SKIN DÉBLOQUÉ, logo (fin 0,8 s après la question) |
 
 Deux points de relance à ne jamais supprimer : le **choix A/B** (≈ 20–25 % de la durée), quand l'attention retombe après l'accroche,
 et le **retournement** (≈ 70 %), quand le spectateur commence à se sentir « servi ».
@@ -148,7 +148,7 @@ Même squelette, **ton sobre** ([da/univers.md](da/univers.md) §5) : pas de sci
 - **Installation et montée** : les signaux ignorés, les décisions qui mènent au drame, vécues par « tu ».
 - **Retournement** : le détail qui aurait pu tout changer.
 - **Chute** : le bilan, en chiffres et sans pathos, puis ce qui a changé depuis (une loi, une norme, une mémoire).
-- **Boucle** : écran GAME OVER sobre ; pas de « CONTINUE ? » enjoué, une phrase de mémoire à la place.
+- **Boucle** : écran GAME OVER sobre ; une phrase de mémoire à la place d'une question enjouée.
 
 ### Easter egg (30–45 s) : un détail caché
 - **Fil** : un zoom progressif vers le détail (plan large → moyen → gros plan).

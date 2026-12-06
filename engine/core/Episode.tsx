@@ -48,7 +48,7 @@ const planEpisode = (data: EpisodeData, fps: number, total: number) => {
     let d = 9;
     for (const w of words) d = Math.min(d, t < w.start ? w.start - t : t > w.end ? t - w.end : 0);
     const open = clamp((d - 0.15) / 0.4);
-    const fade = interpolate(f, [0, 20, total - 45, total], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    const fade = interpolate(f, [0, 20, total - 24, total], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
     return dbToGain(MIX_DB + data.audio.musicDb + 7 * open) * fade;
   });
   return {allUi, gains, counts, cuts, beatFrames, sfx, musicGain};
@@ -107,7 +107,7 @@ const UiItem: React.FC<{u: UiSpec; b: Beat; data: EpisodeData; fps: number; tota
       const from = Math.floor(u.at * fps);
       return (
         <Timed name={`${b.id} · écran de fin`} from={from} durationInFrames={Math.max(1, total - from)}>
-          <EndCard at={u.at} logoAt={u.logoAt} continueAt={u.continueAt} end={data.durationSec} total={data.hud.total} credits={data.credits} />
+          <EndCard at={u.at} logoAt={u.logoAt} total={data.hud.total} />
         </Timed>
       );
     }

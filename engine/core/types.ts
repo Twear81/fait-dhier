@@ -48,7 +48,7 @@ export type UiSpec =
   | {type: 'tags'; at: number}
   /** NPC speech bubble in the action zone, pointing at grid point (x, y) (a speaker's head); `sub` adds a second line later (translation) */
   | {type: 'bubble'; at: number; dur: number; x: number; y: number; text: string; sub?: {at: number; text: string}}
-  | {type: 'endCard'; at: number; logoAt: number; continueAt: number};
+  | {type: 'endCard'; at: number; logoAt: number};
 
 /** f = absolute frame, sec = absolute seconds, lt = seconds since the beat start */
 export type Env = {f: number; fps: number; sec: number; lt: number; beat: Beat; cam: Camera; glow: boolean};

@@ -44,7 +44,6 @@ export default defineEpisode({
 
     const switch09 = at('09', 'toute');
     const logoAt = t.voiceEnd - 0.1;
-    const continueAt = t.voiceEnd + 0.15;
 
     return [
       {
@@ -161,7 +160,7 @@ export default defineEpisode({
         scene: endScene({hideUtoAt: logoAt}),
         actors: [UTO('adult', 90, 180)],
         hl: ['prochaine', 'naître'],
-        ui: [{type: 'endCard', at: T('13').start, logoAt, continueAt}],
+        ui: [{type: 'endCard', at: T('13').start, logoAt}],
       },
     ];
   },

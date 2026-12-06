@@ -142,7 +142,7 @@ Tous les composants vivent dans `engine/core/ui` et prennent la couleur et le ca
 | Choix A/B | bannière | 1–1,5 s, puis la bonne réponse clignote |
 | Étiquettes, bulles PNJ | action | selon le beat |
 | Sous-titres | sous-titres | toujours |
-| Écran de fin (NIVEAU TERMINÉ, logo, CONTINUE ?) | plein écran | 3–4 s |
+| Écran de fin (NIVEAU TERMINÉ, logo) : la vidéo s'arrête 0,8 s après la question finale | plein écran | durée de la dernière phrase + 0,8 s |
 
 Cadres : bordures en blocs de 8 px (la grille d'UI `U`), coin coupé, ombre portée de 8 px. La **matière** du cadre change selon le monde (voir les fiches).
 

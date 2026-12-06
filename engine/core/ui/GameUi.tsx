@@ -439,11 +439,9 @@ export const Bubble: React.FC<{at: number; dur: number; x: number; y: number; te
   );
 };
 
-/* ---------------- End card (niveau terminé -> logo -> credits -> continue) ---------------- */
-/** `total` = facts of the level (all unlocked). `credits` is no longer displayed (sources stay in script.md). */
-export const EndCard: React.FC<{at: number; logoAt: number; continueAt: number; end: number; total: number; credits: string[]}> = ({
-  at, logoAt, continueAt, end, total, credits,
-}) => {
+/* ---------------- End card (niveau terminé -> logo; the video ends right after the closing question) ---------------- */
+/** `total` = facts of the level (all unlocked). No credits nor CONTINUE countdown any more (sources stay in script.md). */
+export const EndCard: React.FC<{at: number; logoAt: number; total: number}> = ({at, logoAt, total}) => {
   const th = useTheme();
   const A = th.accent;
   const {sec, f} = useSec();
@@ -451,7 +449,6 @@ export const EndCard: React.FC<{at: number; logoAt: number; continueAt: number; 
   const t = sec - at;
   const logo = sec >= logoAt;
   const lt = sec - logoAt;
-  const n = Math.floor(sec - continueAt);
   return (
     <>
       {!logo && (
@@ -489,14 +486,6 @@ export const EndCard: React.FC<{at: number; logoAt: number; continueAt: number; 
             </Panel>
           </div>
         </>
-      )}
-      {sec >= continueAt && sec < end && (
-        <div style={{position: 'absolute', left: MARGIN, width: CONTENT_W, top: ZONE.caption.y, height: ZONE.caption.h, display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-          <div style={{background: PAL.ink, padding: '24px 48px', boxShadow: `${-U}px 0 0 0 ${PAL.ink}, ${U}px 0 0 0 ${PAL.ink}, 0 ${-U}px 0 0 ${PAL.ink}, 0 ${U}px 0 0 ${PAL.ink}`, display: 'flex', alignItems: 'center', gap: 32}}>
-            <div style={{...text(88, 'cream'), opacity: f % 20 < 14 ? 1 : 0.5}}>CONTINUE ?</div>
-            {n < 3 && <div style={{...text(104, A)}}>{3 - n}</div>}
-          </div>
-        </div>
       )}
     </>
   );

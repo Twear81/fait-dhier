@@ -27,7 +27,6 @@ export default defineEpisode({
   beats: (t, skin) => {
     const {at, spec, T} = t;
     const logoAt = t.voiceEnd - 0.1;
-    const continueAt = t.voiceEnd + 0.15;
     const UTO = (age: 'child' | 'teen' | 'adult', x: number, y: number, o: Partial<ActorSpec> = {}) => utoActor(skin, age, x, y, {longHair: age !== 'child', ...o});
     const MINI = (id: string, x: number, y: number, o: Partial<ActorSpec> = {}): ActorSpec => ({
       id, x, y, rig: 'mini', outfit: 'tapaMan', skin: 3, age: 'adult', phase: Math.round(x * 3), ...o,
@@ -165,7 +164,7 @@ export default defineEpisode({
         scene: endScene({hideUtoAt: logoAt}),
         actors: [UTO('adult', 90, 180)],
         hl: ['prochaine', 'naître'],
-        ui: [{type: 'endCard', at: T('14').start, logoAt, continueAt}],
+        ui: [{type: 'endCard', at: T('14').start, logoAt}],
       },
     ];
   },
