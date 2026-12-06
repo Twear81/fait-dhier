@@ -13,5 +13,8 @@ export const GEO_PAL = {
   ochre: '#c9a766',
   ochreShade: '#a98a52',
   forest: '#3f5a3a',
+  // terre rouge des falaises volcaniques tropicales (Pitcairn)
+  laterite: '#a5553a',
+  lateriteShade: '#7a3e2b',
 };
 registerPalette(GEO_PAL);

@@ -8,7 +8,10 @@ import {PalKey, SKINS} from '../palette';
  * k boots, S/d scarf, h hair, c cane.
  */
 export type Age = 'baby' | 'child' | 'teen' | 'adult' | 'old';
-export type OutfitId = 'fisherman' | 'red' | 'blue' | 'green' | 'grey' | 'wool';
+/** Built-in outfits; an episode can add its own with registerOutfit (Uto's skin of the day). */
+export type BuiltinOutfit = 'fisherman' | 'red' | 'blue' | 'green' | 'grey' | 'wool';
+export type OutfitId = BuiltinOutfit | (string & {});
+export type OutfitLook = Omit<Look, 'skin' | 'longHair'>;
 
 export type Look = {
   skin: number;
@@ -21,7 +24,7 @@ export type Look = {
   longHair: boolean;
 };
 
-export const OUTFITS: Record<OutfitId, Omit<Look, 'skin' | 'longHair'>> = {
+export const OUTFITS: Record<string, OutfitLook> = {
   // Épisode 1 : pêcheur de l'Atlantique sud (ciré jaune + bonnet de laine), écharpe orange signature
   fisherman: {jacket: ['oilskin', 'oilskinShade'], pants: 'r1', boots: 'r3', hat: ['roofBlue', 'navy', 'sky4'], hair: ['r2', 'r3'], scarf: true},
   red: {jacket: ['roofRed', 'redShade'], pants: 'r2', boots: 'r3', hat: null, hair: ['r2', 'r3'], scarf: false},
@@ -29,6 +32,21 @@ export const OUTFITS: Record<OutfitId, Omit<Look, 'skin' | 'longHair'>> = {
   green: {jacket: ['roofGreen', 'g3'], pants: 'r2', boots: 'r3', hat: null, hair: ['blond', 'skin2'], scarf: false},
   grey: {jacket: ['r4', 'r1'], pants: 'r2', boots: 'r3', hat: ['r1', 'r2', 'r4'], hair: ['snow2', 'sky3'], scarf: false},
   wool: {jacket: ['wall', 'wallShade'], pants: 'navy', boots: 'r3', hat: ['roofRed', 'redShade', 'wall'], hair: ['skin5', 'r3'], scarf: false},
+};
+
+/**
+ * Extension point: declares an outfit from an episode or a theme (same idea as registerPalette).
+ * Uto's outfits must keep `scarf: true` (the orange scarf is on every skin).
+ */
+const BUILTIN_IDS = new Set(Object.keys(OUTFITS));
+export const registerOutfit = (id: string, look: OutfitLook) => {
+  if (BUILTIN_IDS.has(id)) throw new Error(`outfit "${id}" is built in, pick another id`);
+  OUTFITS[id] = look; // re-registering (hot reload) just replaces it
+};
+const outfit = (id: OutfitId): OutfitLook => {
+  const o = OUTFITS[id];
+  if (!o) throw new Error(`unknown outfit "${id}" (registerOutfit missing?)`);
+  return o;
 };
 
 type Part = [number, string][];
@@ -239,7 +257,7 @@ export const drawPerson = (
     glow?: boolean;
   },
 ) => {
-  const base = OUTFITS[opts.outfit];
+  const base = outfit(opts.outfit);
   const look: Look = {...base, skin: opts.skin, longHair: !!opts.longHair};
   const rows = composePerson(opts.age, look, {t: opts.t, anim: opts.anim ?? 'idle'});
   const legend = lookLegend(look);
@@ -278,7 +296,7 @@ export const drawMini = (
   y: number,
   o: {outfit: OutfitId; skin: number; t: number; flip?: boolean; kid?: boolean; bride?: boolean; walk?: boolean},
 ) => {
-  const look = {...OUTFITS[o.outfit], skin: o.skin, longHair: false};
+  const look = {...outfit(o.outfit), skin: o.skin, longHair: false};
   const f8 = Math.floor((o.t / 30) * 8);
   const bob = o.walk ? f8 % 2 : Math.floor(f8 / 4) % 2;
   let rows = MINI.slice();

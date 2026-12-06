@@ -4,26 +4,26 @@ import {pixelate, SCALE} from '../../../core/pixel/draw';
 import {drawActors} from '../../../core/scenes/actors';
 import {FPS, text} from '../../../core/typography';
 import type {Scene} from '../../../core/types';
-import {drawMap, MapTarget} from './map';
+import {drawMap, MapOptions, MapTarget} from './map';
 import {drawOcean} from './ocean';
 import {drawFishing, drawHarbour, drawShip} from './sea';
 
-export type {MapTarget};
+export type {MapOptions, MapTarget};
 
 /** pixelation block sizes of the map -> scene swap, one per frame */
 const SWAP_SIZES = [2, 3, 5, 8, 12, 12, 8, 5, 3, 2];
 
 /**
- * World map: fast zoom on `target` (Atlantic -> island), then a quick pixelation swap to the scene drawn by `then`.
+ * World map: fast zoom from `from` (default: Atlantic) to `target`, then a quick pixelation swap to the scene drawn by `then`.
  * `zoom.start/end` are seconds relative to the beat start.
  */
-export const mapScene = (o: {zoom: {start: number; end: number}; target: MapTarget; then: Scene['draw']}): Scene => ({
+export const mapScene = (o: {zoom: {start: number; end: number}; target: MapTarget; then: Scene['draw']} & MapOptions): Scene => ({
   id: 'geo:map',
   draw: (ctx, e) => {
     // one block size per frame, the scene swap happens in the middle of the ramp
     // counted in whole frames: a float product like (lt - end) * fps lands on 4.9999 instead of 5
     const i = Math.round(e.lt * e.fps) - Math.round(o.zoom.end * e.fps);
-    if (i < SWAP_SIZES.length / 2) drawMap(ctx, e, o.zoom.start, o.zoom.end, o.target);
+    if (i < SWAP_SIZES.length / 2) drawMap(ctx, e, o.zoom.start, o.zoom.end, o.target, {from: o.from, snow: o.snow});
     else o.then(ctx, e);
     if (i >= 0 && i < SWAP_SIZES.length) pixelate(ctx, SWAP_SIZES[i]);
   },

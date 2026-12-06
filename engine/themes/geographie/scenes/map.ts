@@ -27,14 +27,23 @@ const inside = (p: Poly, x: number, y: number) => {
   }
   return c;
 };
-const LANDS = [SA, AF, EU, ARAB, NA, MADA, UK];
+const ASIA: Poly = [[60, 45], [60, 72], [180, 70], [178, 64], [160, 60], [142, 54], [135, 44], [129, 40], [126, 37], [121, 32], [121, 25], [110, 20], [106, 10], [104, 1], [101, 3], [98, 8], [98, 16], [92, 22], [88, 22], [80, 15], [77, 8], [72, 20], [66, 25], [57, 26], [60, 32], [48, 30]];
+const JAPAN: Poly = [[130, 31], [135, 34], [140, 35], [142, 40], [141, 45], [139, 40], [133, 35]];
+const AUS: Poly = [[113, -22], [114, -26], [115, -34], [118, -35], [123, -34], [129, -32], [132, -32], [135, -35], [138, -35], [140, -38], [146, -39], [150, -37], [153, -32], [153, -25], [146, -19], [145, -15], [142, -11], [141, -13], [136, -12], [132, -11], [129, -15], [126, -14], [122, -18]];
+const NZ_N: Poly = [[172.7, -34.4], [174.5, -36], [178.5, -37.7], [177, -39.3], [175, -41.6], [174.7, -41.3], [173, -40.5], [174.6, -38]];
+const NZ_S: Poly = [[172.7, -40.5], [174.3, -41.7], [171, -44], [169, -46.6], [166.5, -46], [168, -44], [171.5, -41.6]];
+const LANDS = [SA, AF, EU, ARAB, NA, MADA, UK, ASIA, JAPAN, AUS, NZ_N, NZ_S];
+/** longitudes wrap around the date line (Pacific zooms see both sides) */
+const wrap = (lon: number) => ((((lon + 180) % 360) + 360) % 360) - 180;
 
-const landKey = (lon: number, lat: number): PalKey | null => {
+const landKey = (lon0: number, lat: number): PalKey | null => {
+  const lon = wrap(lon0);
   if (inside(GREEN, lon, lat)) return 'snow';
   if (!LANDS.some((p) => inside(p, lon, lat))) return null;
   if (inside(ANDES, lon, lat) || inside(ETH, lon, lat)) return 'wood1';
   if (inside(AMAZON, lon, lat) || inside(CONGO, lon, lat)) return 'forest';
   if (inside(ARAB, lon, lat)) return 'ochre';
+  if (inside(AUS, lon, lat) && lat > -32 && lon > 118 && lon < 146) return 'ochre';
   if (inside(NAMIB, lon, lat)) return 'ochre';
   if (inside(AF, lon, lat) && lat > 17 + 3 * Math.sin(lon / 5) && lat < 30 + 2 * Math.cos(lon / 4) && lon > -16 && lon < 34) return 'ochre';
   if (lat > 62) return 'g2';
@@ -43,12 +52,15 @@ const landKey = (lon: number, lat: number): PalKey | null => {
 const EDGE: Partial<Record<PalKey, PalKey>> = {snow: 'snow2', ochre: 'ochreShade', forest: 'g4', wood1: 'wood2', g2: 'g3'};
 
 export type MapTarget = {lon: number; lat: number};
-export const drawMap = (ctx: Ctx, e: Env, z0: number, z1: number, TRISTAN: MapTarget) => {
+/** `from`: centre of the map before the zoom (default: Atlantic). `snow`: the target island has a snow cap. */
+export type MapOptions = {from?: MapTarget; snow?: boolean};
+export const drawMap = (ctx: Ctx, e: Env, z0: number, z1: number, TRISTAN: MapTarget, opts: MapOptions = {}) => {
+  const from = opts.from ?? {lon: -18, lat: -8};
   const t = clamp((e.lt - z0) / (z1 - z0));
   const k = 0.7 * Math.pow(230 / 0.7, Math.pow(t, 2.6));
   const c = easeOut(Math.pow(t, 1.4));
-  const lonC = lerp(-18, TRISTAN.lon, c);
-  const latC = lerp(-8, TRISTAN.lat, c);
+  const lonC = lerp(from.lon, TRISTAN.lon, c);
+  const latC = lerp(from.lat, TRISTAN.lat, c);
   const land = new Array<PalKey | null>(W * H);
   for (let y = 0; y < H; y++) {
     const lat = latC - (y + 0.5 - 150) / k;
@@ -75,7 +87,8 @@ export const drawMap = (ctx: Ctx, e: Env, z0: number, z1: number, TRISTAN: MapTa
     ellipse(ctx, 'g1', cx, cy, R, R);
     ellipse(ctx, 'g2', cx + 1, cy + 1, Math.round(R * 0.7), Math.round(R * 0.7));
     ellipse(ctx, 'r1', cx, cy, Math.round(R * 0.4), Math.round(R * 0.4));
-    ellipse(ctx, 'snow', cx - 1, cy - 1, Math.max(1, Math.round(R * 0.15)), Math.max(1, Math.round(R * 0.15)));
+    if (opts.snow ?? true) ellipse(ctx, 'snow', cx - 1, cy - 1, Math.max(1, Math.round(R * 0.15)), Math.max(1, Math.round(R * 0.15)));
+    else ellipse(ctx, 'laterite', cx + Math.round(R * 0.5), cy + Math.round(R * 0.3), Math.max(1, Math.round(R * 0.2)), Math.max(1, Math.round(R * 0.12)));
   } else px(ctx, 'g3', cx, cy);
   for (let i = 0; i < 60; i++) {
     const gx = Math.round(hash2(i, 71) * W);
