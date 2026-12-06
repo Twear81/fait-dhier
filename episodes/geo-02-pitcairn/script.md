@@ -33,7 +33,7 @@ Légende UI : `[CARTE]` carte de niveau · `[CP]` checkpoint · `[★]` fait dé
 | 11 | 5. Retournement | Tu pagaies vers eux… et tu leur parles en anglais. Ils laissent le dernier mutin en paix. | Pirogue qui rejoint une frégate, officiers penchés au bastingage, puis les navires qui repartent | — |
 | 12 | 6. Chute | À quarante ans, l'île entière part pour Tahiti. Tu y meurs d'une épidémie. | Navire qui emmène les habitants ; sobre : le chapeau de paille d'Uto posé sur le sable | `[CP]` 40 ANS · AN 1831 |
 | 13 | 6. Chute | Aujourd'hui, les Christian sont toujours là. Sur l'île : quarante habitants… et plus un seul enfant. | Adamstown aujourd'hui (quads, toits de tôle), une balançoire immobile devant l'école vide | `[CP]` AUJOURD'HUI · `[★]` 0 enfant |
-| 14 | 7. Boucle | Niveau terminé. Où vas-tu naître la prochaine fois ? | NIVEAU TERMINÉ, ⏳ 5/5, SKIN DÉBLOQUÉ « Fils du Bounty », logo, crédits-sources, CONTINUE ? | boucle |
+| 14 | 7. Boucle | Niveau terminé. Où vas-tu naître la prochaine fois ? | NIVEAU TERMINÉ, ⏳ 5/5, SKIN DÉBLOQUÉ « Fils du Bounty », logo, CONTINUE ? | boucle |
 
 Budget : ≈ 200 mots, 14 beats, 5 FAIT DÉBLOQUÉ (beats 04, 05, 06, 09, 13), 1 choix A/B (beat 05, ~18 s).
 

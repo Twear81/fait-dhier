@@ -3,13 +3,14 @@ import React from 'react';
 import {Ctx} from '../../../../engine/core/pixel/draw';
 import {actorPos, drawActors} from '../../../../engine/core/scenes/actors';
 import {drawPerson} from '../../../../engine/core/sprites/uto';
-import {clamp} from '../../../../engine/core/pixel/draw';
+import {clamp, W} from '../../../../engine/core/pixel/draw';
+import {ambient} from '../../../../engine/core/scenes/shapes';
 import {outline, text, ZONE, MARGIN, CONTENT_W} from '../../../../engine/core/typography';
 import {popScale} from '../../../../engine/core/ui/GameUi';
 import type {Env, Scene} from '../../../../engine/core/types';
 import {drawBurning, drawChart, drawMutiny} from './flashback';
 import {drawPitcairn, Era} from './island';
-import {drawAdamstown, drawCliff, drawDeparture, drawFrigateBody, drawFrigateFront} from './later';
+import {CANOE_GUNWALE, drawAdamstown, drawCliff, drawDeparture, drawFrigateBody, drawFrigateFront} from './later';
 import {drawBeard, drawBible, drawBibleBench, drawVillage} from './village';
 import './skin';
 
@@ -49,7 +50,7 @@ export const burnScene = (o: {fireAt: number; burn: number}): Scene => ({
 });
 
 /** Big name written over the action zone (beat 06), then its translation. DOM overlay, absolute seconds. */
-const NameOverlay: React.FC<{sec: number; name: string; nameAt: number; trans: string; transAt: number}> = ({sec, name, nameAt, trans, transAt}) => {
+const NameOverlay: React.FC<{sec: number; name: string; nameAt: number; trans: string; why: string; transAt: number}> = ({sec, name, nameAt, trans, why, transAt}) => {
   if (sec < nameAt) return null;
   const a = popScale(clamp((sec - nameAt) / 0.27));
   const b = popScale(clamp((sec - transAt) / 0.27));
@@ -57,6 +58,7 @@ const NameOverlay: React.FC<{sec: number; name: string; nameAt: number; trans: s
     <div style={{position: 'absolute', left: MARGIN, width: CONTENT_W, top: ZONE.action.y + 40, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16}}>
       <div style={{...text(80, 'cream'), textShadow: outline('ink', 6), transform: `scale(${a})`}}>{name}</div>
       {sec >= transAt && <div style={{...text(72, 'accent'), textShadow: outline('ink', 6), transform: `scale(${b})`}}>{trans}</div>}
+      {sec >= transAt + 0.3 && <div style={{...text(52, 'cream'), textShadow: outline('ink', 6), transform: `scale(${popScale(clamp((sec - transAt - 0.3) / 0.27))})`}}>{why}</div>}
     </div>
   );
 };
@@ -68,7 +70,7 @@ export const nameScene = (o: {nameAt: number; transAt: number}): Scene => ({
     drawVillage(ctx, e, 'day');
     drawActors(ctx, e, 'lateriteShade');
   },
-  overlay: ({sec}) => <NameOverlay sec={sec} name="Thursday October Christian" nameAt={o.nameAt} trans="« Jeudi Octobre »" transAt={o.transAt} />,
+  overlay: ({sec}) => <NameOverlay sec={sec} name="Thursday October Christian" nameAt={o.nameAt} trans="« Jeudi Octobre »" why="(né un jeudi d'octobre)" transAt={o.transAt} />,
 });
 
 /** S3 dusk (beat 07, sober): Uto at two, alone; his father's silhouette fades away (`fade` in absolute seconds). */
@@ -124,9 +126,23 @@ export const canoeScene = (): Scene => ({
   id: 'pitcairn:canoe',
   draw: (ctx, e) => {
     drawFrigateBody(ctx, e);
-    drawActors(ctx, e, 'sea2');
-    const uto = e.beat.actors?.find((a) => a.id === 'uto');
-    if (uto) drawFrigateFront(ctx, e, Math.round(actorPos(uto, e.sec)), uto.y + 1);
+    const actors = e.beat.actors ?? [];
+    drawActors(ctx, {...e, beat: {...e.beat, actors: actors.filter((a) => a.id !== 'uto')}}, 'sea2');
+    const uto = actors.find((a) => a.id === 'uto');
+    if (!uto) return;
+    // Uto sits in the canoe: the actor's feet are 3 px under the waterline, clipped at the gunwale
+    const wy = uto.y - 3;
+    const paddling = !!uto.walk && e.sec < uto.walk.end;
+    const surge = paddling ? Math.round(Math.sin(((e.lt / 0.9) % 1) * Math.PI * 2) * 0.6) : 0;
+    const cx = Math.round(actorPos(uto, e.sec)) + surge;
+    const bob = Math.round(Math.sin(ambient(wy, e.lt) * 2.4) * 0.8);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, W, wy + bob - CANOE_GUNWALE + 1);
+    ctx.clip();
+    drawActors(ctx, {...e, beat: {...e.beat, actors: [{...uto, x: cx, walk: undefined, y: uto.y + bob}]}}, 'sea2');
+    ctx.restore();
+    drawFrigateFront(ctx, e, cx, wy + bob, paddling);
   },
 });
 

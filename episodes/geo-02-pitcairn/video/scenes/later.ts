@@ -59,24 +59,70 @@ export const drawFrigateBody = (ctx: Ctx, e: Env) => {
   aRect(ctx, 'sea3', 0.5, FRIGATE.cx - FRIGATE.len / 2, FRIGATE.wy, FRIGATE.len, 3);
 };
 /** drawn over the actors: the rail in front of the officers, then the canoe over Uto's legs */
-export const drawFrigateFront = (ctx: Ctx, e: Env, canoeX: number, canoeY: number) => {
+/** Gunwale height above the canoe waterline: everything of the paddler below it is hidden (seated in the canoe). */
+export const CANOE_GUNWALE = 4;
+/**
+ * Front layer of beat 11: the frigate's rail, then the outrigger canoe with its paddle.
+ * `paddling`: stroke cycle (catch, pull, lift, swing forward) with splashes; otherwise the paddle rests across the canoe.
+ */
+export const drawFrigateFront = (ctx: Ctx, e: Env, cx: number, wy: number, paddling: boolean) => {
   const deck = frigateDeck();
   rect(ctx, 'r3', FRIGATE.cx - FRIGATE.len / 2 + 6, deck - 4, FRIGATE.len, 1);
   for (let x = FRIGATE.cx - FRIGATE.len / 2 + 8; x < W; x += 6) rect(ctx, 'r3', x, deck - 4, 1, 4);
-  // outrigger canoe
-  const bob = Math.round(Math.sin(ambient(canoeY, e.lt) * 2.4) * 1);
-  const y = canoeY + bob;
-  for (let i = 0; i < 4; i++) rect(ctx, i === 3 ? 'r3' : 'wood2', canoeX - 16 + i, y - 4 + i, 32 - 2 * i, 1);
-  rect(ctx, 'wood1', canoeX - 16, y - 4, 32, 1);
-  rect(ctx, 'wood3', canoeX - 14, y - 9, 1, 5);
-  rect(ctx, 'wood3', canoeX + 12, y - 9, 1, 5);
-  rect(ctx, 'wood3', canoeX - 14, y - 9, 27, 1);
-  rect(ctx, 'wood2', canoeX - 10, y - 10, 20, 1);
-  // paddle stroke
-  const s = Math.sin(e.lt * 5);
-  line(ctx, 'wood1', canoeX + 4, y - 14, canoeX + 4 + Math.round(s * 6), y + 2);
-  rect(ctx, 'wood2', canoeX + 3 + Math.round(s * 6), y + 1, 3, 2);
-  for (let i = 0; i < 6; i++) rect(ctx, 'foam', canoeX - 20 - i * 5 + (e.f % 3), y + (i % 2), 3, 1);
+
+  const period = 0.9;
+  const p = (e.lt / period) % 1;
+  // dugout hull: 5 planks tapering, upturned pointed ends
+  const L = 38;
+  for (let i = 0; i < 5; i++) {
+    const inset = Math.round(Math.pow(i / 4, 1.3) * 6);
+    rect(ctx, i === 0 ? 'wood1' : i < 3 ? 'wood2' : 'wood3', cx - L / 2 + inset, wy - CANOE_GUNWALE + i, L - 2 * inset, 1);
+  }
+  px(ctx, 'wood2', cx + L / 2, wy - CANOE_GUNWALE - 1);
+  px(ctx, 'wood2', cx - L / 2 - 1, wy - CANOE_GUNWALE - 1);
+  // outrigger (near side): two booms down to a float
+  line(ctx, 'wood3', cx - 10, wy - CANOE_GUNWALE, cx - 12, wy + 3);
+  line(ctx, 'wood3', cx + 8, wy - CANOE_GUNWALE, cx + 6, wy + 3);
+  rect(ctx, 'wood3', cx - 18, wy + 3, 30, 2);
+  rect(ctx, 'wood2', cx - 17, wy + 3, 28, 1);
+
+  // paddle
+  const gripX = cx + 4;
+  const gripY = wy - 9; // hands at chest height, in front of the body (never across the face)
+  if (paddling) {
+    let bx: number;
+    let by: number;
+    if (p < 0.55) {
+      const q = p / 0.55;
+      bx = Math.round(cx + 19 - q * 12);
+      by = wy + 2;
+    } else {
+      const q = (p - 0.55) / 0.45;
+      bx = Math.round(cx + 7 + q * 12);
+      by = Math.round(wy - 2 - Math.sin(q * Math.PI) * 4);
+    }
+    const hx = Math.round(gripX + (bx - cx - 13) * 0.3);
+    line(ctx, 'r3', hx, gripY, bx, by - 2);
+    line(ctx, 'r3', hx + 1, gripY, bx + 1, by - 2);
+    rect(ctx, 'wood3', hx - 1, gripY, 3, 1); // T-grip
+    if (p < 0.55) {
+      rect(ctx, 'wood2', bx - 1, wy - 1, 4, 3); // blade going into the water
+      rect(ctx, 'foam', bx - 2, wy, 6, 1);
+    } else {
+      rect(ctx, 'wood2', bx - 1, by - 3, 4, 6);
+      rect(ctx, 'r3', bx - 1, by + 2, 4, 1);
+      if (by > wy - 4) px(ctx, 'foam', bx, by + 4); // drip
+    }
+    // splash at the catch, swirl where the blade leaves the water
+    if (p < 0.16) for (let i = 0; i < 4; i++) px(ctx, 'foam', cx + 18 + i - Math.round(p * 10), wy - 2 - ((i * 3 + Math.floor(p * 30)) % 4));
+    if (p > 0.5 && p < 0.8) ellipse(ctx, 'foam', cx + 5, wy + 1, 2, 1);
+    // wake behind the canoe
+    for (let i = 0; i < 7; i++) rect(ctx, 'foam', cx - L / 2 - 3 - i * 5 + (e.f % 3), wy + (i % 2), 3, 1);
+    rect(ctx, 'foam', cx + L / 2 - 2, wy, 4, 1); // bow wave
+  } else {
+    line(ctx, 'wood1', cx - 10, wy - CANOE_GUNWALE - 2, cx + 12, wy - CANOE_GUNWALE - 2);
+    rect(ctx, 'wood2', cx + 12, wy - CANOE_GUNWALE - 3, 5, 3);
+  }
 };
 
 /** S9 (beat 12): grey Bounty Bay, the ship taking everyone to Tahiti; Uto's hat left on the rocks. */

@@ -7,27 +7,68 @@ import {longboat, ship} from './ship';
 
 /* Beats 03-05: flashback, drawn in colour and remapped to sepia by the engine (beat.sepia). */
 
-/** Beat 03: the Bounty at sea, Bligh's longboat cast adrift and drifting away (`drift` in absolute seconds). */
+/** Bligh's longboat seen up close: crammed crew, Bligh standing at the stern in his bicorne, shaking his fist; oars. */
+const blighBoat = (ctx: Ctx, cx: number, wy: number, len: number, row: number) => {
+  const x0 = Math.round(cx - len / 2);
+  const coats: PalKey[] = ['navy', 'wall', 'r2', 'navy', 'wallShade', 'r2', 'wall'];
+  const skins: PalKey[] = ['skin1', 'skin2', 'skin1', 'skin3', 'skin2', 'skin1', 'skin2'];
+  for (let i = 0; i < 7; i++) {
+    const x = x0 + 4 + i * 5;
+    const yy = wy - 11 + (i % 2);
+    rect(ctx, coats[i], x, yy + 3, 4, 4);
+    rect(ctx, skins[i], x, yy, 4, 3);
+    rect(ctx, i % 3 === 1 ? 'ink' : 'r3', x, yy - 1, 4, i % 3 === 1 ? 1 : 2); // hats / hair
+    px(ctx, 'ink', x + 1, yy + 1);
+  }
+  // Bligh at the stern (right end): bicorne, blue coat with gold, raised fist
+  const bx = x0 + len - 7;
+  rect(ctx, 'navy', bx, wy - 14, 4, 9);
+  rect(ctx, 'ochre', bx, wy - 14, 1, 9);
+  rect(ctx, 'skin1', bx, wy - 18, 4, 4);
+  px(ctx, 'ink', bx + 2, wy - 17);
+  rect(ctx, 'ink', bx - 2, wy - 19, 8, 1);
+  rect(ctx, 'ink', bx, wy - 21, 4, 2);
+  const fist = Math.round(Math.sin(row * 3) * 1);
+  line(ctx, 'navy', bx + 4, wy - 13, bx + 6, wy - 18 + fist);
+  rect(ctx, 'skin1', bx + 5, wy - 20 + fist, 2, 2);
+  // hull: clinker planks, curved ends
+  for (let i = 0; i < 6; i++) {
+    const inset = Math.round(Math.pow(i / 5, 1.6) * 6);
+    rect(ctx, i === 0 ? 'wood1' : i >= 4 ? 'r3' : 'wood2', x0 + inset, wy - 6 + i, len - 2 * inset, 1);
+  }
+  // oars: three, slow stroke
+  for (const [k, ox] of [x0 + 6, x0 + 18, x0 + 30].entries()) {
+    const s = Math.round(Math.sin(row + k * 0.4) * 3);
+    line(ctx, 'wood3', ox, wy - 6, ox - 7 + s, wy + 3);
+    rect(ctx, 'wood2', ox - 9 + s, wy + 3, 4, 1);
+  }
+};
+
+/** Beat 03: the Bounty at sea, Bligh's longboat cast adrift in the foreground, drifting away (`drift` in absolute seconds). */
 export const drawMutiny = (ctx: Ctx, e: Env, drift: {start: number; end: number}) => {
-  const hy = 150;
+  const hy = 140;
   skyDay(ctx, hy);
-  aRect(ctx, 'sun', 0.25, 20, 70, 60, 60);
-  ellipse(ctx, 'sun', 46, 110, 10, 10);
-  clouds(ctx, e.lt, 86);
-  sea(ctx, hy, e.lt, 46);
+  ellipse(ctx, 'sun', 40, 100, 9, 9);
+  clouds(ctx, e.lt, 84);
+  sea(ctx, hy, e.lt, 56);
   const bob = Math.round(Math.sin(ambient(170, e.lt) * 1.6) * 1);
-  const deck = ship(ctx, 120, 182 + bob, {len: 66, sail: 'wall', sailShade: 'wallShade', flag: 'roofRed'});
-  // Fletcher Christian on the quarterdeck: a dark silhouette, never a portrait
-  rect(ctx, 'r3', 141, deck - 9 + bob * 0, 3, 6);
-  rect(ctx, 'r3', 141, deck - 11, 3, 2);
-  // the longboat: 19 men, drifting away to the left
+  const deck = ship(ctx, 126, 168 + bob, {len: 64, sail: 'wall', sailShade: 'wallShade', flag: 'roofRed'});
+  // mutineers at the rail looking down at the boat; Fletcher Christian taller on the quarterdeck (silhouettes only)
+  [100, 106, 112].forEach((x, i) => {
+    rect(ctx, 'r3', x, deck - 6, 2, 4);
+    rect(ctx, 'r3', x, deck - 8 + (i % 2), 2, 2);
+  });
+  rect(ctx, 'ink', 146, deck - 13, 3, 8);
+  rect(ctx, 'ink', 146, deck - 15, 3, 2);
+  line(ctx, 'ink', 145, deck - 12, 141, deck - 14); // pointing the boat away
+  // the longboat: 19 men cast adrift, pushed away to the left
   const t = easeOut(clamp((e.sec - drift.start) / (drift.end - drift.start)));
-  const lx = Math.round(lerp(78, 30, t));
-  const ly = Math.round(lerp(190, 168, t));
+  const lx = Math.round(lerp(80, 42, t));
+  const ly = 192;
   const lb = Math.round(Math.sin(ambient(ly, e.lt) * 2 + 1) * 1);
-  longboat(ctx, lx, ly + lb, Math.round(lerp(22, 14, t)), Math.round(lerp(7, 5, t)), 'wood2', 'skin2');
-  for (let i = 0; i < 5; i++) rect(ctx, 'foam', lx + 8 + i * 4 + (e.f % 3), ly + lb + (i % 2), 2, 1);
-  gull(ctx, ((e.lt * 9 + 60) % 220) - 20, 98 + Math.sin(e.lt * 2) * 3, e.f);
+  for (let i = 0; i < 6; i++) rect(ctx, 'foam', lx + 26 + i * 4 + (e.f % 3), ly + lb - 1 + (i % 2), 3, 1);
+  blighBoat(ctx, lx, ly + lb, 50, e.lt * 2.2);
+  gull(ctx, ((e.lt * 9 + 60) % 220) - 20, 96 + Math.sin(e.lt * 2) * 3, e.f);
   fgSwell(ctx, e.lt, 256);
 };
 
@@ -96,11 +137,12 @@ export const drawChart = (ctx: Ctx, e: Env, reveal: {start: number; end: number}
     ellipse(ctx, 'g1', real.x - 1, real.y - 1, Math.max(1, r - 3), Math.max(1, Math.round(r * 0.4)));
     ring(ctx, 'wood3', real.x, real.y, r + 3, Math.round((r + 3) * 0.8), 0);
     const q = easeInOut(clamp((p - 0.2) / 0.8));
-    const n = 30;
+    const n = 40;
+    const P = (tt: number) => ({x: Math.round(lerp(wrong.x + 7, real.x - 10, tt)), y: Math.round(lerp(wrong.y + 5, real.y - 6, tt) - Math.sin(tt * Math.PI) * 12)});
     for (let i = 0; i < n * q; i++) {
-      if (i % 3 === 2) continue;
-      const tt = i / n;
-      px(ctx, 'ink', Math.round(lerp(wrong.x + 6, real.x - 9, tt)), Math.round(lerp(wrong.y + 4, real.y - 5, tt) - Math.sin(tt * Math.PI) * 10));
+      if (i % 4 === 3) continue;
+      const {x, y} = P(i / n);
+      rect(ctx, 'roofRed', x, y, 2, 2);
     }
   }
 };
@@ -145,7 +187,7 @@ export const drawBurning = (ctx: Ctx, e: Env, fireAt: number, burnDur: number) =
     ellipse(ctx, 'hazeWarm', 92, 165, 44, 32);
     ctx.globalAlpha = 1;
   }
-  const deck = ship(ctx, 92, 186, {len: 62, furled: !lit, burn, flag: null, hull: 'vig', hullShade: 'vig', stripe: 'r2', mast: 'vig', rigging: 'r3', sail: 'sky3', sailShade: 'sky4'});
+  const deck = ship(ctx, 92, 186, {len: 62, burn, flag: 'roofRed', hull: 'vig', hullShade: 'vig', mast: 'vig', rigging: 'r3', sail: 'wall', sailShade: 'wallShade', windows: 'sun'});
   if (lit) {
     // flame tongues along the deck, taller amidships, flickering
     const tall = 8 + Math.round(30 * easeOut(burn));

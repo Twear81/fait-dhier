@@ -101,7 +101,15 @@ export default defineEpisode({
       {
         ...spec('08'),
         scene: bibleScene(),
-        actors: [UTO('child', 76, 192), {id: 'adams', x: 114, y: 192, rig: 'full', outfit: 'sailorOld', skin: 1, age: 'old', flip: true}],
+        // Adams teaches all the island's children (the same kids as beat 09), not Uto alone
+        actors: [
+          UTO('child', 76, 192),
+          {id: 'adams', x: 114, y: 192, rig: 'full', outfit: 'sailorOld', skin: 1, age: 'old', flip: true},
+          MINI('k1', 44, 196, {kid: true}),
+          MINI('k2', 140, 198, {kid: true, outfit: 'tapaDress', flip: true}),
+          MINI('k3', 58, 200, {kid: true, skin: 4}),
+          MINI('k4', 154, 194, {kid: true, outfit: 'tapaDress', skin: 4, flip: true}),
+        ],
         hl: ['mutin', 'bible'],
         ui: [{type: 'checkpoint', at: T('08').start, dur: CHECKPOINT_DUR, label: '10 ANS'}],
       },
@@ -132,10 +140,10 @@ export default defineEpisode({
         scene: canoeScene(),
         actors: [
           ...[112, 126, 140].map((x, i) => MINI(`off${i}`, x, 172, {outfit: 'officer', skin: 1, flip: true, phase: i * 9})),
-          UTO('adult', -10, 200, {walk: {to: 64, start: T('11').start + 0.1, end: at('11', 'et')}}),
+          UTO('adult', 4, 201, {walk: {to: 60, start: T('11').start + 0.1, end: at('11', 'parles')}}),
         ],
         hl: ['anglais', 'paix'],
-        ui: [],
+        ui: [{type: 'bubble', at: at('11', 'parles'), dur: at('11', 'ils') - at('11', 'parles') + 0.6, x: 62, y: 174, text: 'Good morning!'}],
       },
       {
         ...spec('12'),
