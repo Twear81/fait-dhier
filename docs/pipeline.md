@@ -21,7 +21,7 @@ Le skill `/nouvel-episode` (`.claude/skills/nouvel-episode/`) guide ces étapes 
 - [ ] `npm run check` passe (types, timing, palette, zones, imports).
 - [ ] Check-list visuelle de la [bible §13](da/00-bible.md) cochée sur les stills.
 - [ ] Prononciation vérifiée à l'écoute (noms propres, sigles, Uto).
-- [ ] Tous les faits ✅ ou marqués ⚠️ assumés dans `script.md`, et les sources dans l'écran de fin (champ `credits` de `video/index.ts`).
+- [ ] Tous les faits ✅ ou marqués ⚠️ assumés dans `script.md`, avec leurs sources (plus affichées à l'écran ; le champ `credits` de `video/index.ts` reste rempli pour la description de la vidéo).
 - [ ] Durée conforme au mode, accroche lisible sans le son.
 - [ ] Commit fait. Les vidéos restent dans `out/`, qui n'est pas versionné.
 

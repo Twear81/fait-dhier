@@ -57,7 +57,7 @@ Les mêmes éléments reviennent dans **chaque** vidéo, pour qu'on reconnaisse 
 | **Bulles de dialogue PNJ** | Citations et répliques de personnages | si besoin |
 | **Écran de chargement + astuce** | Transition qui glisse un **mini-fait bonus** (« ASTUCE : … ») | 0 à 1 fois |
 | **NIVEAU TERMINÉ** | Bilan : ⏳ 5/5, skin débloqué | fin |
-| **Crédits** | Sources qui défilent, badge « sources vérifiées ✓ » | fin |
+| **Crédits** | Retirés de l'écran de fin (décision geo-02) : les sources restent dans `script.md` | — |
 | **CONTINUE ? 3… 2… 1…** | Appel à l'action (« Abonne-toi pour sauvegarder ta partie »), qui enchaîne sur PRESS START pour boucler | dernière seconde |
 
 ## 3. Variantes de niveaux (formats de la chaîne)

@@ -440,7 +440,7 @@ export const Bubble: React.FC<{at: number; dur: number; x: number; y: number; te
 };
 
 /* ---------------- End card (niveau terminé -> logo -> credits -> continue) ---------------- */
-/** `credits`: first line = heading (accent), then one source per line. `total` = facts of the level (all unlocked). */
+/** `total` = facts of the level (all unlocked). `credits` is no longer displayed (sources stay in script.md). */
 export const EndCard: React.FC<{at: number; logoAt: number; continueAt: number; end: number; total: number; credits: string[]}> = ({
   at, logoAt, continueAt, end, total, credits,
 }) => {
@@ -487,13 +487,6 @@ export const EndCard: React.FC<{at: number; logoAt: number; continueAt: number; 
                 </div>
               </div>
             </Panel>
-          </div>
-          <div style={{position: 'absolute', left: MARGIN, width: CONTENT_W, top: ZONE.action.y, height: ZONE.action.h, overflow: 'hidden'}}>
-            <div style={{position: 'absolute', left: 0, width: CONTENT_W, top: ZONE.action.h - lt * 310, textAlign: 'center'}}>
-              {credits.map((c, i) => (
-                <div key={c} style={{...(i === 0 ? labelText(40, A) : text(72, 'cream')), marginBottom: 40, textShadow: outline('ink', 8)}}>{c}</div>
-              ))}
-            </div>
           </div>
         </>
       )}

@@ -142,7 +142,7 @@ Tous les composants vivent dans `engine/core/ui` et prennent la couleur et le ca
 | Choix A/B | bannière | 1–1,5 s, puis la bonne réponse clignote |
 | Étiquettes, bulles PNJ | action | selon le beat |
 | Sous-titres | sous-titres | toujours |
-| Écran de fin (NIVEAU TERMINÉ, logo, crédits-sources, CONTINUE ?) | plein écran | 3–4 s |
+| Écran de fin (NIVEAU TERMINÉ, logo, CONTINUE ?) | plein écran | 3–4 s |
 
 Cadres : bordures en blocs de 8 px (la grille d'UI `U`), coin coupé, ombre portée de 8 px. La **matière** du cadre change selon le monde (voir les fiches).
 
@@ -181,4 +181,4 @@ Chaque monde peut ajouter ses propres sons d'ambiance.
 - [ ] Toits, perspectives et objets dans le bon sens (relire chaque still).
 - [ ] Accroche lisible sans le son dès la première image.
 - [ ] Niveaux audio conformes, SFX discrets.
-- [ ] Sources affichées dans les crédits.
+- [ ] Sources listées dans le fact-check de `script.md` (plus affichées à l'écran).
