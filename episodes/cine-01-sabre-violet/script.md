@@ -21,8 +21,8 @@ Légende UI : `[CARTE]` carte de niveau · `[CP]` checkpoint · `[★]` fait dé
 | # | Acte | Voix off | Visuel | UI |
 |---|---|---|---|---|
 | 01 | 1. Accroche | Tu es accessoiriste sur Star Wars… et Samuel L. Jackson réclame un sabre violet. | Flash PRESS START (0,3 s), Uto à son établi, une poignée de sabre dans les mains ; une silhouette en robe brune penchée vers lui | Mot-clé : « UN SABRE VIOLET ? » |
-| 02 | 2. Lancement | L'Attaque des clones, deux mille. Ton atelier fabrique les sabres des Jedi : bleus ou verts. | Atelier : râtelier de poignées, lames bleues et vertes allumées en rang | `[CARTE]` MONDE 3 · CINÉMA · Le sabre violet, `[CP]` TOURNAGE 2000 |
-| 03 | 3. Installation | Il joue Mace Windu, l'un des Jedi les plus puissants. | Plateau fond bleu, projecteurs ; silhouette (crâne rasé, robe brune) en garde, Uto en coulisse | Fiche RPG « MAÎTRE JEDI » (force max) |
+| 02 | 2. Lancement | Tournage de L'Attaque des clones, en deux mille. Ton atelier fabrique les sabres des Jedi : bleus ou verts. | Atelier : râtelier de poignées, lames bleues et vertes allumées en rang | `[CARTE]` MONDE 3 · CINÉMA · Le sabre violet, `[CP]` TOURNAGE 2000 |
+| 03 | 3. Installation | Samuel joue Mace Windu, l'un des Jedi les plus puissants. | Plateau fond bleu, projecteurs ; silhouette (crâne rasé, robe brune) en garde, Uto en coulisse | Fiche RPG « MAÎTRE JEDI » (force max) |
 | 04 | 3. Installation | Problème : dans la bataille de l'arène, ils sont des centaines. Comment se retrouver dans ce chaos ? | Arène ocre vue de haut, marée de petites lames bleues et vertes ; un curseur de jeu « OÙ ES-TU ? » qui cherche en vain | Mot-clé « OÙ ES-TU ? » |
 | 05 | 3. Installation | Son idée : une couleur qu'aucun Jedi n'a jamais eue. Le violet ! | Nuancier bleu / vert / rouge, une 4ᵉ case vide qui se remplit de violet | `[★]` une couleur inédite |
 | 06 | 4. Montée | George Lucas refuse : les gentils ont du bleu ou du vert, les méchants du rouge. | Silhouette barbue en chemise à carreaux dans un fauteuil de réalisateur ; écran de choix où la case violette se barre d'une croix | `[CP]` LA DEMANDE |
@@ -43,8 +43,8 @@ Budget : ≈ 190 mots, 14 beats, 4 FAIT DÉBLOQUÉ (beats 05, 09, 12, 13), 1 cho
 
 ```
 Tu es accessoiriste sur Star Wars… et Samuel L. Jackson réclame un sabre violet.
-L'Attaque des clones, deux mille. Ton atelier fabrique les sabres des Jedi : bleus ou verts.
-Il joue Mace Windu, l'un des Jedi les plus puissants.
+Tournage de L'Attaque des clones, en deux mille. Ton atelier fabrique les sabres des Jedi : bleus ou verts.
+Samuel joue Mace Windu, l'un des Jedi les plus puissants.
 Problème : dans la bataille de l'arène, ils sont des centaines. Comment se retrouver dans ce chaos ?
 Son idée : une couleur qu'aucun Jedi n'a jamais eue. Le violet !
 George Lucas refuse : les gentils ont du bleu ou du vert, les méchants du rouge.

@@ -1,7 +1,6 @@
 import {PalKey} from '../../../../engine/core/palette';
 import {aRect, Ctx, ellipse, H, hash2, line, px, rect, W} from '../../../../engine/core/pixel/draw';
 import {ambient, vignette} from '../../../../engine/core/scenes/shapes';
-import {drawPerson} from '../../../../engine/core/sprites/uto';
 import type {Env} from '../../../../engine/core/types';
 
 /* S1 : l'atelier d'accessoires (plateau sombre, établi, râteliers de sabres, lampe suspendue). */
@@ -36,15 +35,42 @@ export const drawHilt = (ctx: Ctx, x: number, y: number, button: PalKey = 'roofR
   rect(ctx, 'metal2', x, y + 11, 3, 1);
 };
 
+/**
+ * Sabre laser « héros » (gros plan) : poignée chromée 5x18 dont l'émetteur est en (cx, y), lame de `len` px vers le haut
+ * avec cœur blanc, couleur, halo en 2 couches qui palpite à peine, et pointe arrondie.
+ */
+export const drawLightsaber = (ctx: Ctx, cx: number, y: number, len: number, halo: PalKey, f: number) => {
+  if (len > 0) {
+    const top = y - len;
+    const pulse = 0.04 * Math.sin(f * 0.9);
+    aRect(ctx, halo, 0.14 + pulse, cx - 6, top - 3, 12, len + 3);
+    aRect(ctx, halo, 0.28 + pulse, cx - 4, top - 1, 8, len + 1);
+    rect(ctx, halo, cx - 2, top + 1, 4, len - 1);
+    rect(ctx, halo, cx - 1, top, 2, 1);
+    rect(ctx, 'spot1', cx - 1, top + 2, 2, len - 2);
+  }
+  // poignée
+  rect(ctx, 'ink', cx - 4, y - 1, 8, 20);
+  rect(ctx, 'metal2', cx - 3, y, 6, 3); // émetteur
+  rect(ctx, 'metal1', cx - 3, y, 6, 1);
+  rect(ctx, 'metal1', cx - 2, y + 3, 4, 13);
+  rect(ctx, 'bw1', cx - 2, y + 3, 1, 13);
+  rect(ctx, 'metal2', cx + 1, y + 3, 1, 13);
+  for (let i = 0; i < 4; i++) rect(ctx, 'stage1', cx - 2, y + 9 + i * 2, 4, 1); // grip
+  rect(ctx, 'roofRed', cx - 1, y + 5, 2, 2); // bouton
+  rect(ctx, 'metal2', cx - 3, y + 16, 6, 2); // pommeau
+};
+
 /** Râtelier mural : `n` poignées allumées (bleu / vert en alternance), lames qui vibrent à peine. */
-const rack = (ctx: Ctx, x0: number, y: number, n: number, f: number, seed: number) => {
+const rack = (ctx: Ctx, x0: number, y: number, n: number, f: number, seed: number, lit: (i: number) => number = () => 1) => {
   rect(ctx, 'ply2', x0 - 3, y + 8, n * 9 + 2, 3);
   rect(ctx, 'stage1', x0 - 3, y + 11, n * 9 + 2, 1);
   for (let i = 0; i < n; i++) {
     const x = x0 + i * 9;
     const len = 20 + Math.round(hash2(i, seed) * 6);
     const hum = Math.round(Math.sin(ambient(y, f / 30) * 9 + i * 2) * 0.6);
-    drawBlade(ctx, x, y, len + hum, i % 2 ? 'saberGreen' : 'saberBlue', f);
+    const l = Math.round((len + hum) * lit(i));
+    if (l > 1) drawBlade(ctx, x, y, l, i % 2 ? 'saberGreen' : 'saberBlue', f);
     drawHilt(ctx, x, y);
   }
 };
@@ -118,7 +144,12 @@ const floor = (ctx: Ctx) => {
 export type WorkshopOpts = {
   /** abscisse de la lampe (et du cône de lumière) */
   lampX?: number;
+  /** les 8 lames des râteliers s'allument une à une entre start et end (secondes absolues) ; sinon toutes allumées */
+  ignite?: {start: number; end: number};
 };
+
+/** Durée d'allumage d'une lame (s). */
+export const IGNITE = 0.15;
 
 /** Décor complet de l'atelier, sans personnage. */
 export const drawWorkshop = (ctx: Ctx, e: Env, o: WorkshopOpts = {}) => {
@@ -126,21 +157,13 @@ export const drawWorkshop = (ctx: Ctx, e: Env, o: WorkshopOpts = {}) => {
   rect(ctx, 'stage2', 0, 40, W, FLOOR - 48);
   for (let x = 0; x < W; x += 30) rect(ctx, 'stage1', x, 40, 1, FLOOR - 48); // joints du mur
   pegboard(ctx, 62, 86, 56, 26);
-  rack(ctx, 12, 120, 4, e.f, 3);
-  rack(ctx, 136, 120, 4, e.f, 9);
+  const ig = o.ignite;
+  const lit = (k: number) => (ig ? Math.min(1, Math.max(0, (e.sec - (ig.start + ((ig.end - ig.start - IGNITE) * k) / 7)) / IGNITE)) : 1);
+  rack(ctx, 12, 120, 4, e.f, 3, (i) => lit(i * 2));
+  rack(ctx, 136, 120, 4, e.f, 9, (i) => lit(i * 2 + 1));
   bench(ctx, 4, W - 4);
   floor(ctx);
   lamp(ctx, o.lampX ?? 90, 80, FLOOR + 2);
-};
-
-/** Personnage au double de la taille (plans « héros ») : (x, y) = pieds. */
-export const drawBig = (ctx: Ctx, x: number, y: number, p: Parameters<typeof drawPerson>[3]) => {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(2, 2);
-  ellipse(ctx, 'stage1', 0, 0, 7, 1);
-  drawPerson(ctx, 0, 0, p);
-  ctx.restore();
 };
 
 export const finish = (ctx: Ctx) => vignette(ctx, 0.25);
