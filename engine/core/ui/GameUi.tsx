@@ -403,6 +403,42 @@ export const NameTags: React.FC<{at: number; actors: ActorSpec[]; stagger?: numb
   );
 };
 
+/* ---------------- NPC speech bubble (action zone, above a speaker) ---------------- */
+/** `x, y` = grid point the tail points at (top of the speaker's head); the box stays inside the side margins. */
+export const Bubble: React.FC<{at: number; dur: number; x: number; y: number; text: string; sub?: {at: number; text: string}}> = ({
+  at, dur, x, y, text: line1, sub,
+}) => {
+  const {sec} = useSec();
+  const t = sec - at;
+  if (t < 0 || t > dur) return null;
+  const outT = clamp((t - (dur - 0.2)) / 0.2);
+  const sc = outT > 0 ? 1 - outT : popScale(t / POP_DUR);
+  const showSub = !!sub && sec >= sub.at;
+  const subT = sub ? sec - sub.at : 0;
+  const chars = Math.max(line1.length, showSub ? sub!.text.length * 0.8 : 0);
+  const w = Math.min(CONTENT_W, snap(chars * 30 + 96));
+  const h = showSub ? 176 : 112;
+  const tipX = snap(x * SCALE);
+  const tipY = snap(Math.max(ZONE.action.y + h + 3 * U, y * SCALE - U));
+  const left = Math.min(CANVAS.w - MARGIN - w, Math.max(MARGIN, tipX - w / 2));
+  const top = tipY - h - 3 * U;
+  const tailX = Math.min(left + w - 5 * U, Math.max(left + 3 * U, tipX - U));
+  return (
+    <div style={{position: 'absolute', inset: 0, transform: `scale(${sc})`, transformOrigin: `${tipX}px ${tipY}px`}}>
+      <PixelBox x={left} y={top} w={w} h={h} fill="cream" border="ink" shadow={false}>
+        <div style={{...text(64, 'ink'), position: 'absolute', left: 0, width: w, textAlign: 'center', top: 24}}>{line1}</div>
+        {showSub && (
+          <div style={{...text(52, 'navy'), position: 'absolute', left: 0, width: w, textAlign: 'center', top: 100, transform: `scale(${popScale(subT / POP_DUR)})`}}>{sub!.text}</div>
+        )}
+      </PixelBox>
+      {/* stepped tail */}
+      {[0, 1, 2].map((i) => (
+        <div key={i} style={{position: 'absolute', left: tailX + i * U, top: top + h + i * U, width: (3 - i) * U, height: U, background: PAL.cream, boxShadow: `${U}px 0 0 0 ${PAL.ink}, ${-U}px 0 0 0 ${PAL.ink}`}} />
+      ))}
+    </div>
+  );
+};
+
 /* ---------------- End card (niveau terminé -> logo -> credits -> continue) ---------------- */
 /** `credits`: first line = heading (accent), then one source per line. `total` = facts of the level (all unlocked). */
 export const EndCard: React.FC<{at: number; logoAt: number; continueAt: number; end: number; total: number; credits: string[]}> = ({

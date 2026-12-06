@@ -29,6 +29,7 @@ export const spansOf = (b: Beat, tagCount = 0): Span[] => {
       case 'levelCard':
       case 'checkpoint':
       case 'keyword':
+      case 'bubble':
         add(u.type, u.at, u.at + u.dur);
         break;
       case 'fact':
@@ -68,7 +69,8 @@ export const fitUi = (b: Pick<Beat, 'start' | 'end'>, u: UiSpec): UiSpec => {
       return u;
     case 'levelCard':
     case 'checkpoint':
-    case 'keyword': {
+    case 'keyword':
+    case 'bubble': {
       const {a, d} = place(u.at, u.dur, 0);
       return {...u, at: a, dur: d};
     }

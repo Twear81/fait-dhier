@@ -9,7 +9,7 @@ import {cutFrames, transitionSize} from './transitions';
 import {clamp, easeInOut, easeOut, lerp} from './pixel/draw';
 import {SceneView} from './scenes';
 import {Beat, Camera, CameraSpec, CaptionChunk, EpisodeData, UiSpec} from './types';
-import {Caption, Checkpoint, Choice, EndCard, FactUnlocked, Hud, HourglassFly, Keyword, LevelCard, NameTags, PressFlash} from './ui/GameUi';
+import {Bubble, Caption, Checkpoint, Choice, EndCard, FactUnlocked, Hud, HourglassFly, Keyword, LevelCard, NameTags, PressFlash} from './ui/GameUi';
 import {BANNER_CY, CANVAS, CX, fontFamily, MARGIN, ZONE} from './typography';
 import {FACT_DUR, FLY_DELAY, FLY_DUR, limit, TAG_FALL, TAG_STAGGER} from './timing';
 import {frameWindow, Timed, useTime} from './time';
@@ -92,6 +92,8 @@ const UiItem: React.FC<{u: UiSpec; b: Beat; data: EpisodeData; fps: number; tota
       return <Timed name={`${b.id} · choix`} {...w(u.at, u.at + u.dur)}><Choice {...u} /></Timed>;
     case 'keyword':
       return <Timed name={`${b.id} · mot-clé`} {...w(u.at, u.at + u.dur)}><Keyword at={u.at} dur={u.dur} text={u.text} /></Timed>;
+    case 'bubble':
+      return <Timed name={`${b.id} · bulle`} {...w(u.at, u.at + u.dur)}><Bubble {...u} /></Timed>;
     case 'tags': {
       const n = b.actors?.filter((a) => a.tag).length ?? 0;
       if (!n) return null;

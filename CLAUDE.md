@@ -49,7 +49,7 @@ Préfixes de monde : `geo`, `hist`, `cine`, `cg`. La liste qui fait foi est `eng
 
 | Couche | Contient | Peut importer |
 |---|---|---|
-| `engine/core` | Grille pixel, palette de base, zones de layout, polices, UI de jeu (HUD, sous-titres, FAIT DÉBLOQUÉ, checkpoint, choix, carte de niveau, écran de fin), rig d'Uto + âges, PNJ génériques, particules, ciels, transitions, rendu d'épisode, timing, mix audio | rien d'autre que lui-même |
+| `engine/core` | Grille pixel, palette de base, zones de layout, polices, UI de jeu (HUD, sous-titres, FAIT DÉBLOQUÉ, checkpoint, choix, bulle PNJ, carte de niveau, écran de fin), rig d'Uto + âges, PNJ génériques, particules, ciels, transitions, rendu d'épisode, timing, mix audio | rien d'autre que lui-même |
 | `engine/themes/<monde>` | `ThemeConfig` (couleurs, cadre d'UI, musique, libellé du monde), palette du monde, **kit de scènes réutilisables** du monde (ex. géo : carte du monde, océan, côte, village) | `core` |
 | `episodes/<slug>/video` | Beats, skin d'Uto du jour, scènes uniques | `core` + **son** thème (jamais un autre épisode) |
 

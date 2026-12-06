@@ -46,6 +46,8 @@ export type UiSpec =
   | {type: 'choice'; at: number; dur: number; options: string[]; correct: number; revealAt: number}
   | {type: 'keyword'; at: number; dur: number; text: string}
   | {type: 'tags'; at: number}
+  /** NPC speech bubble in the action zone, pointing at grid point (x, y) (a speaker's head); `sub` adds a second line later (translation) */
+  | {type: 'bubble'; at: number; dur: number; x: number; y: number; text: string; sub?: {at: number; text: string}}
   | {type: 'endCard'; at: number; logoAt: number; continueAt: number};
 
 /** f = absolute frame, sec = absolute seconds, lt = seconds since the beat start */

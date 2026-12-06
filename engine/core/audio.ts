@@ -32,6 +32,10 @@ export const buildSfx = (data: EpisodeData) => {
         ev.push({at: c.revealAt, name: 'fact'});
       }
       if (u.type === 'levelCard') ev.push({at: u.at, name: 'pop'});
+      if (u.type === 'bubble') {
+        ev.push({at: u.at, name: 'pop'});
+        if (u.sub) ev.push({at: u.sub.at, name: 'pop'});
+      }
     });
     ev.push(...(b.scene.sfx?.(b) ?? []));
   });
