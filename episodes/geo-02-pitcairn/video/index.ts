@@ -1,8 +1,12 @@
-import {drawPitcairn, islandScene} from './scenes';
+import {
+  adamstownScene, bibleScene, burnScene, canoeScene, chartScene, cliffScene, departScene, drawPitcairn, islandScene, lossScene,
+  mutinyScene, nameScene, villageScene,
+} from './scenes';
 import {defineEpisode} from '../../../engine/core/defineEpisode';
 import {endScene} from '../../../engine/core/scenes';
 import {utoActor} from '../../../engine/core/sprites/utoSkin';
-import {CHECKPOINT_DUR, MARGIN_END} from '../../../engine/core/timing';
+import {CHECKPOINT_DUR, limit, MARGIN_END} from '../../../engine/core/timing';
+import type {ActorSpec} from '../../../engine/core/types';
 import {mapScene} from '../../../engine/themes/geographie';
 import timeline from './timeline.json';
 
@@ -24,7 +28,11 @@ export default defineEpisode({
     const {at, spec, T} = t;
     const logoAt = t.voiceEnd - 0.1;
     const continueAt = t.voiceEnd + 0.15;
-    const ids = ['03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13'];
+    const UTO = (age: 'child' | 'teen' | 'adult', x: number, y: number, o: Partial<ActorSpec> = {}) => utoActor(skin, age, x, y, {longHair: age !== 'child', ...o});
+    const MINI = (id: string, x: number, y: number, o: Partial<ActorSpec> = {}): ActorSpec => ({
+      id, x, y, rig: 'mini', outfit: 'tapaMan', skin: 3, age: 'adult', phase: Math.round(x * 3), ...o,
+    });
+    const fireAt = at('05', 'brûlé');
 
     return [
       {
@@ -48,12 +56,106 @@ export default defineEpisode({
           {type: 'checkpoint', at: at('02', 'un'), dur: CHECKPOINT_DUR, label: 'AN 1790'},
         ],
       },
-      // placeholders until the other scenes exist (step 6)
-      ...ids.map((id) => ({...spec(id), scene: islandScene({era: id === '13' ? 'today' : '1790'}), camera: {x: 90, y: 152, s: 1}, actors: [utoActor(skin, 'adult', 120, 190, {longHair: true})], hl: [], ui: []})),
+      {
+        ...spec('03'),
+        scene: mutinyScene({drift: {start: T('03').start + 0.3, end: limit(T('03'))}}),
+        sepia: true,
+        hl: ['fletcher', 'christian', 'bounty'],
+        ui: [
+          {type: 'checkpoint', at: T('03').start, dur: CHECKPOINT_DUR, label: 'AN 1789', clock: true},
+          {type: 'keyword', at: at('03', 'volé'), dur: limit(T('03')) - at('03', 'volé'), text: 'MUTINERIE !'},
+        ],
+      },
+      {
+        ...spec('04'),
+        scene: chartScene({reveal: {start: at('04', 'placée'), end: at('04', 'trop')}}),
+        sepia: true,
+        hl: ['trois', 'cents', 'kilomètres'],
+        ui: [{type: 'fact', at: at('04', 'trois'), label: "300 KM D'ERREUR"}],
+      },
+      {
+        ...spec('05'),
+        scene: burnScene({fireAt, burn: Math.min(2, limit(T('05')) - fireAt)}),
+        sepia: true,
+        hl: ['brûlé'],
+        ui: [{type: 'choice', at: T('05').start, dur: limit(T('05')) - T('05').start, options: ['CACHÉ', 'BRÛLÉ'], correct: 1, revealAt: fireAt}],
+      },
+      {
+        ...spec('06'),
+        scene: nameScene({nameAt: at('06', 'thursday'), transAt: at('06', 'jeudi')}),
+        actors: [
+          MINI('v1', 40, 178, {outfit: 'tapaDress', skin: 3}),
+          MINI('v2', 140, 180, {outfit: 'tapaMan', skin: 4, flip: true}),
+          {...UTO('adult', 92, 194), id: 'mauatua', outfit: 'tapaDress', skin: 3, longHair: true, holdBaby: true, mascot: false},
+        ],
+        hl: ['thursday', 'october', 'jeudi', 'octobre'],
+        ui: [{type: 'fact', at: at('06', 'jeudi'), label: 'JEUDI OCTOBRE'}],
+      },
+      {
+        ...spec('07'),
+        scene: lossScene({fade: {start: at('07', 'tu'), end: limit(T('07'))}}),
+        actors: [UTO('child', 80, 192)],
+        hl: ['drame'],
+        ui: [{type: 'checkpoint', at: T('07').start, dur: CHECKPOINT_DUR, label: '2 ANS'}],
+      },
+      {
+        ...spec('08'),
+        scene: bibleScene(),
+        actors: [UTO('child', 76, 192), {id: 'adams', x: 114, y: 192, rig: 'full', outfit: 'sailorOld', skin: 1, age: 'old', flip: true}],
+        hl: ['mutin', 'bible'],
+        ui: [{type: 'checkpoint', at: T('08').start, dur: CHECKPOINT_DUR, label: '10 ANS'}],
+      },
+      {
+        ...spec('09'),
+        scene: villageScene(),
+        actors: [
+          UTO('child', 64, 192),
+          MINI('k1', 98, 186, {kid: true, flip: true}),
+          MINI('k2', 120, 184, {kid: true, outfit: 'tapaDress', flip: true}),
+          MINI('k3', 142, 188, {kid: true, skin: 4, flip: true}),
+        ],
+        hl: ['pitkern'],
+        ui: [
+          {type: 'fact', at: at('09', 'pitkern'), label: 'LE PITKERN'},
+          {type: 'bubble', at: at('09', 'pitkern'), dur: limit(T('09')) - at('09', 'pitkern'), x: 120, y: 174, text: 'Wut a way ye?', sub: {at: at('09', 'mélange'), text: '= Comment ça va ?'}},
+        ],
+      },
+      {
+        ...spec('10'),
+        scene: cliffScene({sail: {start: at('10', 'deux'), end: limit(T('10'))}}),
+        actors: [UTO('adult', 66, 184)],
+        hl: ['guerre', 'anglais'],
+        ui: [{type: 'checkpoint', at: T('10').start, dur: CHECKPOINT_DUR, label: '23 ANS · 1814'}],
+      },
+      {
+        ...spec('11'),
+        scene: canoeScene(),
+        actors: [
+          ...[112, 126, 140].map((x, i) => MINI(`off${i}`, x, 172, {outfit: 'officer', skin: 1, flip: true, phase: i * 9})),
+          UTO('adult', -10, 200, {walk: {to: 64, start: T('11').start + 0.1, end: at('11', 'et')}}),
+        ],
+        hl: ['anglais', 'paix'],
+        ui: [],
+      },
+      {
+        ...spec('12'),
+        scene: departScene({leave: {start: T('12').start, end: limit(T('12'))}}),
+        hl: ['tahiti', 'épidémie'],
+        ui: [{type: 'checkpoint', at: T('12').start, dur: CHECKPOINT_DUR, label: '40 ANS · 1831'}],
+      },
+      {
+        ...spec('13'),
+        scene: adamstownScene(),
+        hl: ['christian', 'quarante', 'enfant'],
+        ui: [
+          {type: 'checkpoint', at: T('13').start, dur: CHECKPOINT_DUR, label: "AUJOURD'HUI"},
+          {type: 'fact', at: at('13', 'plus'), label: '0 ENFANT'},
+        ],
+      },
       {
         ...spec('14'),
         scene: endScene({hideUtoAt: logoAt}),
-        actors: [utoActor(skin, 'adult', 90, 180, {longHair: true})],
+        actors: [UTO('adult', 90, 180)],
         hl: ['prochaine', 'naître'],
         ui: [{type: 'endCard', at: T('14').start, logoAt, continueAt}],
       },
