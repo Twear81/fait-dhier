@@ -58,12 +58,12 @@ Lequel colle le mieux ? (Détails dans [da/univers.md](da/univers.md) §3.)
 
 Ou **un nouveau mode** si aucun ne colle : propose-le, on l'ajoute à la grammaire de la chaîne.
 
-### E. La structure (environ 60 s)
-- **Accroche (0–3 s)** : quelle phrase et quelle image arrêtent le pouce ?
-- **Montée (3–45 s)** : dans quel ordre les faits gagnent en intensité ?
+### E. La structure
+La structure est fixée par la [trame](trame.md) : tu n'as pas à la construire, seulement à fournir de quoi la remplir.
+- **Accroche** : quelle phrase et quelle image arrêtent le pouce ?
 - **Moment quiz** : quelle question A/B ferait débattre en commentaire ?
-- **Retournement ou chute (45–55 s)** : la dernière info qui surprend.
-- **Boucle (55–60 s)** : la dernière phrase qui donne envie de revoir ou de voir le suivant.
+- **Retournement** : le « Mais… » qui change le regard.
+- **Chute** : la dernière image, l'émotion qui reste.
 
 ### F. Le monde visuel
 - **Lieu et époque** précis : où exactement, quelle année, quelle saison, **quelle heure** ?

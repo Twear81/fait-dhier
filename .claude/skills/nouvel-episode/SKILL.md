@@ -12,6 +12,7 @@ Les règles elles-mêmes vivent dans les docs ci-dessous : lis-les au moment ind
 |---|---|
 | `docs/pipeline.md` | les étapes, leurs livrables, la définition de « terminé » |
 | `docs/guide-sujets.md` | les 5 questions express, comment creuser un sujet, les modes |
+| `docs/trame.md` | la trame narrative : squelette en 7 actes, règles d'écriture, variantes par mode, méthode brief → script |
 | `docs/da/univers.md` | les mondes, la grammaire du niveau, les modes de jeu |
 | `docs/da/00-bible.md` | la DA transversale, check-list §13 |
 | `docs/da/theme-<monde>.md` | la fiche du monde choisi |
@@ -65,9 +66,11 @@ Poser les 5 questions express de `docs/guide-sujets.md` §1, sauf si la matière
 - **ARRÊT** : brief validé.
 
 ### 3. Script et fact-check
-- Remplir `script.md` : beats, bloc « Texte envoyé au TTS » (règles du texte TTS dans `CLAUDE.md`), tableau des sources.
+- Lire `docs/trame.md` et appliquer sa méthode en 5 passes (§5) : le brief est coulé dans le squelette et la variante du mode.
+- Remplir `script.md` : beats avec leur acte, bloc « Texte envoyé au TTS » (règles du texte TTS dans `CLAUDE.md`), tableau des sources.
 - Vérifier chaque fait sur au moins une source fiable, et marquer ⚠️ ce qui reste incertain.
-- Respecter la durée du mode.
+- Respecter la durée et le budget de mots du mode.
+- Passer la relecture de la trame (§6) avant de présenter le script.
 - **ARRÊT** : script validé.
 
 ### 4. Direction visuelle

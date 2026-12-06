@@ -8,7 +8,7 @@ Le skill `/nouvel-episode` (`.claude/skills/nouvel-episode/`) guide ces étapes 
 | 0 | **Idée, monde et mode** | toi + Claude | quelques lignes ou les 5 questions express ([guide-sujets.md](guide-sujets.md)), puis le monde (existant ou nouveau) et le mode de jeu | toi |
 | 1 | **Création** | Claude | `npm run new -- <slug>`, ce qui crée `episodes/<slug>/` | — |
 | 2 | **Brief** | toi + Claude | `brief.md` rempli (angle, faits classés, « tu », mode, skin) | toi |
-| 3 | **Script et fact-check** | Claude | `script.md` : beats, bloc TTS, tableau des sources | toi |
+| 3 | **Script et fact-check** | Claude | `script.md` : le brief coulé dans la [trame](trame.md) (beats, bloc TTS, tableau des sources) | toi |
 | 4 | **Direction visuelle** | Claude | liste des scènes (réutilisées du kit ou nouvelles), skin d'Uto, 1 still clé de l'accroche | toi |
 | 5 | **Voix** | Claude | `npm run tts -- <slug>` (3 prises), puis `npm run align -- <slug> <prise>` | toi (écoute de la prise) |
 | 6 | **Animation** | Claude (+ sous-agent) | `episodes/<slug>/video/`, nouvelles scènes, `npm run check` au vert | — |

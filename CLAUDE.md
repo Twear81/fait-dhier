@@ -13,6 +13,7 @@ fait-dhier/
 │   ├── PLAN.md             ← historique des décisions
 │   ├── pipeline.md         ← étapes de production d'un épisode + définition de « terminé »
 │   ├── guide-sujets.md     ← comment creuser un sujet
+│   ├── trame.md            ← trame narrative : sujet + trame = script
 │   ├── da/
 │   │   ├── 00-bible.md     ← DA transversale (s'applique à TOUT)
 │   │   ├── univers.md      ← l'univers « partie de jeu » (modes, grammaire, collection)
@@ -84,7 +85,7 @@ On ne modifie jamais `core` pour un besoin propre à un épisode : on ajoute un 
 ## Façon de travailler
 
 - Nouvel épisode ou nouveau monde : suivre le skill `nouvel-episode` (`.claude/skills/nouvel-episode/`), qui déroule docs/pipeline.md avec ses arrêts de validation.
-- Avant de produire un épisode : `brief.md` puis `script.md` validés par l'utilisateur (voir docs/pipeline.md).
+- Avant de produire un épisode : `brief.md` puis `script.md` validés par l'utilisateur (voir docs/pipeline.md). Le script s'écrit en coulant le brief dans `docs/trame.md`.
 - Skills Remotion officiels versionnés dans le repo (`.agents/skills/`, liés depuis `.claude/skills/`) : avant d'écrire ou de modifier du code Remotion, agent comme sous-agent, charger `remotion-best-practices` (routeur vers les autres). Les règles de ce fichier et de la bible DA priment sur ces skills. Mise à jour : `npx remotion skills update`.
 - Le travail de code React lourd peut être délégué à un sous-agent Sonnet avec une spec précise. La DA et la relecture des images restent chez l'agent principal.
 - Relire soi-même les stills (ouvrir les PNG) avant d'annoncer un rendu. Ne jamais déclarer « terminé » sans avoir lancé `npm run check`.
