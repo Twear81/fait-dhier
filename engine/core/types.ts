@@ -52,7 +52,7 @@ export type UiSpec =
 
 /** f = absolute frame, sec = absolute seconds, lt = seconds since the beat start */
 export type Env = {f: number; fps: number; sec: number; lt: number; beat: Beat; cam: Camera; glow: boolean};
-export type SfxName = 'start' | 'fact' | 'checkpoint' | 'pop' | 'select' | 'ship';
+export type SfxName = 'start' | 'fact' | 'checkpoint' | 'pop' | 'select' | 'ship' | 'bleep';
 export type SceneSpan = {what: string; start: number; end: number};
 
 /**

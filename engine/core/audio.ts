@@ -13,7 +13,7 @@ export const MIX_DB = -3;
  * SFX level: files are normalised to -3 dBFS peak and the voice peaks at 0 dBFS, so -19 dB puts SFX peaks at
  * -22 dB relative to the voice peaks. pop/select (UI ticks) sit 4 dB lower.
  */
-export const SFX_DB: Record<SfxName, number> = {start: -19, fact: -19, checkpoint: -19, ship: -20, pop: -23, select: -24};
+export const SFX_DB: Record<SfxName, number> = {start: -19, fact: -19, checkpoint: -19, ship: -20, pop: -23, select: -24, bleep: -20};
 
 type ChoiceSpec = Extract<UiSpec, {type: 'choice'}>;
 

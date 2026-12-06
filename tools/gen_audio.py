@@ -3,7 +3,7 @@
 
 Outputs (44.1 kHz, 16-bit, mono WAV, peak -3 dBFS):
   assets/musique/theme-geo.wav   ~32 s seamless loop, 105 BPM, C major, 14 bars
-  assets/sfx/start.wav, fact.wav, checkpoint.wav, pop.wav, select.wav, ship.wav
+  assets/sfx/start.wav, fact.wav, checkpoint.wav, pop.wav, select.wav, ship.wav, bleep.wav
 
 Channels for the theme: NES-like pulse lead (25% duty, vibrato, soft
 envelope), triangle bass, soft triangle pad, noise hi-hat and light kick.
@@ -297,6 +297,11 @@ def sfx_ship():
     return lowpass(buf, 900)
 
 
+def sfx_bleep():
+    """TV censor bleep, 0.6 s: pure 1 kHz sine, hard-ish edges (it must sound like a cut)."""
+    return voice(1000, 0.6, sine, amp=0.6, attack=0.005, release=0.01)
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -310,6 +315,7 @@ def main():
         "pop.wav": sfx_pop(),
         "select.wav": sfx_select(),
         "ship.wav": sfx_ship(),
+        "bleep.wav": sfx_bleep(),
     }
     for name, samples in sfx.items():
         write_wav(os.path.join(SFX_DIR, name), normalize(samples))
