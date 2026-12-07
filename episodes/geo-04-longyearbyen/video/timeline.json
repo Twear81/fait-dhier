@@ -1,0 +1,1020 @@
+{
+ "duration": 63.4,
+ "beats": [
+  {
+   "id": "01",
+   "words": [
+    {
+     "w": "Nouvelle",
+     "start": 0.0,
+     "end": 0.28
+    },
+    {
+     "w": "partie.",
+     "start": 0.28,
+     "end": 0.54
+    },
+    {
+     "w": "Difficulté :",
+     "start": 1.028,
+     "end": 1.6
+    },
+    {
+     "w": "extrême.",
+     "start": 1.6,
+     "end": 2.3
+    },
+    {
+     "w": "Ici,",
+     "start": 2.729,
+     "end": 3.14
+    },
+    {
+     "w": "même",
+     "start": 3.34,
+     "end": 3.62
+    },
+    {
+     "w": "mourir",
+     "start": 3.62,
+     "end": 4.02
+    },
+    {
+     "w": "est",
+     "start": 4.02,
+     "end": 4.12
+    },
+    {
+     "w": "compliqué.",
+     "start": 4.12,
+     "end": 4.46
+    }
+   ]
+  },
+  {
+   "id": "02",
+   "words": [
+    {
+     "w": "Longyearbyen,",
+     "start": 5.58,
+     "end": 6.02
+    },
+    {
+     "w": "au",
+     "start": 6.02,
+     "end": 6.02
+    },
+    {
+     "w": "Svalbard,",
+     "start": 6.02,
+     "end": 6.46
+    },
+    {
+     "w": "à",
+     "start": 6.752,
+     "end": 6.84
+    },
+    {
+     "w": "mille",
+     "start": 6.84,
+     "end": 7.06
+    },
+    {
+     "w": "trois",
+     "start": 7.06,
+     "end": 7.28
+    },
+    {
+     "w": "cents",
+     "start": 7.28,
+     "end": 7.5
+    },
+    {
+     "w": "kilomètres",
+     "start": 7.5,
+     "end": 7.72
+    },
+    {
+     "w": "du",
+     "start": 7.72,
+     "end": 7.94
+    },
+    {
+     "w": "pôle",
+     "start": 7.94,
+     "end": 8.08
+    },
+    {
+     "w": "Nord.",
+     "start": 8.08,
+     "end": 8.28
+    }
+   ]
+  },
+  {
+   "id": "03",
+   "words": [
+    {
+     "w": "Premier",
+     "start": 9.119,
+     "end": 9.32
+    },
+    {
+     "w": "malus :",
+     "start": 9.32,
+     "end": 9.64
+    },
+    {
+     "w": "pas",
+     "start": 9.937,
+     "end": 10.06
+    },
+    {
+     "w": "de",
+     "start": 10.06,
+     "end": 10.16
+    },
+    {
+     "w": "maternité.",
+     "start": 10.16,
+     "end": 10.58
+    },
+    {
+     "w": "Ta",
+     "start": 11.103,
+     "end": 11.16
+    },
+    {
+     "w": "mère",
+     "start": 11.16,
+     "end": 11.34
+    },
+    {
+     "w": "part",
+     "start": 11.34,
+     "end": 11.48
+    },
+    {
+     "w": "accoucher",
+     "start": 11.48,
+     "end": 11.82
+    },
+    {
+     "w": "sur",
+     "start": 11.82,
+     "end": 11.98
+    },
+    {
+     "w": "le",
+     "start": 11.98,
+     "end": 12.08
+    },
+    {
+     "w": "continent.",
+     "start": 12.08,
+     "end": 12.34
+    }
+   ]
+  },
+  {
+   "id": "04",
+   "words": [
+    {
+     "w": "À",
+     "start": 13.0,
+     "end": 13.4
+    },
+    {
+     "w": "huit",
+     "start": 13.4,
+     "end": 13.54
+    },
+    {
+     "w": "ans,",
+     "start": 13.54,
+     "end": 13.68
+    },
+    {
+     "w": "le",
+     "start": 14.138,
+     "end": 14.24
+    },
+    {
+     "w": "soleil",
+     "start": 14.24,
+     "end": 14.5
+    },
+    {
+     "w": "disparaît",
+     "start": 14.5,
+     "end": 14.88
+    },
+    {
+     "w": "fin",
+     "start": 14.88,
+     "end": 15.04
+    },
+    {
+     "w": "octobre,",
+     "start": 15.04,
+     "end": 15.44
+    },
+    {
+     "w": "jusqu'à",
+     "start": 15.671,
+     "end": 15.9
+    },
+    {
+     "w": "la",
+     "start": 16.06,
+     "end": 16.14
+    },
+    {
+     "w": "mi-février.",
+     "start": 16.28,
+     "end": 16.72
+    }
+   ]
+  },
+  {
+   "id": "05",
+   "words": [
+    {
+     "w": "Un",
+     "start": 17.678,
+     "end": 17.78
+    },
+    {
+     "w": "de",
+     "start": 17.78,
+     "end": 17.9
+    },
+    {
+     "w": "ces",
+     "start": 17.9,
+     "end": 18.08
+    },
+    {
+     "w": "deux",
+     "start": 18.08,
+     "end": 18.24
+    },
+    {
+     "w": "animaux",
+     "start": 18.24,
+     "end": 18.58
+    },
+    {
+     "w": "est",
+     "start": 18.58,
+     "end": 18.74
+    },
+    {
+     "w": "interdit",
+     "start": 18.74,
+     "end": 19.02
+    },
+    {
+     "w": "en",
+     "start": 19.02,
+     "end": 19.16
+    },
+    {
+     "w": "ville :",
+     "start": 19.16,
+     "end": 19.34
+    },
+    {
+     "w": "le",
+     "start": 19.677,
+     "end": 19.78
+    },
+    {
+     "w": "chien…",
+     "start": 19.78,
+     "end": 20.0
+    },
+    {
+     "w": "ou",
+     "start": 20.0,
+     "end": 20.48
+    },
+    {
+     "w": "le",
+     "start": 20.48,
+     "end": 20.62
+    },
+    {
+     "w": "chat ?",
+     "start": 20.62,
+     "end": 20.76
+    }
+   ]
+  },
+  {
+   "id": "06",
+   "words": [
+    {
+     "w": "Le",
+     "start": 21.834,
+     "end": 21.92
+    },
+    {
+     "w": "chat,",
+     "start": 21.92,
+     "end": 22.12
+    },
+    {
+     "w": "pour",
+     "start": 22.544,
+     "end": 22.6
+    },
+    {
+     "w": "protéger",
+     "start": 22.6,
+     "end": 22.92
+    },
+    {
+     "w": "les",
+     "start": 22.92,
+     "end": 23.04
+    },
+    {
+     "w": "oiseaux.",
+     "start": 23.04,
+     "end": 23.282
+    }
+   ]
+  },
+  {
+   "id": "07",
+   "words": [
+    {
+     "w": "À",
+     "start": 24.205,
+     "end": 24.3
+    },
+    {
+     "w": "seize",
+     "start": 24.3,
+     "end": 24.48
+    },
+    {
+     "w": "ans,",
+     "start": 24.48,
+     "end": 24.58
+    },
+    {
+     "w": "pour",
+     "start": 24.72,
+     "end": 24.8
+    },
+    {
+     "w": "sortir",
+     "start": 24.8,
+     "end": 25.1
+    },
+    {
+     "w": "de",
+     "start": 25.1,
+     "end": 25.24
+    },
+    {
+     "w": "la",
+     "start": 25.24,
+     "end": 25.34
+    },
+    {
+     "w": "ville,",
+     "start": 25.34,
+     "end": 25.5
+    },
+    {
+     "w": "il",
+     "start": 25.72,
+     "end": 25.76
+    },
+    {
+     "w": "te",
+     "start": 25.76,
+     "end": 25.86
+    },
+    {
+     "w": "faut",
+     "start": 25.86,
+     "end": 25.96
+    },
+    {
+     "w": "de",
+     "start": 25.96,
+     "end": 26.08
+    },
+    {
+     "w": "quoi",
+     "start": 26.08,
+     "end": 26.24
+    },
+    {
+     "w": "effrayer",
+     "start": 26.24,
+     "end": 26.72
+    },
+    {
+     "w": "les",
+     "start": 26.72,
+     "end": 26.88
+    },
+    {
+     "w": "ours.",
+     "start": 26.88,
+     "end": 27.04
+    }
+   ]
+  },
+  {
+   "id": "08",
+   "words": [
+    {
+     "w": "À",
+     "start": 27.52,
+     "end": 27.96
+    },
+    {
+     "w": "vingt-cinq",
+     "start": 27.96,
+     "end": 28.18
+    },
+    {
+     "w": "ans,",
+     "start": 28.18,
+     "end": 28.36
+    },
+    {
+     "w": "ta",
+     "start": 28.81,
+     "end": 28.86
+    },
+    {
+     "w": "maison",
+     "start": 28.86,
+     "end": 29.06
+    },
+    {
+     "w": "est",
+     "start": 29.06,
+     "end": 29.16
+    },
+    {
+     "w": "sur",
+     "start": 29.16,
+     "end": 29.16
+    },
+    {
+     "w": "pilotis :",
+     "start": 29.16,
+     "end": 29.66
+    },
+    {
+     "w": "sa",
+     "start": 30.147,
+     "end": 30.22
+    },
+    {
+     "w": "chaleur",
+     "start": 30.22,
+     "end": 30.5
+    },
+    {
+     "w": "ferait",
+     "start": 30.5,
+     "end": 30.74
+    },
+    {
+     "w": "fondre",
+     "start": 30.74,
+     "end": 31.02
+    },
+    {
+     "w": "le",
+     "start": 31.02,
+     "end": 31.14
+    },
+    {
+     "w": "sol",
+     "start": 31.14,
+     "end": 31.3
+    },
+    {
+     "w": "gelé.",
+     "start": 31.3,
+     "end": 31.54
+    }
+   ]
+  },
+  {
+   "id": "09",
+   "words": [
+    {
+     "w": "Puis",
+     "start": 32.489,
+     "end": 32.62
+    },
+    {
+     "w": "tu",
+     "start": 32.954,
+     "end": 33.02
+    },
+    {
+     "w": "vieillis.",
+     "start": 33.02,
+     "end": 33.36
+    },
+    {
+     "w": "Pas",
+     "start": 34.109,
+     "end": 34.16
+    },
+    {
+     "w": "de",
+     "start": 34.16,
+     "end": 34.24
+    },
+    {
+     "w": "maison",
+     "start": 34.24,
+     "end": 34.42
+    },
+    {
+     "w": "de",
+     "start": 34.42,
+     "end": 34.52
+    },
+    {
+     "w": "retraite :",
+     "start": 34.52,
+     "end": 34.799
+    },
+    {
+     "w": "ici,",
+     "start": 35.36,
+     "end": 35.52
+    },
+    {
+     "w": "il",
+     "start": 35.916,
+     "end": 36.02
+    },
+    {
+     "w": "faut",
+     "start": 36.02,
+     "end": 36.12
+    },
+    {
+     "w": "subvenir",
+     "start": 36.12,
+     "end": 36.54
+    },
+    {
+     "w": "seul",
+     "start": 36.54,
+     "end": 36.82
+    },
+    {
+     "w": "à",
+     "start": 36.82,
+     "end": 36.94
+    },
+    {
+     "w": "ses",
+     "start": 36.94,
+     "end": 37.02
+    },
+    {
+     "w": "besoins.",
+     "start": 37.02,
+     "end": 37.3
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "words": [
+    {
+     "w": "Et",
+     "start": 37.76,
+     "end": 38.2
+    },
+    {
+     "w": "quand",
+     "start": 38.2,
+     "end": 38.32
+    },
+    {
+     "w": "arrive",
+     "start": 38.32,
+     "end": 38.54
+    },
+    {
+     "w": "la",
+     "start": 38.54,
+     "end": 38.68
+    },
+    {
+     "w": "fin…",
+     "start": 38.68,
+     "end": 38.82
+    },
+    {
+     "w": "le",
+     "start": 39.44,
+     "end": 39.56
+    },
+    {
+     "w": "jeu",
+     "start": 39.56,
+     "end": 39.7
+    },
+    {
+     "w": "refuse",
+     "start": 39.7,
+     "end": 40.12
+    },
+    {
+     "w": "ton",
+     "start": 40.12,
+     "end": 40.28
+    },
+    {
+     "w": "game",
+     "start": 40.28,
+     "end": 40.42
+    },
+    {
+     "w": "over.",
+     "start": 40.42,
+     "end": 40.62
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "words": [
+    {
+     "w": "Mais",
+     "start": 41.557,
+     "end": 41.66
+    },
+    {
+     "w": "aucune",
+     "start": 41.66,
+     "end": 42.14
+    },
+    {
+     "w": "loi",
+     "start": 42.14,
+     "end": 42.28
+    },
+    {
+     "w": "n'interdit",
+     "start": 42.36,
+     "end": 42.58
+    },
+    {
+     "w": "de",
+     "start": 42.58,
+     "end": 42.66
+    },
+    {
+     "w": "mourir.",
+     "start": 42.66,
+     "end": 42.919
+    },
+    {
+     "w": "C'est",
+     "start": 43.56,
+     "end": 43.6
+    },
+    {
+     "w": "le",
+     "start": 43.6,
+     "end": 43.66
+    },
+    {
+     "w": "sol :",
+     "start": 43.66,
+     "end": 43.88
+    },
+    {
+     "w": "gelé,",
+     "start": 44.388,
+     "end": 44.68
+    },
+    {
+     "w": "les",
+     "start": 45.011,
+     "end": 45.12
+    },
+    {
+     "w": "corps",
+     "start": 45.12,
+     "end": 45.36
+    },
+    {
+     "w": "s'y",
+     "start": 45.54,
+     "end": 45.54
+    },
+    {
+     "w": "décomposent",
+     "start": 45.54,
+     "end": 45.96
+    },
+    {
+     "w": "à",
+     "start": 45.96,
+     "end": 46.14
+    },
+    {
+     "w": "peine.",
+     "start": 46.14,
+     "end": 46.36
+    }
+   ]
+  },
+  {
+   "id": "12",
+   "words": [
+    {
+     "w": "Depuis",
+     "start": 47.212,
+     "end": 47.4
+    },
+    {
+     "w": "mille",
+     "start": 47.4,
+     "end": 47.6
+    },
+    {
+     "w": "neuf",
+     "start": 47.6,
+     "end": 47.8
+    },
+    {
+     "w": "cent",
+     "start": 47.8,
+     "end": 48.0
+    },
+    {
+     "w": "cinquante,",
+     "start": 48.0,
+     "end": 48.2
+    },
+    {
+     "w": "on",
+     "start": 48.2,
+     "end": 48.3
+    },
+    {
+     "w": "n'y",
+     "start": 48.42,
+     "end": 48.48
+    },
+    {
+     "w": "enterre",
+     "start": 48.48,
+     "end": 48.7
+    },
+    {
+     "w": "plus",
+     "start": 48.7,
+     "end": 48.84
+    },
+    {
+     "w": "de",
+     "start": 48.84,
+     "end": 48.94
+    },
+    {
+     "w": "cercueils.",
+     "start": 48.94,
+     "end": 49.3
+    },
+    {
+     "w": "Seulement,",
+     "start": 49.751,
+     "end": 49.96
+    },
+    {
+     "w": "parfois,",
+     "start": 49.96,
+     "end": 50.28
+    },
+    {
+     "w": "des",
+     "start": 50.28,
+     "end": 50.5
+    },
+    {
+     "w": "urnes.",
+     "start": 50.5,
+     "end": 50.8
+    }
+   ]
+  },
+  {
+   "id": "13",
+   "words": [
+    {
+     "w": "En",
+     "start": 51.768,
+     "end": 51.92
+    },
+    {
+     "w": "mille",
+     "start": 51.92,
+     "end": 52.175
+    },
+    {
+     "w": "neuf",
+     "start": 52.175,
+     "end": 52.43
+    },
+    {
+     "w": "cent",
+     "start": 52.43,
+     "end": 52.685
+    },
+    {
+     "w": "quatre-vingt-dix-huit,",
+     "start": 52.685,
+     "end": 52.884
+    },
+    {
+     "w": "des",
+     "start": 53.112,
+     "end": 53.18
+    },
+    {
+     "w": "chercheurs",
+     "start": 53.18,
+     "end": 53.58
+    },
+    {
+     "w": "y",
+     "start": 53.58,
+     "end": 53.74
+    },
+    {
+     "w": "ont",
+     "start": 53.74,
+     "end": 53.82
+    },
+    {
+     "w": "même",
+     "start": 53.82,
+     "end": 54.0
+    },
+    {
+     "w": "rouvert",
+     "start": 54.0,
+     "end": 54.4
+    },
+    {
+     "w": "des",
+     "start": 54.4,
+     "end": 54.58
+    },
+    {
+     "w": "tombes,",
+     "start": 54.58,
+     "end": 54.94
+    },
+    {
+     "w": "pour",
+     "start": 54.94,
+     "end": 55.36
+    },
+    {
+     "w": "traquer",
+     "start": 55.36,
+     "end": 55.66
+    },
+    {
+     "w": "la",
+     "start": 55.66,
+     "end": 55.82
+    },
+    {
+     "w": "grippe",
+     "start": 55.82,
+     "end": 56.04
+    },
+    {
+     "w": "espagnole.",
+     "start": 56.04,
+     "end": 56.52
+    }
+   ]
+  },
+  {
+   "id": "14",
+   "words": [
+    {
+     "w": "Ton",
+     "start": 57.512,
+     "end": 57.58
+    },
+    {
+     "w": "dernier",
+     "start": 57.58,
+     "end": 57.8
+    },
+    {
+     "w": "voyage",
+     "start": 57.8,
+     "end": 58.06
+    },
+    {
+     "w": "ressemblera",
+     "start": 58.06,
+     "end": 58.6
+    },
+    {
+     "w": "au",
+     "start": 58.6,
+     "end": 58.7
+    },
+    {
+     "w": "premier :",
+     "start": 58.7,
+     "end": 58.94
+    },
+    {
+     "w": "un",
+     "start": 58.94,
+     "end": 59.58
+    },
+    {
+     "w": "avion",
+     "start": 59.58,
+     "end": 59.8
+    },
+    {
+     "w": "vers",
+     "start": 59.8,
+     "end": 59.94
+    },
+    {
+     "w": "le",
+     "start": 59.94,
+     "end": 60.08
+    },
+    {
+     "w": "sud.",
+     "start": 60.08,
+     "end": 60.26
+    }
+   ]
+  },
+  {
+   "id": "15",
+   "words": [
+    {
+     "w": "Niveau",
+     "start": 61.107,
+     "end": 61.26
+    },
+    {
+     "w": "terminé.",
+     "start": 61.26,
+     "end": 61.598
+    },
+    {
+     "w": "Tu",
+     "start": 62.236,
+     "end": 62.32
+    },
+    {
+     "w": "lancerais",
+     "start": 62.32,
+     "end": 62.6
+    },
+    {
+     "w": "cette",
+     "start": 62.6,
+     "end": 62.72
+    },
+    {
+     "w": "partie,",
+     "start": 62.72,
+     "end": 62.94
+    },
+    {
+     "w": "toi ?",
+     "start": 62.98,
+     "end": 63.095
+    }
+   ]
+  }
+ ]
+}
