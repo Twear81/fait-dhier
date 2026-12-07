@@ -52,7 +52,8 @@ export const drawActor = (ctx: Ctx, a: ActorSpec, frame: number, sec: number, fp
     ctx.globalAlpha = 0.3;
     ellipse(ctx, 'cream', bx + 6, by + 6, 10, 9);
     ctx.globalAlpha = 1;
-    drawSprite(ctx, BABY3, glow ? {...BABY3_LEGEND, S: 'accentLight'} : BABY3_LEGEND, bx, by, {flip});
+    const legend = {...BABY3_LEGEND, ...a.babyColors};
+    drawSprite(ctx, BABY3, glow ? {...legend, S: 'accentLight'} : legend, bx, by, {flip});
 
     const hp = ((frame + (a.phase ?? 0)) / fps) % 1.6;
     if (hp < 1.1) drawSprite(ctx, HEART, HEART_LEGEND, bx + 4 + dir * 9, by - 7 - Math.floor(hp * 5), {outline: null});

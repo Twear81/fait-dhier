@@ -22,6 +22,10 @@ export type Look = {
   hair: [PalKey, PalKey];
   scarf: boolean;
   longHair: boolean;
+  /** scarf pulled up over the nose and mouth (extreme cold) */
+  faceScarf?: boolean;
+  /** keep the hat on the child and old rigs too (they get a hair cap by default) */
+  hatAlways?: boolean;
 };
 
 export const OUTFITS: Record<string, OutfitLook> = {
@@ -170,8 +174,9 @@ export const composePerson = (age: Exclude<Age, 'baby'>, look: Look, st: PersonS
   const teen = age === 'teen';
 
   let head: Part = HEAD.map((r, i) => (blink && i === BLINK_ROW ? [r[0], r[1].replace(/e/g, 's')] : r)) as Part;
-  if (child) head = pick(head, [0, 1, 2, 4, 5, 6, 7, 8, 10]);
-  if (!look.hat || old || child) {
+  if (look.faceScarf && look.scarf) head = head.map((r, i) => (i === 9 ? [4, 'sSSSSSSSSSSs'] : i === 10 ? [5, 'dSSSSSSd'] : r)) as Part;
+  if (child) head = pick(head, [0, 1, 2, 4, 5, 6, 7, 8, look.faceScarf && look.scarf ? 9 : 10]);
+  if (!look.hat || ((old || child) && !look.hatAlways)) {
     // hair cap instead of beanie
     head = head.map((r, i) => {
       const [o, c] = r;

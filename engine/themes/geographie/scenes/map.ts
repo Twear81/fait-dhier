@@ -36,10 +36,11 @@ const LANDS = [SA, AF, EU, ARAB, NA, MADA, UK, ASIA, JAPAN, AUS, NZ_N, NZ_S];
 /** longitudes wrap around the date line (Pacific zooms see both sides) */
 const wrap = (lon: number) => ((((lon + 180) % 360) + 360) % 360) - 180;
 
-const landKey = (lon0: number, lat: number): PalKey | null => {
+const landKey = (lon0: number, lat: number, snowAbove = 90): PalKey | null => {
   const lon = wrap(lon0);
   if (inside(GREEN, lon, lat)) return 'snow';
   if (!LANDS.some((p) => inside(p, lon, lat))) return null;
+  if (lat > snowAbove) return 'snow';
   if (inside(ANDES, lon, lat) || inside(ETH, lon, lat)) return 'wood1';
   if (inside(AMAZON, lon, lat) || inside(CONGO, lon, lat)) return 'forest';
   if (inside(ARAB, lon, lat)) return 'ochre';
@@ -52,8 +53,12 @@ const landKey = (lon0: number, lat: number): PalKey | null => {
 const EDGE: Partial<Record<PalKey, PalKey>> = {snow: 'snow2', ochre: 'ochreShade', forest: 'g4', wood1: 'wood2', g2: 'g3'};
 
 export type MapTarget = {lon: number; lat: number};
-/** `from`: centre of the map before the zoom (default: Atlantic). `snow`: the target island has a snow cap. */
-export type MapOptions = {from?: MapTarget; snow?: boolean};
+/**
+ * `from`: centre of the map before the zoom (default: Atlantic). `snow`: the target island has a snow cap.
+ * `marker`: 'island' draws a little island at the target (default), 'land' only the pin (inland places).
+ * `snowAbove`: land north of this latitude is drawn snow-covered (winter scenes).
+ */
+export type MapOptions = {from?: MapTarget; snow?: boolean; marker?: 'island' | 'land'; snowAbove?: number};
 export const drawMap = (ctx: Ctx, e: Env, z0: number, z1: number, TRISTAN: MapTarget, opts: MapOptions = {}) => {
   const from = opts.from ?? {lon: -18, lat: -8};
   const t = clamp((e.lt - z0) / (z1 - z0));
@@ -64,7 +69,7 @@ export const drawMap = (ctx: Ctx, e: Env, z0: number, z1: number, TRISTAN: MapTa
   const land = new Array<PalKey | null>(W * H);
   for (let y = 0; y < H; y++) {
     const lat = latC - (y + 0.5 - 150) / k;
-    for (let x = 0; x < W; x++) land[y * W + x] = landKey(lonC + (x + 0.5 - 90) / k, lat);
+    for (let x = 0; x < W; x++) land[y * W + x] = landKey(lonC + (x + 0.5 - 90) / k, lat, opts.snowAbove);
   }
   const has = (x: number, y: number) => x >= 0 && y >= 0 && x < W && y < H && land[y * W + x] !== null;
   const near = (x: number, y: number, d: number) =>
@@ -81,7 +86,9 @@ export const drawMap = (ctx: Ctx, e: Env, z0: number, z1: number, TRISTAN: MapTa
   const cx = Math.round(90 + (TRISTAN.lon - lonC) * k);
   const cy = Math.round(150 - (TRISTAN.lat - latC) * k);
   const R = Math.max(1, Math.round(0.2 * k));
-  if (R > 1) {
+  if (opts.marker === 'land') {
+    // inland target: no island, the pin and the pulsing ring are enough
+  } else if (R > 1) {
     ellipse(ctx, 'seaLight', cx, cy, R + 6, R + 6);
     ellipse(ctx, 'hazeWarm', cx, cy, R + 1, R + 1);
     ellipse(ctx, 'g1', cx, cy, R, R);

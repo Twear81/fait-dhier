@@ -21,6 +21,8 @@ export type ActorSpec = {
   /** Uto (the mascot: orange scarf, marker, glow) */
   mascot?: boolean;
   holdBaby?: boolean;
+  /** colour overrides of the held baby's sprite (BABY3 legend keys: B/b cap, w/x swaddle) */
+  babyColors?: Record<string, string>;
   kid?: boolean;
   /** integer pixel zoom of the rig (Uto's hero shots use 2) */
   scale?: number;
