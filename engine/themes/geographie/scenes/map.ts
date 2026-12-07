@@ -57,12 +57,14 @@ export type MapTarget = {lon: number; lat: number};
  * `from`: centre of the map before the zoom (default: Atlantic). `snow`: the target island has a snow cap.
  * `marker`: 'island' draws a little island at the target (default), 'land' only the pin (inland places).
  * `snowAbove`: land north of this latitude is drawn snow-covered (winter scenes).
+ * `maxScale`: grid px per degree at the end of the zoom (default 230: a single island fills the frame; lower it
+ * for an archipelago so the whole group still fits when the scene takes over).
  */
-export type MapOptions = {from?: MapTarget; snow?: boolean; marker?: 'island' | 'land'; snowAbove?: number};
+export type MapOptions = {from?: MapTarget; snow?: boolean; marker?: 'island' | 'land'; snowAbove?: number; maxScale?: number};
 export const drawMap = (ctx: Ctx, e: Env, z0: number, z1: number, TRISTAN: MapTarget, opts: MapOptions = {}) => {
   const from = opts.from ?? {lon: -18, lat: -8};
   const t = clamp((e.lt - z0) / (z1 - z0));
-  const k = 0.7 * Math.pow(230 / 0.7, Math.pow(t, 2.6));
+  const k = 0.7 * Math.pow((opts.maxScale ?? 230) / 0.7, Math.pow(t, 2.6));
   const c = easeOut(Math.pow(t, 1.4));
   const lonC = lerp(from.lon, TRISTAN.lon, c);
   const latC = lerp(from.lat, TRISTAN.lat, c);

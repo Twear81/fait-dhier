@@ -10,9 +10,9 @@ import type {ActorSpec} from '../../../engine/core/types';
 import {mapScene} from '../../../engine/themes/geographie';
 import timeline from './timeline.json';
 
-/** Funafuti on the world map (lon, lat); the zoom starts over the central Pacific. */
+/** Funafuti on the world map (lon, lat); the zoom starts west of it (Australia in frame) and only pans a little. */
 const FUNAFUTI_MAP = {lon: 179.2, lat: -8.5};
-const PACIFIC = {lon: -160, lat: 0};
+const OCEANIA = {lon: 160, lat: -18};
 
 export default defineEpisode({
   slug: 'geo-03-tuvalu',
@@ -50,8 +50,9 @@ export default defineEpisode({
       {
         ...spec('02'),
         scene: mapScene({
-          zoom: {start: 0, end: 2.4}, target: FUNAFUTI_MAP, from: PACIFIC, snow: false,
-          then: (ctx, e) => drawArchipelago(ctx, e, {start: at('02', 'neuf'), end: at('02', 'kilo')}),
+          zoom: {start: 0, end: 2.4}, target: FUNAFUTI_MAP, from: OCEANIA, marker: 'land', maxScale: 24,
+          // the islands start popping right at the swap, so the ocean is never empty
+          then: (ctx, e) => drawArchipelago(ctx, e, {start: T('02').start + 2.6, end: at('02', 'neuf') + 0.6}),
         }),
         hl: ['tuvalu', 'neuf', 'vingt-six'],
         ui: [
@@ -111,7 +112,7 @@ export default defineEpisode({
       },
       {
         ...spec('08'),
-        scene: tideScene({seep: {start: at('08', 'elle'), end: limit(T('08')) - 0.05}, greyAt: at('08', 'remonte') + 0.4, shownAt: T('08').start}),
+        scene: tideScene({tide: {start: T('08').start, end: at('08', 'mer')}, seep: {start: at('08', 'elle') - 0.3, end: limit(T('08')) - 0.05}, greyAt: at('08', 'remonte') + 0.4, shownAt: T('08').start}),
         hl: ['grandes', 'marées', 'sol'],
         ui: [{type: 'fact', at: at('08', 'remonte'), label: 'LA MER SORT DU SOL'}],
       },
@@ -128,7 +129,7 @@ export default defineEpisode({
       },
       {
         ...spec('10'),
-        scene: floodScene({flood: {start: at('10', 'deux'), end: at('10', 'inondée')}}),
+        scene: floodScene({flood: {start: at('10', 'deux'), end: at('10', 'inondée')}, zoom: {start: T('10').start, end: at('10', 'moitié')}}),
         hl: ['moitié', 'capitale', 'inondée'],
         ui: [{type: 'checkpoint', at: T('10').start, dur: CHECKPOINT_DUR, label: '2050'}],
       },

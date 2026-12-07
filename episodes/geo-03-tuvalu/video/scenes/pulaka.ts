@@ -1,18 +1,36 @@
-import {PalKey} from '../../../../engine/core/palette';
-import {aRect, Ctx, ellipse, H, hash2, line, px, rect, W} from '../../../../engine/core/pixel/draw';
-import {ambient, specks} from '../../../../engine/core/scenes/shapes';
+import {aRect, clamp, Ctx, easeInOut, hash2, lerp, line, px, rect, W} from '../../../../engine/core/pixel/draw';
+import {ACTION_BOTTOM, ambient} from '../../../../engine/core/scenes/shapes';
 import type {Env} from '../../../../engine/core/types';
 import {palm} from '../../../../engine/themes/geographie/scenes/shapes';
 import {prog, skyDusk, Span, tinHouse} from './common';
 
 /*
- * S7 (beat 08): a pulaka pit at dusk during a king tide. Giant swamp taro (arrow-shaped leaves on long stalks)
- * grow in a pit dug into the coral; low houses behind. No wave anywhere: the water seeps up from the ground
- * in puddles that spread (`seep`), in the pit first, then between the houses.
+ * S7 (beat 08): a king tide, seen as a cutaway. Left: the ocean, held back by the beach berm (it never spills over).
+ * Under the island: porous coral rubble. The salt water table rises through it (`seep`, with arrows going up)
+ * until it comes out in the pulaka pit and in the low spots between the houses. `tide` raises the ocean first.
  */
-const HORIZON = 132;
-const GROUND = 168;
-const PIT = {x0: 34, x1: 146, y: 178, depth: 18};
+const SKY = 124; // interior ground level
+const DEEP = 320; // the cut runs to the bottom of the frame (static below the water table's lowest level)
+const TIDE_LOW = 136;
+const TIDE_HIGH = 126;
+const TABLE_LOW = 192;
+const TABLE_HIGH = 127;
+const PIT = {x0: 86, x1: 150, y: 142};
+
+/** Ground surface height at column x (the beach slope on the left, the berm, the pit, two shallow dips). */
+const surface = (x: number) => {
+  if (x < 28) return DEEP + 10; // open ocean, no ground in the cut
+  if (x < 52) return Math.round(lerp(176, 117, (x - 28) / 24)); // seaward slope up to the berm
+  if (x < 58) return 117;
+  if (x < 64) return Math.round(lerp(117, SKY, (x - 58) / 6));
+  if (x >= 68 && x < 76) return SKY + 4; // dip between the houses
+  if (x >= 160 && x < 170) return SKY + 4;
+  if (x >= PIT.x0 && x < PIT.x1) {
+    const k = Math.min(x - PIT.x0, PIT.x1 - 1 - x);
+    return Math.min(PIT.y, SKY + Math.round(k * 1.6));
+  }
+  return SKY;
+};
 
 /** Giant taro leaf: thick short stalk, big arrow-shaped blade hanging point down (two lobes at the top). */
 const taro = (ctx: Ctx, x: number, base: number, h: number, lt: number, flip: boolean) => {
@@ -37,47 +55,73 @@ const taro = (ctx: Ctx, x: number, base: number, h: number, lt: number, flip: bo
   line(ctx, 'palm3', cx, top - 1, cx + d, top + ROWS - 5);
 };
 
-export const drawPulaka = (ctx: Ctx, e: Env, seep: Span) => {
-  skyDusk(ctx, HORIZON, true);
-  rect(ctx, 'dusk4', 0, HORIZON, W, 6);
-  rect(ctx, 'sandShade', 0, HORIZON + 6, W, GROUND - HORIZON - 6);
-  aRect(ctx, 'dusk4', 0.35, 0, HORIZON + 6, W, GROUND - HORIZON - 6);
-  tinHouse(ctx, 22, GROUND - 2, 'tin');
-  tinHouse(ctx, 156, GROUND - 1, 'roofBlue');
-  palm(ctx, 62, GROUND - 4, 72, e.f, 1, ['palm3', 'palm3']);
-  palm(ctx, 128, GROUND - 3, 62, e.f, -1, ['palm3', 'palm3']);
-  // ground
-  rect(ctx, 'sandShade', 0, GROUND, W, H - GROUND);
-  aRect(ctx, 'dusk4', 0.3, 0, GROUND, W, H - GROUND);
-  for (let i = 0; i < 50; i++) px(ctx, i % 3 ? 'tinShade' : 'wall', Math.round(hash2(i, 61) * W), GROUND + 2 + Math.round(hash2(i, 62) * 120));
-  // the pit: dark soil, sloped sides
-  for (let i = 0; i < PIT.depth; i++) {
-    const inset = Math.round(i * 1.2);
-    rect(ctx, i < 2 ? 'r1' : 'r2', PIT.x0 + inset, PIT.y - PIT.depth / 2 + i, PIT.x1 - PIT.x0 - inset * 2, 1);
+export const drawPulaka = (ctx: Ctx, e: Env, o: {tide: Span; seep: Span}) => {
+  skyDusk(ctx, SKY, true);
+  const tide = Math.round(lerp(TIDE_LOW, TIDE_HIGH, easeInOut(prog(e.sec, o.tide))));
+  const table = Math.round(lerp(TABLE_LOW, TABLE_HIGH, easeInOut(prog(e.sec, o.seep))));
+  const rising = e.sec > o.seep.start && e.sec < o.seep.end;
+
+  // background: houses and palms standing on the interior ground
+  palm(ctx, 64, SKY, 46, e.f, 1, ['palm3', 'palm3']);
+  palm(ctx, 156, SKY, 40, e.f, -1, ['palm3', 'palm3']);
+  tinHouse(ctx, 80, SKY, 'tin');
+  tinHouse(ctx, 168, SKY, 'roofBlue');
+
+  for (let x = 0; x < W; x++) {
+    const sy = surface(x);
+    // the ocean column on the seaward side, up to the tide level
+    if (sy > tide) {
+      for (let y = tide; y < Math.min(sy, DEEP); y++) px(ctx, y === tide ? 'seaLight' : y < tide + 6 ? 'sea1' : y < tide + 30 ? 'sea2' : 'sea3', x, y);
+    }
+    // the cut through the coral rubble
+    for (let y = sy; y < DEEP; y++) {
+      const top = y - sy;
+      const h = hash2(x * 7 + (y >> 1), y * 3 + (x >> 1));
+      let k: 'sand' | 'sandShade' | 'tinShade' | 'wall' = top < 2 ? 'sand' : 'sandShade';
+      if (top >= 2) k = h > 0.96 ? 'wall' : h < 0.07 ? 'tinShade' : 'sandShade';
+      px(ctx, k, x, y);
+    }
+    // salt water inside the rubble, below the water table (pores stay visible)
+    const wTop = Math.max(table, sy);
+    if (x >= 28 && wTop < DEEP) {
+      aRect(ctx, 'lagoon2', 0.78, x, wTop, 1, DEEP - wTop);
+      if (table >= sy) px(ctx, 'lagoonLight', x, table); // the water table line
+    }
+    // water above the ground wherever the table is higher than the surface: the pit and the dips flood
+    if (x >= 58 && table < sy) {
+      for (let y = table; y < sy; y++) px(ctx, y === table ? 'lagoonLight' : 'lagoon1', x, y);
+    }
+  }
+  // dusk light over the whole land
+  aRect(ctx, 'dusk4', 0.28, 0, SKY - 2, W, DEEP - SKY + 2);
+  // the cut edge (a thin dark line just under the surface reads as a section)
+  for (let x = 28; x < W; x++) px(ctx, 'r1', x, surface(x) + 1);
+
+  // the ocean surface wobbles (it stops at the berm, no wave spills over)
+  for (let i = 0; i < 4; i++) {
+    const g = ambient(tide, e.lt);
+    rect(ctx, 'foam', 2 + ((i * 11 + Math.floor(g * 4)) % 36), tide + (i % 2), 4, 1);
   }
 
-  const p = prog(e.sec, seep);
-  // puddles in the pit (spread from three springs), drawn before the taro so the stalks stand in the water
-  const springs: [number, number, number][] = [[62, 182, 0], [96, 184, 0.15], [124, 181, 0.3]];
-  springs.forEach(([x, y, d]) => {
-    const t = Math.max(0, Math.min(1, (p - d) / (1 - d)));
-    if (t <= 0) return;
-    const rx = Math.round(4 + t * 22);
-    const ry = Math.max(1, Math.round(1 + t * 4));
-    ellipse(ctx, 'lagoon2', x, y, rx, ry);
-    ellipse(ctx, 'dusk3', x - 2, y - 1, Math.max(1, rx - 6), Math.max(1, ry - 2)); // sky reflection
-    // bubbles where the water comes up
-    if (Math.floor(ambient(y, e.lt) * 6 + x) % 3 === 0) px(ctx, 'foam', x + Math.round(Math.sin(e.lt * 7 + x) * 2), y - 1);
-  });
-  // puddles between the houses (later)
-  ([[30, 172, 0.45], [150, 173, 0.6]] as [number, number, number][]).forEach(([x, y, d]) => {
-    const t = Math.max(0, (p - d) / (1 - d));
-    if (t <= 0) return;
-    ellipse(ctx, 'lagoon2', x, y, Math.round(3 + t * 9), Math.max(1, Math.round(t * 2)));
-  });
-  // giant taro in the pit
-  const LEAVES: [number, number, boolean][] = [[46, 28, false], [60, 38, true], [76, 32, false], [90, 42, true], [106, 34, false], [120, 40, true], [134, 27, false]];
-  LEAVES.forEach(([x, h, fl]) => taro(ctx, x, PIT.y + 4, h, e.lt, fl));
-  specks(ctx, e.f, 6, 'dusk2', 90, 190, 1, -2, 41);
-  void ([] as PalKey[]);
+  // arrows going up through the ground while the table rises
+  if (rising) {
+    [70, 104, 132, 164].forEach((x, i) => {
+      const y = table + 8 + ((Math.floor(e.lt * 30) + i * 5) % 12);
+      if (y > DEEP - 4 || y > ACTION_BOTTOM - 2) return;
+      rect(ctx, 'cream', x, y, 1, 5);
+      rect(ctx, 'cream', x - 1, y + 1, 3, 1);
+      rect(ctx, 'cream', x - 2, y + 2, 1, 1);
+      rect(ctx, 'cream', x + 2, y + 2, 1, 1);
+    });
+  }
+  // bubbles where the water breaks the surface in the pit
+  if (table < PIT.y) {
+    for (let i = 0; i < 4; i++) {
+      const bx = PIT.x0 + 10 + i * 13;
+      if (Math.floor(ambient(table, e.lt) * 5 + i) % 2) px(ctx, 'foam', bx + Math.round(Math.sin(e.lt * 6 + i) * 2), table - 1);
+    }
+  }
+  // giant taro in the pit (in front of the water)
+  const LEAVES: [number, number, boolean][] = [[96, 30, false], [118, 36, true], [140, 28, false]];
+  LEAVES.forEach(([x, h, fl]) => taro(ctx, x, clamp(surface(x), 0, PIT.y), h, e.lt, fl));
 };

@@ -4,7 +4,7 @@ Usage: align.py <slug>
 Display words carry `|n` = number of TTS tokens they cover (e.g. TDCU|4 = "T, D, C, U").
 Output: episodes/<slug>/video/timeline.json  (per beat: per-display-word timings).
 """
-import json, re, sys, unicodedata, difflib, pathlib
+import json, re, sys, unicodedata, difflib, pathlib, subprocess
 
 root = pathlib.Path(__file__).resolve().parents[1]
 ep = root / "episodes" / sys.argv[1]
@@ -15,7 +15,13 @@ tts_block = re.search(r"## Texte envoyé au TTS.*?```\n(.*?)```", script, re.S).
 # Display lines (one per beat): voix/display.txt if present, else the TTS lines themselves.
 # Annotate a display word with |n when it covers n TTS tokens (e.g. TDCU|4, 2~400|4: ~ = non-breaking space).
 dfile = ep / "voix" / "display.txt"
-DISPLAY = dfile.read_text().strip().splitlines() if dfile.exists() else tts_block
+# Phonetic spellings written for the TTS only are shown with their real spelling ("Uteau" is read, "Uto" is displayed).
+PHONETIC = {"Uteau": "Uto"}
+def spelled(line):
+    for k, v in PHONETIC.items():
+        line = re.sub(rf"\b{k}\b", v, line)
+    return line
+DISPLAY = [spelled(l) for l in (dfile.read_text().strip().splitlines() if dfile.exists() else tts_block)]
 
 
 def norm(t):
@@ -82,6 +88,21 @@ while k < n:
             tt[a + q] = [t0 + (t1 - t0) * q / cnt, t0 + (t1 - t0) * (q + 1) / cnt]
     else:
         k += 1
+# Whisper often starts a word inside the pause before it (or ends it inside the next pause): snap the edges
+# out of the real silences of final.wav so a caption word never lights up before it is heard.
+def silences(wav):
+    r = subprocess.run(["ffmpeg", "-i", str(wav), "-af", "silencedetect=n=-35dB:d=0.2", "-f", "null", "-"], capture_output=True, text=True)
+    st = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", r.stderr)]
+    en = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", r.stderr)]
+    return list(zip(st, en))
+snapped = 0
+for s0, s1 in silences(ep / "voix/final.wav"):
+    for t in tt:
+        if s0 <= t[0] < s1 and t[1] > s1 + 0.05:
+            t[0] = s1; snapped += 1
+        if s0 < t[1] <= s1 and t[0] < s0 - 0.05:
+            t[1] = s0
+print(f"snapped {snapped} word starts out of silences", file=sys.stderr)
 matched = len(match)
 print(f"matched {matched}/{n} tts tokens ({m} whisper words)", file=sys.stderr)
 

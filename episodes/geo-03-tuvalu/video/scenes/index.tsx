@@ -73,13 +73,13 @@ export const fongafaleScene = (o: {oceanAt: number; lagoonAt: number}): Scene =>
 });
 
 /** S4 (beat 10): the sea rises over half of the islet during `flood`; gauge on the right. */
-export const floodScene = (o: {flood: Span}): Scene => ({
+export const floodScene = (o: {flood: Span; zoom: Span}): Scene => ({
   id: 'tuvalu:flood',
   draw: (ctx, e) => {
-    drawFongafale(ctx, e, o.flood);
+    drawFongafale(ctx, e, o.flood, {span: o.zoom, to: 2.4});
     drawGauge(ctx, e, o.flood);
   },
-  spans: () => [{what: 'flood', ...o.flood}],
+  spans: () => [{what: 'flood', ...o.flood}, {what: 'zoom', ...o.zoom}],
   overlay: ({sec}) => <Tag sec={sec} at={o.flood.start} x={150} y={78} label="+20 à 30 cm" size={44} />,
 });
 
@@ -114,13 +114,19 @@ export const lagoonScene = (o: {items: number[]}): Scene => ({
 const ITEMS: Item[] = ['fish', 'coco', 'pulaka'];
 
 /** S7 (beat 08): king tide, the water seeps up from the ground during `seep`; the pulaka slot greys at `greyAt`. */
-export const tideScene = (o: {seep: Span; greyAt: number; shownAt: number}): Scene => ({
+export const tideScene = (o: {tide: Span; seep: Span; greyAt: number; shownAt: number}): Scene => ({
   id: 'tuvalu:tide',
   draw: (ctx, e) => {
-    drawPulaka(ctx, e, o.seep);
+    drawPulaka(ctx, e, o);
     inventory(ctx, e.sec, ITEMS, [o.shownAt, o.shownAt, o.shownAt], {slot: 2, at: o.greyAt});
   },
-  spans: () => [{what: 'seep', ...o.seep}],
+  spans: () => [{what: 'tide', ...o.tide}, {what: 'seep', ...o.seep}],
+  overlay: ({sec}) => (
+    <>
+      <Tag sec={sec} at={o.tide.start} x={30} y={146} label="OCÉAN" size={52} />
+      <Tag sec={sec} at={o.seep.start} x={112} y={182} label="EAU DE MER" size={52} />
+    </>
+  ),
 });
 
 /** Counter overlay of the ballot (beat 09): « 280 VISAS / AN » on the marquee, then 0 → 8 750 during `count`. */

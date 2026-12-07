@@ -23,7 +23,7 @@ export const mapScene = (o: {zoom: {start: number; end: number}; target: MapTarg
     // one block size per frame, the scene swap happens in the middle of the ramp
     // counted in whole frames: a float product like (lt - end) * fps lands on 4.9999 instead of 5
     const i = Math.round(e.lt * e.fps) - Math.round(o.zoom.end * e.fps);
-    if (i < SWAP_SIZES.length / 2) drawMap(ctx, e, o.zoom.start, o.zoom.end, o.target, {from: o.from, snow: o.snow, marker: o.marker, snowAbove: o.snowAbove});
+    if (i < SWAP_SIZES.length / 2) drawMap(ctx, e, o.zoom.start, o.zoom.end, o.target, {from: o.from, snow: o.snow, marker: o.marker, snowAbove: o.snowAbove, maxScale: o.maxScale});
     else o.then(ctx, e);
     if (i >= 0 && i < SWAP_SIZES.length) pixelate(ctx, SWAP_SIZES[i]);
   },

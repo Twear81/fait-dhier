@@ -1,4 +1,4 @@
-import {clamp, Ctx, ellipse, H, hash2, line, px, rect, W} from '../../../../engine/core/pixel/draw';
+import {aRect, clamp, Ctx, drawSprite, ellipse, H, hash2, line, px, rect, W} from '../../../../engine/core/pixel/draw';
 import {ambient, clouds, skyDay} from '../../../../engine/core/scenes/shapes';
 import type {Env} from '../../../../engine/core/types';
 import {palm} from '../../../../engine/themes/geographie/scenes/shapes';
@@ -12,25 +12,44 @@ const HORIZON = 140;
 export const STRIP_TOP = 170;
 const STRIP_BOT = 212;
 
-/** Small twin-propeller airliner (side view, generic, no livery), facing left. (x, y) = nose. */
+/** Twin turboprop (side view, generic, no livery but a blue cheat line), facing left: high wing, T-less tail, gear down. */
+const PLANE = [
+  '......................................................bbbbb..',
+  '.....................................................bbbbb...',
+  '....................................................bbbbb....',
+  '...................................................wwwwww....',
+  '..................................................wwwwww.....',
+  '.................................................wwwwwww.....',
+  '....................tttttttttttttt..............wwwwwwww.....',
+  '..................tttttttttttttttttt...........wwwwwwwwwsssss',
+  '......wwwwwwwwweeeeeeeeeewwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.....',
+  '....wwkkkkwwwweeeeeeeeeeeewkwwwkwwwkwwwkwwwkwwwkwwwwwwww.....',
+  '...wkkggkwwwswetttttttttttwwwwwwwwwwwwwwwwwwwwwwwwwwwws......',
+  '..wwwwwwwwwwswwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwss.......',
+  '.wwbbbbbbbbsbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbss........',
+  '.wwwwwwwwwwswwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwss..........',
+  '..wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwss............',
+  '...sssssssssssssssssssssssssssssssssssssssssss...............',
+  '.....sssssssssssssssssssssssssssssssssssssss.................',
+  '........l..................sssssss...........................',
+  '........l....................l...............................',
+  '.......ooo.................ooo.ooo...........................',
+  '........o..................ooo.ooo...........................',
+];
+const PLANE_LEGEND = {w: 'wall', s: 'wallShade', b: 'roofBlue', k: 'ink', g: 'navy', t: 'tin', e: 'tinShade', l: 'r2', o: 'ink'} as const;
+export const PLANE_W = PLANE[0].length;
+/** (x, y) = left end of the sprite, wheels on y. */
 const plane = (ctx: Ctx, x: number, y: number, f: number) => {
   x = Math.round(x);
-  y = Math.round(y);
-  // ink outline so the white plane reads against the pale sky and sand
-  rect(ctx, 'ink', x - 1, y - 4, 36, 7);
-  for (let i = 0; i < 8; i++) rect(ctx, 'ink', x + 28 + Math.floor(i / 2), y - 4 - i, 6, 1);
-  rect(ctx, 'ink', x + 29, y - 10, 6, 2);
-  rect(ctx, 'wall', x, y - 2, 34, 5);
-  rect(ctx, 'wallShade', x + 2, y + 2, 30, 1);
-  rect(ctx, 'wall', x + 1, y - 3, 30, 1);
-  for (let i = 0; i < 4; i++) rect(ctx, 'ink', x + 5 + i * 5, y - 1, 2, 1); // windows
-  rect(ctx, 'ink', x, y - 1, 2, 1); // cockpit
-  for (let i = 0; i < 8; i++) rect(ctx, 'wall', x + 29 + Math.floor(i / 2), y - 3 - i, 4, 1); // tail fin
-  rect(ctx, 'roofBlue', x + 30, y - 9, 4, 3);
-  rect(ctx, 'wallShade', x + 10, y - 3, 14, 1); // high wing
-  rect(ctx, 'r1', x + 11, y - 2, 4, 2); // engine
-  const blade = Math.floor(f / 2) % 2;
-  rect(ctx, 'r4', x + 10, y - 3 - blade * 2, 1, 4);
+  const top = y - PLANE.length + 1;
+  ellipse(ctx, 'r2', x + 30, y + 1, 26, 1); // shadow on the asphalt
+  drawSprite(ctx, PLANE, PLANE_LEGEND, x, top, {outline: 'ink'});
+  // propeller disc in front of the nacelle: a blur and one blade that flips every 2 frames
+  aRect(ctx, 'cream', 0.45, x + 12, top + 3, 1, 12);
+  const up = Math.floor(f / 2) % 2;
+  rect(ctx, 'ink', x + 12, up ? top + 3 : top + 9, 1, 6);
+  // speed streaks behind the tail
+  for (let i = 0; i < 3; i++) rect(ctx, 'cream', x + PLANE_W + 4 + i * 5, top + 9 + i * 3, 6 + i * 2, 1);
 };
 
 /** Windsock on a pole. */
@@ -91,11 +110,9 @@ export const drawRunway = (ctx: Ctx, e: Env, o: {mood: 'day' | 'dusk'; ball?: [n
   if (o.netAt !== undefined && e.sec >= o.netAt) net(ctx, 120, 150, 196);
 
   if (o.plane && e.sec >= o.plane.start && e.sec <= o.plane.end) {
+    // landing roll on the strip, right to left, slowing a little
     const p = prog(e.sec, o.plane);
-    const x = 200 - p * 260;
-    const y = 186 - Math.max(0, p - 0.2) * 130; // rolls, then climbs into the sky
-    if (p < 0.35) ellipse(ctx, 'r2', Math.round(x + 17), 189, 14, 1); // shadow while rolling
-    plane(ctx, x, y, e.f);
+    plane(ctx, W + 6 - (W + PLANE_W + 12) * (1.25 * p - 0.25 * p * p), 194, e.f);
   }
 
   if (o.ball) {
