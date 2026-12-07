@@ -440,8 +440,8 @@ export const Bubble: React.FC<{at: number; dur: number; x: number; y: number; te
 };
 
 /* ---------------- End card (niveau terminé -> logo; the video ends right after the closing question) ---------------- */
-/** `total` = facts of the level (all unlocked). No credits nor CONTINUE countdown any more (sources stay in script.md). */
-export const EndCard: React.FC<{at: number; logoAt: number; total: number}> = ({at, logoAt, total}) => {
+/** `total` = facts of the level (all unlocked). `title` replaces « NIVEAU TERMINÉ » (geo-03: « NIVEAU SAUVEGARDÉ »). No credits nor CONTINUE countdown any more (sources stay in script.md). */
+export const EndCard: React.FC<{at: number; logoAt: number; total: number; title?: string}> = ({at, logoAt, total, title = 'NIVEAU TERMINÉ'}) => {
   const th = useTheme();
   const A = th.accent;
   const {sec, f} = useSec();
@@ -455,7 +455,7 @@ export const EndCard: React.FC<{at: number; logoAt: number; total: number}> = ({
         <>
           <div style={{position: 'absolute', inset: 0, transform: `scale(${popScale(t / POP_DUR)})`, transformOrigin: `${CX}px ${BANNER_CY}px`}}>
             <Panel y={BANNER.y} h={BANNER.h} fill="ink" border="accent">
-              <div style={{...text(120, A), position: 'absolute', width: CONTENT_W, textAlign: 'center', top: 40, textShadow: `${U}px ${U}px 0 ${PAL.r3}`}}>NIVEAU TERMINÉ</div>
+              <div style={{...text(120, A), position: 'absolute', width: CONTENT_W, textAlign: 'center', top: 40, textShadow: `${U}px ${U}px 0 ${PAL.r3}`}}>{title}</div>
             </Panel>
           </div>
           {t > 0.5 && (

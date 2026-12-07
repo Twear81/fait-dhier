@@ -1,6 +1,6 @@
 import {PalKey} from '../../../core/palette';
 import {ambient, rock} from '../../../core/scenes/shapes';
-import {Ctx, H, W, ellipse, hash2, px, rect, aRect} from '../../../core/pixel/draw';
+import {Ctx, H, W, ellipse, hash2, line, px, rect, aRect} from '../../../core/pixel/draw';
 
 /** Banded sea (5 depth bands) with scrolling wave glints, a sun glitter column and optional reflection hook. */
 export const sea = (ctx: Ctx, hy: number, lt: number, glintX = 95) => {
@@ -94,4 +94,23 @@ export const fgRocks = (ctx: Ctx, time: number) => {
     const y = H - 8 + Math.round(Math.sin(x * 0.2 + lt * 2) * 1);
     if (x > 80 && x < 130) px(ctx, 'sea2', x, y);
   }
+};
+
+/**
+ * Coconut palm (side view): curved trunk leaning by `lean`, 7 fronds swaying gently.
+ * (x, base) = foot of the trunk, h = trunk height. Promoted from geo-02 (Pitcairn village) for geo-03 (Tuvalu).
+ */
+export const palm = (ctx: Ctx, x: number, base: number, h: number, f: number, lean = 1, frond: [PalKey, PalKey] = ['g3', 'g2']) => {
+  for (let i = 0; i < h; i++) {
+    const xx = Math.round(x + lean * Math.pow(i / h, 2) * 8);
+    rect(ctx, i % 4 === 0 ? 'wood3' : 'wood2', xx, base - i, 2, 1);
+  }
+  const tx = Math.round(x + lean * 8);
+  const ty = base - h;
+  const sw = Math.round(Math.sin(ambient(ty, f / 30) * 1.5) * 1);
+  for (const [dx, dy] of [[-12, 4], [-8, 7], [12, 4], [9, 8], [0, -4], [-6, -2], [7, -2]]) {
+    line(ctx, frond[0], tx, ty, tx + dx + sw, ty + dy);
+    line(ctx, frond[1], tx, ty - 1, tx + Math.round(dx * 0.7) + sw, ty + Math.round(dy * 0.7) - 1);
+  }
+  ellipse(ctx, 'wood3', tx, ty + 1, 1, 1);
 };

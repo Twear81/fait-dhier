@@ -107,7 +107,7 @@ const UiItem: React.FC<{u: UiSpec; b: Beat; data: EpisodeData; fps: number; tota
       const from = Math.floor(u.at * fps);
       return (
         <Timed name={`${b.id} · écran de fin`} from={from} durationInFrames={Math.max(1, total - from)}>
-          <EndCard at={u.at} logoAt={u.logoAt} total={data.hud.total} />
+          <EndCard at={u.at} logoAt={u.logoAt} total={data.hud.total} title={u.title} />
         </Timed>
       );
     }

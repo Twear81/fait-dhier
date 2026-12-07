@@ -3,6 +3,7 @@ import {aRect, Ctx, ellipse, H, hash2, line, px, rect, W} from '../../../../engi
 import type {ActorSpec, Env} from '../../../../engine/core/types';
 import {ambient, cloud, clouds, ridge, skyDay, specks} from '../../../../engine/core/scenes/shapes';
 import {composePerson, OUTFITS} from '../../../../engine/core/sprites/uto';
+import {palm} from '../../../../engine/themes/geographie/scenes/shapes';
 
 /* S3: the village of 1790 (pandanus-thatch huts under a banyan, red earth). Variant `dusk` for beat 07. */
 
@@ -23,21 +24,6 @@ const hut = (ctx: Ctx, cx: number, base: number, w: number) => {
     if (i % 3 === 2) rect(ctx, 'wood1', x + 1, base - h - rh + i, rw - 2, 1); // thatch layers
   }
   rect(ctx, 'wood3', cx - (w + 8) / 2, base - h, w + 8, 1);
-};
-
-const palm = (ctx: Ctx, x: number, base: number, h: number, f: number, lean = 1) => {
-  for (let i = 0; i < h; i++) {
-    const xx = Math.round(x + lean * Math.pow(i / h, 2) * 8);
-    rect(ctx, i % 4 === 0 ? 'wood3' : 'wood2', xx, base - i, 2, 1);
-  }
-  const tx = Math.round(x + lean * 8);
-  const ty = base - h;
-  const sw = Math.round(Math.sin(ambient(ty, f / 30) * 1.5) * 1);
-  for (const [dx, dy] of [[-12, 4], [-8, 7], [12, 4], [9, 8], [0, -4], [-6, -2], [7, -2]]) {
-    line(ctx, 'g3', tx, ty, tx + dx + sw, ty + dy);
-    line(ctx, 'g2', tx, ty - 1, tx + Math.round(dx * 0.7) + sw, ty + Math.round(dy * 0.7) - 1);
-  }
-  ellipse(ctx, 'wood3', tx, ty + 1, 1, 1);
 };
 
 /** Banyan: thick trunk, hanging aerial roots, wide canopy (left side of the frame). */
