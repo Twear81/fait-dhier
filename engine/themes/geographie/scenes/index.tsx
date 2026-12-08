@@ -9,6 +9,7 @@ import {drawOcean} from './ocean';
 import {drawFishing, drawHarbour, drawShip} from './sea';
 
 export type {MapOptions, MapTarget};
+export {plane, PLANE_H, PLANE_W} from './plane';
 
 /** pixelation block sizes of the map -> scene swap, one per frame */
 const SWAP_SIZES = [2, 3, 5, 8, 12, 12, 8, 5, 3, 2];

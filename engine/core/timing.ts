@@ -38,7 +38,7 @@ export const spansOf = (b: Beat, tagCount = 0): Span[] => {
         break;
       case 'choice':
         add('choice', u.at, u.at + u.dur);
-        add('choice:hourglass-fly', u.revealAt + FLY_DELAY, u.revealAt + FLY_DELAY + FLY_DUR);
+        if (u.revealAt !== undefined) add('choice:hourglass-fly', u.revealAt + FLY_DELAY, u.revealAt + FLY_DELAY + FLY_DUR);
         break;
       case 'tags':
         add('tags', u.at, u.at + Math.max(0, tagCount - 1) * TAG_STAGGER + TAG_FALL);
@@ -79,7 +79,7 @@ export const fitUi = (b: Pick<Beat, 'start' | 'end'>, u: UiSpec): UiSpec => {
       return {...u, at: a, dur: d};
     }
     case 'choice': {
-      const reveal = Math.min(u.revealAt, L - FLY_DELAY - FLY_DUR);
+      const reveal = u.revealAt === undefined ? undefined : Math.min(u.revealAt, L - FLY_DELAY - FLY_DUR);
       const {a, d} = place(u.at, u.dur, 0);
       return {...u, at: a, dur: Math.min(d, L - a), revealAt: reveal};
     }

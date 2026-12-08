@@ -223,10 +223,10 @@ export const Checkpoint: React.FC<{at: number; dur: number; label: string; clock
 };
 
 /* ---------------- Choice (banner zone) ---------------- */
-export const choiceHoverAt = (sec: number, at: number, revealAt: number, n: number, correct: number) =>
-  sec >= revealAt ? correct : Math.floor((sec - at) * 2.2) % n;
+export const choiceHoverAt = (sec: number, at: number, revealAt: number | undefined, n: number, correct: number) =>
+  revealAt !== undefined && sec >= revealAt ? correct : Math.floor((sec - at) * 2.2) % n;
 
-export const Choice: React.FC<{at: number; dur: number; options: string[]; correct: number; revealAt: number}> = ({
+export const Choice: React.FC<{at: number; dur: number; options: string[]; correct: number; revealAt?: number}> = ({
   at, dur, options, correct, revealAt,
 }) => {
   const th = useTheme();
@@ -236,7 +236,7 @@ export const Choice: React.FC<{at: number; dur: number; options: string[]; corre
   if (t < 0 || t > dur) return null;
   const outT = clamp((t - (dur - 0.25)) / 0.25);
   const sc = outT > 0 ? 1 - outT * 0.5 : popScale(t / POP_DUR);
-  const revealed = sec >= revealAt;
+  const revealed = revealAt !== undefined && sec >= revealAt;
   const hover = choiceHoverAt(sec, at, revealAt, options.length, correct);
   const bw = (CONTENT_W - 24) / 2;
   const y = ZONE.banner.y + 3 * U;
@@ -245,7 +245,7 @@ export const Choice: React.FC<{at: number; dur: number; options: string[]; corre
     <div style={{position: 'absolute', inset: 0, transform: `scale(${sc})`, transformOrigin: `${CX}px ${y + h / 2}px`}}>
       {options.map((o, i) => {
         const isCorrect = revealed && i === correct;
-        const flashOn = isCorrect && Math.floor((sec - revealAt) * 6) % 2 === 0;
+        const flashOn = isCorrect && Math.floor((sec - (revealAt ?? 0)) * 6) % 2 === 0;
         const dim = revealed && i !== correct;
         return (
           <PixelBox key={i} x={MARGIN + i * (bw + 24)} y={y} w={bw} h={h} fill={flashOn ? A : 'ink'}

@@ -28,7 +28,7 @@ const planEpisode = (data: EpisodeData, fps: number, total: number) => {
   const beats = data.beats;
   const allUi = beats.flatMap((b) => b.ui.map((u) => ({u, b})));
   // HUD counter: fact unlocks + the A/B reveal; the counter increments when the hourglass lands
-  const gains = allUi.flatMap(({u}) => (u.type === 'fact' ? [u.at] : u.type === 'choice' ? [u.revealAt] : []));
+  const gains = allUi.flatMap(({u}) => (u.type === 'fact' ? [u.at] : u.type === 'choice' && u.revealAt !== undefined ? [u.revealAt] : []));
   const counts = gains.map((t) => t + FLY_DELAY + FLY_DUR).sort((a, b) => a - b);
   const cuts = cutFrames(beats, fps);
   // beat i owns the frames whose time is >= its start, until the next beat starts

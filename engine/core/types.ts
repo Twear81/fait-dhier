@@ -45,7 +45,8 @@ export type UiSpec =
   | {type: 'levelCard'; at: number; dur: number; world?: string; title: string}
   | {type: 'fact'; at: number; label: string; dur?: number}
   | {type: 'checkpoint'; at: number; dur: number; label: string; clock?: boolean}
-  | {type: 'choice'; at: number; dur: number; options: string[]; correct: number; revealAt: number}
+  /** `revealAt` omitted: the question stays open (the answer comes in a later beat, with a second `choice`) */
+  | {type: 'choice'; at: number; dur: number; options: string[]; correct: number; revealAt?: number}
   | {type: 'keyword'; at: number; dur: number; text: string}
   | {type: 'tags'; at: number}
   /** NPC speech bubble in the action zone, pointing at grid point (x, y) (a speaker's head); `sub` adds a second line later (translation) */

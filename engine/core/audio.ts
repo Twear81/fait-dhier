@@ -28,8 +28,9 @@ export const buildSfx = (data: EpisodeData) => {
       if (u.type === 'keyword') ev.push({at: Math.max(0, u.at), name: 'pop'});
       if (u.type === 'choice') {
         const c = u as ChoiceSpec;
-        for (let k = 1; c.at + k / 2.2 < c.revealAt; k++) ev.push({at: c.at + k / 2.2, name: 'select'});
-        ev.push({at: c.revealAt, name: 'fact'});
+        const stop = c.revealAt ?? c.at + c.dur;
+        for (let k = 1; c.at + k / 2.2 < stop; k++) ev.push({at: c.at + k / 2.2, name: 'select'});
+        if (c.revealAt !== undefined) ev.push({at: c.revealAt, name: 'fact'});
       }
       if (u.type === 'levelCard') ev.push({at: u.at, name: 'pop'});
       if (u.type === 'bubble') {
