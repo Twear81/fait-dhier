@@ -44,6 +44,7 @@ export const Hud: React.FC<{level: string; total: number; count: number; lastInc
   const th = useTheme();
   const A = th.accent;
   const {sec} = useSec();
+  if (sec < showFrom) return null; // hidden during the hook (defineEpisode sets showFrom to its end)
   const inT = clamp((sec - showFrom) / 0.3);
   const pop = sec - lastIncrement;
   const scale = pop >= 0 && pop < 0.4 ? [1.3, 1.2, 1.1, 1.0][Math.min(3, Math.floor(pop / 0.1))] : 1;

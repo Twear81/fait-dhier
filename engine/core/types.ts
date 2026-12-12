@@ -103,6 +103,8 @@ export type EpisodeData = {
   voice: string;
   durationSec: number;
   hud: {level: string; total: number; showFrom: number};
+  /** the hook (docs/trame.md §1, acte 1): keyword on screen from frame 0, during the first beat; absent on episodes made before the rule */
+  hook?: {text: string};
   beats: Beat[];
   /** musicDb: music level under speech; sfxDb: offset added to every SFX level of SFX_DB (0 = as designed) */
   audio: {musicDb: number; sfxDb: number};

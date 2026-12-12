@@ -1,5 +1,5 @@
 import {chunkWords} from './captions';
-import {fitUi} from './timing';
+import {fitUi, limit, POP_DUR} from './timing';
 import type {Beat, CaptionChunk, EpisodeData, Word} from './types';
 import type {UtoSkin} from './sprites/utoSkin';
 
@@ -52,6 +52,12 @@ export type EpisodeDef = {
   voice: string;
   title: string;
   hud: {level: string; total: number; showFrom: number};
+  /**
+   * The hook (docs/trame.md §1, acte 1): the text shown in the banner from frame 0, fully popped, until the end of the
+   * first beat (4 to 6 words, '\n' for a 2nd line). The engine places it and keeps the HUD hidden during the hook;
+   * the first beat declares no other UI. Required by `npm run check` (except the episodes listed in tools/check-hook.ts).
+   */
+  hook?: {text: string};
   /** musicDb: music level under speech (default -18); sfxDb: offset on every SFX level (default 0) */
   audio?: {musicDb?: number; sfxDb?: number};
   /** sources shown on the end card, e.g. ['tristandacunha.org', 'BBC News (2005)'] */
@@ -68,6 +74,13 @@ export type EpisodeBundle = {slug: string; data: EpisodeData; chunks: CaptionChu
 export const defineEpisode = (def: EpisodeDef): EpisodeBundle => {
   const t = makeTimeline(def.timeline);
   const beats = def.beats(t, def.skin);
+  let showFrom = def.hud.showFrom;
+  if (def.hook) {
+    // already at full scale on frame 0 (the frame TikTok and Reels show before the video plays)
+    const b0 = beats[0];
+    b0.ui = [{type: 'keyword', at: -POP_DUR, dur: limit(b0) + POP_DUR, text: def.hook.text}, ...b0.ui];
+    showFrom = Math.max(showFrom, b0.end);
+  }
   beats.forEach((b) => {
     b.ui = b.ui.map((u) => fitUi(b, u));
   });
@@ -80,7 +93,8 @@ export const defineEpisode = (def: EpisodeDef): EpisodeBundle => {
       theme: def.theme,
       voice: `episodes/${def.slug}/voice.wav`,
       durationSec: t.duration,
-      hud: def.hud,
+      hud: {...def.hud, showFrom},
+      hook: def.hook,
       audio: {musicDb: def.audio?.musicDb ?? -18, sfxDb: def.audio?.sfxDb ?? 0},
       credits: ['SOURCES', ...def.credits],
       beats,

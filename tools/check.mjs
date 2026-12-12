@@ -1,4 +1,4 @@
-// npm run check : sync, typecheck, import boundaries, palette, layout, timing of ALL episodes. Exit code 1 on failure.
+// npm run check : sync, typecheck, import boundaries, palette, layout, timing and hook of ALL episodes. Exit code 1 on failure.
 import {execFileSync, spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -163,16 +163,18 @@ step('worlds (themes, fiches, episode prefixes)', () => {
   return errs;
 });
 
-// 5. timing of every episode (esbuild bundle of tools/check-timing.ts)
-step('timing (all episodes)', () => {
-  const out = path.join(root, 'out/.check-timing.cjs');
+// 5-6. timing and hook of every episode (esbuild bundle of a tools/check-*.ts script, run with node)
+const bundled = (script) => {
+  const out = path.join(root, `out/.${path.basename(script, '.ts')}.cjs`);
   fs.mkdirSync(path.dirname(out), {recursive: true});
-  const b = run(bin('esbuild'), ['tools/check-timing.ts', '--bundle', '--platform=node', '--format=cjs', '--jsx=automatic', '--loader:.json=json', '--log-level=error', `--outfile=${out}`]);
+  const b = run(bin('esbuild'), [script, '--bundle', '--platform=node', '--format=cjs', '--jsx=automatic', '--loader:.json=json', '--log-level=error', `--outfile=${out}`]);
   if (b.code) return b.out.split('\n').filter(Boolean);
   const r = run('node', [out]);
   console.log(r.out.trim().split('\n').map((l) => '       ' + l).join('\n'));
-  return r.code ? ['timing violations (see above)'] : [];
-});
+  return r.code ? ['violations (see above)'] : [];
+};
+step('timing (all episodes)', () => bundled('tools/check-timing.ts'));
+step('hook (docs/trame.md, acte 1)', () => bundled('tools/check-hook.ts'));
 
 console.log(failed ? `\ncheck: ${failed} step(s) failed` : '\ncheck: all good');
 process.exit(failed ? 1 : 0);

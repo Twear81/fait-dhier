@@ -1,7 +1,7 @@
 import {registerTheme, ThemeConfig} from '../../core/theme/ThemeConfig';
 import './palette';
 
-/** Monde 3 : CINÉMA. Stub : couleurs et libellé seulement, pas encore de kit de scènes ni de musique propre. */
+/** Monde 3 : CINÉMA. Kit de scènes dans ./scenes (plateau, salle, personnages en gros plan) ; pas encore de musique propre. */
 export const THEME: ThemeConfig = {
   id: 'cinema',
   world: {number: 3, label: 'CINÉMA', icon: {rows: ['wkwkwkw.', 'kwkwkwk.', '........', 'wkwkwkwk', 'wwwwwwww', 'wwwwwwww', 'wwwwwwww', 'wwwwwwww'], legend: {w: 'cream', k: 'ink'}}},
