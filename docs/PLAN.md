@@ -15,7 +15,7 @@ Analyse de la référence : [reference/analyse.md](reference/analyse.md)
 | Voix off | Synthétique, française, expressive. Local en priorité (RTX 5070 Ti 16 Go), OpenRouter en secours |
 | Musique | 8-bit libre de droits pour commencer |
 | Nom | **Fait d'hier**, plusieurs thèmes |
-| Durée | ~60 s, variable → **40–50 s** depuis le 2026-12-12 (complétion sur TikTok) |
+| Durée | ~60 s, variable → **35–45 s** depuis le 2026-12-12 (complétion sur TikTok) |
 | Épisode 1 | Mêmes faits que la référence (revérifiés) |
 | Personnage | **Mascotte unique**, relookée à chaque épisode selon le sujet |
 | But de la chaîne (2026-12-12) | Apprendre des choses qu'on ne savait pas, sur plusieurs sujets. Priorité aux **anecdotes de films** connus ; test du sujet dans [guide-sujets.md](guide-sujets.md) §0 |

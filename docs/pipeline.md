@@ -14,7 +14,7 @@ Le skill `/nouvel-episode` (`.claude/skills/nouvel-episode/`) guide ces étapes 
 | 6 | **Animation** | Claude (+ sous-agent) | `episodes/<slug>/video/`, nouvelles scènes, `npm run check` au vert | — |
 | 7 | **Revue** | Claude puis toi | stills de chaque beat relus, `npm run render`, ce qui donne `out/<slug>/<slug>_vNN.mp4` | toi |
 | 8 | **Itérations** | Claude | v+1 à chaque passe de retours | toi |
-| 9 | **Livraison** | Claude | commit, tag git `<slug>-final`, vidéo finale dans `out/<slug>/`, section « Publication » de `script.md` remplie (légende, hashtags, titre) | toi |
+| 9 | **Livraison** | Claude | commit, tag git `<slug>-final`, vidéo finale dans `out/<slug>/`, section « Publication » de `script.md` remplie (TikTok/Reels et YouTube Shorts) et donnée prête à copier | toi |
 
 ## Définition de « terminé » (rendu final)
 
@@ -22,7 +22,7 @@ Le skill `/nouvel-episode` (`.claude/skills/nouvel-episode/`) guide ces étapes 
 - [ ] Check-list visuelle de la [bible §13](da/00-bible.md) cochée sur les stills.
 - [ ] Prononciation vérifiée à l'écoute (noms propres, sigles, Uto).
 - [ ] Tous les faits ✅ ou marqués ⚠️ assumés dans `script.md`, avec leurs sources (plus affichées à l'écran ; le champ `credits` de `video/index.ts` reste rempli pour la description de la vidéo).
-- [ ] Durée conforme au mode (40–50 s par défaut), accroche conforme à [trame.md](trame.md) §1 bis, lisible sans le son.
+- [ ] Durée conforme au mode (35–45 s par défaut), accroche conforme à [trame.md](trame.md) §1 bis, lisible sans le son.
 - [ ] Section « Publication » de `script.md` remplie.
 - [ ] Commit fait. Les vidéos restent dans `out/`, qui n'est pas versionné.
 

@@ -56,8 +56,10 @@ L'écharpe orange devient le foulard du technicien ou le costume du figurant. Ut
 - Choisir des **films connus du grand public** ([guide-sujets.md](../guide-sujets.md) §0).
 
 ## Publication
-- Légende : « [Film] : [le secret en une phrase] » + `#cinema #film #anecdote #[film]` (+ `#[acteur]` si nommé).
-- Durée : 40–50 s.
+- Légende : « [Film] : [le secret en une phrase] » + `#[film] #[acteur] #cinema #anecdote #film`.
+- Titre YouTube : le secret et le film, comme une question qu'on taperait (« Pourquoi le sabre de Mace Windu est violet »).
+- Détails : `.claude/skills/nouvel-episode/references/publication.md`.
+- Durée : 35–45 s.
 
 ## Modes privilégiés
 - **Coulisses** (format phare) : tu es sur le tournage, les anecdotes tombent.

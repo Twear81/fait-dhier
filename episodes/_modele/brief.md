@@ -32,7 +32,7 @@
 ## Jeu
 - Monde : Géo / Histoire / Cinéma / Culture G / autre :
 - Mode : Nouvelle partie / Voyage dans le temps / Coulisses / Speedrun / Boss / Game over / Easter egg / nouveau :
-- Durée envisagée (40–50 s par défaut) :
+- Durée envisagée (35–45 s par défaut) :
 
 ## Visuel
 - Lieu, époque, saison, heure, lumière :

@@ -3,7 +3,7 @@
 > Script écrit en coulant le brief dans la trame : [docs/trame.md](../../docs/trame.md) (squelette §1, règles §2, placement §3, mode §4).
 > Relecture avant validation : trame §6.
 
-Monde : · Mode : · Durée visée : 45 s (≈ 130–150 mots)
+Monde : · Mode : · Durée visée : 40 s (≈ 115–130 mots, 35–45 s)
 Accroche (`hook` de `video/index.ts`, 6 mots max) : 
 Avatar : **Uto**, skin :
 Fil (checkpoints) :
@@ -32,10 +32,17 @@ Première ligne du beat 01.
 
 ## Publication
 
-- **Légende TikTok / Reels** (le sujet et le fait en clair, comme une recherche ; la question de la série à la fin) :
-- **Hashtags** (3 à 5, sujet précis d'abord ; jamais `#fyp`) :
-- **Titre YouTube Shorts** :
-- **Couverture** : image 0 (`npm run still -- <slug> 0`)
+Règles : `.claude/skills/nouvel-episode/references/publication.md`. Couverture = image 0 (`npm run still -- <slug> 0`).
+
+### TikTok / Reels
+- **Légende** (« [Sujet] : [le fait] », puis la question) :
+- **Hashtags** (3 à 5, du plus précis au plus large ; jamais `#fyp`) :
+- **Commentaire épinglé** : Sources : …
+
+### YouTube Shorts
+- **Titre** (≤ 100 caractères, le fait et le sujet) :
+- **Description** (une ligne, puis « Sources : » et la liste `credits`) :
+- **Hashtags** (3 au maximum) :
 
 ## Fact-check
 | Fait | Statut (✅ / ⚠️) | Source |

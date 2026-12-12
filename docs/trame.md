@@ -30,19 +30,19 @@ soit il manque de matière, soit il faut un nouveau mode (voir [da/univers.md](d
 
 ## 1. Le squelette universel
 
-Repères pour une vidéo de **45 s ≈ 130–150 mots** (≈ 3 mots/s, voix après atempo) et **9 à 12 beats**.
-C'est la durée visée depuis la décision du 2026-12-12 : sur TikTok et Reels, la part de spectateurs qui vont au bout chute nettement au-delà de 50 s
-(`npm run check` avertit au-dessus). Pour une autre durée, on garde les proportions (en % de la durée).
+Repères pour une vidéo de **40 s ≈ 115–130 mots** (≈ 3 mots/s, voix après atempo) et **8 à 11 beats**. Fourchette visée : **35–45 s**.
+C'est la durée décidée le 2026-12-12 : sur TikTok et Reels, la part de spectateurs qui vont au bout baisse vite avec la longueur,
+et une vidéo courte se revoit plus volontiers (`npm run check` avertit au-delà de 45 s). Pour une autre durée, on garde les proportions (en % de la durée).
 
-| Acte | Temps (45 s) | % | Beats | Mots | Rôle | UI de jeu |
+| Acte | Temps (40 s) | % | Beats | Mots | Rôle | UI de jeu |
 |---|---|---|---|---|---|---|
-| **1. Accroche** | 0–3 s | 0–7 % | 1 | ≤ 14 | Arrêter le pouce : le fait le plus surprenant, **concret**, porté par le premier mot, compréhensible par quelqu'un qui n'a jamais vu la chaîne (§1 bis) | **mot-clé d'accroche dès l'image 0, rien d'autre** (pas de HUD, pas de PRESS START) |
-| **2. Lancement** | 3–6 s | 7–13 % | 1 | 10–15 | Poser le principe (« tu » : où, qui), nommer le niveau, **le chiffre d'ancrage** | PRESS START (0,3 s) puis carte de niveau ; le HUD entre |
-| **3. Installation** | 6–15 s | 13–33 % | 2–3 | 25–35 | Faire entrer dans la peau de « tu » : règles du monde, quotidien, premiers faits | 1–2 FAIT DÉBLOQUÉ, **choix A/B vers 10 s** |
-| **4. Montée** | 15–30 s | 33–67 % | 2–3 | 40–45 | Avancer sur **le fil** du mode (âges, heures, étapes, preuves) ; chaque fait plus fort que le précédent | checkpoints, 1–2 FAIT DÉBLOQUÉ |
-| **5. Retournement** | 30–37 s | 67–83 % | 1–2 | 20–25 | « Mais… » : l'événement, la révélation ou la contradiction qui change le regard | checkpoint ou flashback sépia, FAIT DÉBLOQUÉ |
-| **6. Chute** | 37–42 s | 83–93 % | 1 | 10–12 | Le 2ᵉ fait le plus fort, ou l'image émotionnelle qui clôt la vie, la journée, le mythe | aucun pop : on laisse respirer |
-| **7. Boucle** | 42–45 s | 93–100 % | 1 | ≤ 8 | Fermer le niveau, ouvrir le suivant : une question qui renvoie au début ou à la série | NIVEAU TERMINÉ, ⏳ n/n, SKIN DÉBLOQUÉ, logo (fin 0,8 s après la question) |
+| **1. Accroche** | 0–3 s | 0–8 % | 1 | ≈ 10 (14 max) | Arrêter le pouce : le fait le plus surprenant, **concret**, porté par le premier mot, compréhensible par quelqu'un qui n'a jamais vu la chaîne (§1 bis) | **mot-clé d'accroche dès l'image 0, rien d'autre** (pas de HUD, pas de PRESS START) |
+| **2. Lancement** | 3–6 s | 8–15 % | 1 | 8–12 | Poser le principe (« tu » : où, qui), nommer le niveau, **le chiffre d'ancrage** | PRESS START (0,3 s) puis carte de niveau ; le HUD entre |
+| **3. Installation** | 6–13 s | 15–33 % | 2 | 20–28 | Faire entrer dans la peau de « tu » : règles du monde, quotidien, premiers faits | 1–2 FAIT DÉBLOQUÉ, **choix A/B vers 9 s** |
+| **4. Montée** | 13–27 s | 33–67 % | 2–3 | 35–40 | Avancer sur **le fil** du mode (âges, heures, étapes, preuves) ; chaque fait plus fort que le précédent | checkpoints, 1–2 FAIT DÉBLOQUÉ |
+| **5. Retournement** | 27–33 s | 67–83 % | 1–2 | 18–22 | « Mais… » : l'événement, la révélation ou la contradiction qui change le regard | checkpoint ou flashback sépia, FAIT DÉBLOQUÉ |
+| **6. Chute** | 33–37 s | 83–93 % | 1 | 10–12 | Le 2ᵉ fait le plus fort, ou l'image émotionnelle qui clôt la vie, la journée, le mythe | aucun pop : on laisse respirer |
+| **7. Boucle** | 37–40 s | 93–100 % | 1 | ≤ 8 | Fermer le niveau, ouvrir le suivant : une question qui renvoie au début ou à la série | NIVEAU TERMINÉ, ⏳ n/n, SKIN DÉBLOQUÉ, logo (fin 0,8 s après la question) |
 
 Deux points de relance à ne jamais supprimer : le **choix A/B** (≈ 20–25 % de la durée), quand l'attention retombe après l'accroche,
 et le **retournement** (≈ 70 %), quand le spectateur commence à se sentir « servi ».
@@ -77,7 +77,7 @@ et cache le HUD jusqu'au beat 02. `npm run check` (étape « hook ») refuse :
 - une voix qui commence après 0,3 s, un beat 01 de plus de 4 s ou de plus de 14 mots, un « … » dans le beat 01 ;
 - toute UI de jeu dans le beat 01 (PRESS START, carte de niveau, checkpoint, choix, FAIT DÉBLOQUÉ, étiquettes) ou un second mot-clé.
 
-Il avertit au-delà de 50 s de vidéo.
+Il avertit au-delà de 45 s de vidéo. Le maximum de 14 mots est une limite dure : visée, une dizaine de mots, pour tenir en 3 s.
 
 ### Les formules qui marchent
 | Formule | Exemple |
@@ -141,7 +141,7 @@ Le compteur du HUD (⏳ n) annonce ce total dès le début : il crée une attent
 Chaque mode garde les 7 actes, mais change **le fil** (ce qui fait avancer la vidéo et sert de checkpoint),
 l'accroche et la boucle. Les modes eux-mêmes sont décrits dans [da/univers.md](da/univers.md) §3.
 
-### Nouvelle partie (≈ 60 s) : vivre une vie
+### Nouvelle partie (35–45 s) : vivre une vie
 - **Fil** : les âges de Uto (naissance → 6 ans → 16 ans → 30 ans → vieillesse). Checkpoint = un âge.
 - **Accroche** : la règle, l'image ou la conséquence la plus étrange du lieu (§1 bis), pas le superlatif. « Tu viens de naître à [lieu] » ouvre le beat 02 (« Normal : tu viens de naître à… »).
 - **Installation** : prénom et nom de « tu » (avec le fait qui l'explique), géographie, accès au reste du monde.
@@ -150,7 +150,7 @@ l'accroche et la boucle. Les modes eux-mêmes sont décrits dans [da/univers.md]
 - **Chute** : la vieillesse, l'image tendre du quotidien qui ne change pas.
 - **Boucle** : « Où vas-tu naître la prochaine fois ? »
 
-### Voyage dans le temps (≈ 60 s) : vivre une journée historique
+### Voyage dans le temps (35–45 s) : vivre une journée historique
 - **Fil** : les heures de la journée (horloge rétro, aiguilles qui reculent puis avancent). Checkpoint = une heure.
 - **Accroche** : ce qui va arriver, dit en premier (« Dans six heures, [événement]. Et tu es [qui]. »). La date exacte passe au beat 02.
 - **Lancement** : l'horloge recule jusqu'à la date ; carte de niveau « NIVEAU [année] ».
@@ -160,7 +160,7 @@ l'accroche et la boucle. Les modes eux-mêmes sont décrits dans [da/univers.md]
 - **Chute** : retour au présent (sépia → couleur) avec **la trace aujourd'hui** (une rue, une expression, une habitude).
 - **Boucle** : « À quelle date tu veux remonter la prochaine fois ? »
 
-### Coulisses (40–50 s) : vivre un tournage ou une création
+### Coulisses (35–45 s) : vivre un tournage ou une création
 - **Fil** : les étapes de fabrication (casting → premier jour → la scène X → montage → sortie). Checkpoint = une étape.
 - **Accroche** : le secret ou le problème, avec **le titre du film** (« Dans [film], [le détail que tout le monde a vu]. Et [le secret]. »). L'image 0 évoque le film (salle de cinéma du kit avec l'écran, objet culte).
 - **Lancement** : « Tu es [figurant, cascadeur, accessoiriste] sur le tournage, en [année]. » + carte de niveau.
@@ -183,7 +183,7 @@ Trame resserrée en **5 actes, 60–90 mots, 5 à 7 beats**.
 
 Pas de choix A/B (pas le temps), pas de checkpoint.
 
-### Boss (≈ 60 s) : démonter un mythe ou un personnage
+### Boss (35–45 s) : démonter un mythe ou un personnage
 - **Fil** : la barre de vie du boss. Chaque preuve est une attaque qui la fait descendre.
 - **Accroche** : le mythe démenti d'emblée (« [Personnage] n'a jamais [mythe]. ») + grand sprite du boss.
 - **Lancement** : « BOSS : [nom] », barre de vie pleine, fiche de stats RPG.
@@ -244,7 +244,7 @@ Avant de présenter le script à l'utilisateur :
 - [ ] **Test du fil** : sait-on toujours *où on en est* (âge, heure, étape, barre de vie) ?
 - [ ] **Test du retournement** : y a-t-il un vrai « Mais… » qui change le regard, et un seul ?
 - [ ] **Test de la boucle** : la dernière phrase renvoie-t-elle au début ou au prochain niveau ?
-- [ ] **Budget** : total de mots dans la fourchette du mode (45 s ≈ 130–150 mots), aucun beat au-delà de 20 mots, accroche ≤ 14 mots.
+- [ ] **Budget** : total de mots dans la fourchette du mode (40 s ≈ 115–130 mots), aucun beat au-delà de 20 mots, accroche ≤ 14 mots.
 - [ ] **UI** : 3 à 6 FAIT DÉBLOQUÉ, 1 ou 2 choix A/B (sauf Speedrun et Game over), checkpoints = étapes du fil.
 - [ ] **Faits** : tous ✅, ou ⚠️ formulés comme incertains.
 

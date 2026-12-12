@@ -70,9 +70,9 @@ Passer ensuite le **test du sujet** (§0) : si une case manque, le dire franchem
 - Lire `docs/trame.md` et appliquer sa méthode en 5 passes (§5) : le brief est coulé dans le squelette et la variante du mode.
 - Remplir `script.md` : beats avec leur acte, bloc « Texte envoyé au TTS » (règles du texte TTS dans `CLAUDE.md`), tableau des sources.
 - Vérifier chaque fait sur au moins une source fiable, et marquer ⚠️ ce qui reste incertain.
-- Respecter la durée et le budget de mots du mode (45 s ≈ 130–150 mots par défaut).
+- Respecter la durée et le budget de mots du mode (40 s ≈ 115–130 mots par défaut, 35–45 s).
 - Écrire l'accroche selon `docs/trame.md` §1 bis et proposer 2 ou 3 variantes à l'utilisateur.
-- Remplir la section « Publication » (légende, hashtags, titre).
+- Remplir la section « Publication » (TikTok/Reels et YouTube Shorts) selon `references/publication.md`.
 - Passer la relecture de la trame (§6) avant de présenter le script.
 - **ARRÊT** : script validé.
 
@@ -106,5 +106,6 @@ Livrer :
 
 ### 9. Livraison
 - Vérifier la définition de « terminé » de `docs/pipeline.md`.
+- Donner à l'utilisateur le bloc de publication prêt à copier (TikTok/Reels, YouTube Shorts), format de `references/publication.md`.
 - Commiter, puis poser le tag `<slug>-final` et pousser sur demande de l'utilisateur.
 - Si une scène de l'épisode sert déjà ailleurs, appliquer la promotion.

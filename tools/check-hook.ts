@@ -21,7 +21,7 @@ const HOOK_MAX = 4;
 const HOOK_WORDS_MAX = 14;
 const TEXT_WORDS_MAX = 6;
 /** TikTok and Reels: completion falls fast past this length */
-const DURATION_WARN = 50;
+const DURATION_WARN = 45;
 /** UI that belongs to the game layer, never in the hook beat (it reads as « video game » and delays the fact) */
 const GAME_UI = new Set(['pressFlash', 'levelCard', 'checkpoint', 'choice', 'fact', 'tags', 'endCard']);
 
@@ -55,7 +55,7 @@ for (const ep of EPISODES) {
     if (GAME_UI.has(u.type)) fail(`the hook beat shows « ${u.type} » (game UI comes after the hook)`);
     if (u.type === 'keyword' && i > 0) fail('the hook beat declares its own keyword: the engine places hook.text');
   });
-  if (d.durationSec > DURATION_WARN) console.log(`warn ${ep.slug}: ${d.durationSec.toFixed(1)} s (> ${DURATION_WARN} s, target 35–50 s)`);
+  if (d.durationSec > DURATION_WARN) console.log(`warn ${ep.slug}: ${d.durationSec.toFixed(1)} s (> ${DURATION_WARN} s, target 35–45 s)`);
 }
 console.log(`${EPISODES.length - legacy} hook(s) checked, ${legacy} episode(s) before the rule, ${bad} violation(s)`);
 process.exit(bad ? 1 : 0);

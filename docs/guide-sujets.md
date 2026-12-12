@@ -25,7 +25,7 @@ Leçon des premiers épisodes (décembre 2026) : les épisodes géo reposaient s
 - [ ] **« Je vais le raconter »** : on a envie de le dire à quelqu'un le soir même (il est simple à répéter).
 - [ ] **Connu de tous** : le sujet porte sur un film, une personne, un objet ou un lieu que le grand public connaît déjà, ou le fait se comprend sans rien connaître.
 - [ ] **Une accroche concrète** : le fait tient en une situation qu'on se représente, en 14 mots maximum ([trame.md](trame.md) §1 bis), et pas seulement en superlatif.
-- [ ] **De la matière** : au moins 4 autres faits solides et sourcés pour tenir 40 à 50 s, dont un retournement.
+- [ ] **De la matière** : au moins 4 autres faits solides et sourcés pour tenir 35 à 45 s, dont un retournement.
 
 Si une case manque, on cherche un autre angle sur le même sujet ou on change de sujet. Ne jamais compenser un sujet faible par plus d'animation.
 
