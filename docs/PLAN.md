@@ -16,6 +16,7 @@ Analyse de la référence : [reference/analyse.md](reference/analyse.md)
 | Musique | 8-bit libre de droits pour commencer |
 | Nom | **Fait d'hier**, plusieurs thèmes |
 | Durée | ~60 s, variable → **35–45 s** depuis le 2026-12-12 (complétion sur TikTok) |
+| Débit de la voix | prise accélérée ×1,06 → **sans accélération** depuis le 2026-12-12 (cine-01 v2 jugée un poil trop rapide) : trop long = couper du texte |
 | Épisode 1 | Mêmes faits que la référence (revérifiés) |
 | Personnage | **Mascotte unique**, relookée à chaque épisode selon le sujet |
 | But de la chaîne (2026-12-12) | Apprendre des choses qu'on ne savait pas, sur plusieurs sujets. Priorité aux **anecdotes de films** connus ; test du sujet dans [guide-sujets.md](guide-sujets.md) §0 |

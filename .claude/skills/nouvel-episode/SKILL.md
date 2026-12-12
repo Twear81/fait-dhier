@@ -87,8 +87,10 @@ Livrer :
 
 ### 5. Voix
 1. Lancer `npm run tts -- <slug> --takes 3`.
-2. **ARRÊT** : l'utilisateur écoute et choisit la prise. Il vérifie aussi la prononciation des noms propres, des sigles et d'« Uto ».
-3. Lancer `npm run align -- <slug> <prise>`, qui crée `voix/final.wav`, `words.json` et `video/timeline.json`.
+2. Mesurer la durée de chaque prise et la donner avec les liens. Le débit visé est ≈ 2,9 mots/s : signaler une prise trop rapide.
+3. **ARRÊT** : l'utilisateur écoute et choisit la prise. Il vérifie aussi la prononciation des noms propres, des sigles et d'« Uto ».
+4. Lancer `npm run align -- <slug> <prise>`, qui crée `voix/final.wav`, `words.json` et `video/timeline.json`.
+   La voix n'est **jamais accélérée** (tempo 1.0 par défaut) : si la prise dépasse 45 s, couper du texte et régénérer.
 
 ### 6. Animation
 1. Charger le skill `remotion-best-practices` avant d'écrire du code Remotion. Les règles de `CLAUDE.md` et de la bible priment sur ce skill.

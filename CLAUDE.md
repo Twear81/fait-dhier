@@ -78,7 +78,7 @@ On ne modifie jamais `core` pour un besoin propre à un épisode : on ajoute un 
 |---|---|
 | `npm run new -- <slug>` | crée `episodes/<slug>/` depuis le modèle |
 | `npm run tts -- <slug> [--takes 3]` | génère de nouvelles prises Charon depuis le bloc TTS de `script.md`, numérotées après les existantes (clé `OPENROUTER_API_KEY` dans `.env`) |
-| `npm run align -- <slug> <prise>` | atempo, transcription Whisper, `words.json`, `timeline.json` |
+| `npm run align -- <slug> <prise>` | copie de la prise (sans accélération par défaut, `--tempo` pour forcer), transcription Whisper, `words.json`, `timeline.json` |
 | `npm run sync` | régénère `engine/generated/` et `public/` (lancé automatiquement par studio, still, render, check) |
 | `npm run studio` | prévisualisation de tous les épisodes |
 | `npm run still -- <slug> <frame>` | image fixe dans `out/<slug>/` |

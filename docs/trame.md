@@ -30,7 +30,7 @@ soit il manque de matière, soit il faut un nouveau mode (voir [da/univers.md](d
 
 ## 1. Le squelette universel
 
-Repères pour une vidéo de **40 s ≈ 115–130 mots** (≈ 3 mots/s, voix après atempo) et **8 à 11 beats**. Fourchette visée : **35–45 s**.
+Repères pour une vidéo de **40 s ≈ 115–130 mots** (≈ 2,9 mots/s, voix sans accélération : trop long = couper du texte, jamais accélérer) et **8 à 11 beats**. Fourchette visée : **35–45 s**.
 C'est la durée décidée le 2026-12-12 : sur TikTok et Reels, la part de spectateurs qui vont au bout baisse vite avec la longueur,
 et une vidéo courte se revoit plus volontiers (`npm run check` avertit au-delà de 45 s). Pour une autre durée, on garde les proportions (en % de la durée).
 

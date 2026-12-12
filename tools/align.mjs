@@ -1,4 +1,5 @@
-// npm run align -- <slug> <prise> [--tempo 1.06]
+// npm run align -- <slug> <prise> [--tempo 1.0]
+// Default tempo 1.0 (no speed-up, decision 2026-12-12: the voice must not feel rushed); too long = cut the text, not speed up.
 // <prise> = take number (voix/take<N>.wav) or a wav file name of voix/. Result: voix/final.wav, voix/words.json, video/timeline.json
 import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
@@ -8,10 +9,10 @@ import {fileURLToPath} from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const ti = args.indexOf('--tempo');
-const tempo = ti >= 0 ? args.splice(ti, 2)[1] : '1.06';
+const tempo = ti >= 0 ? args.splice(ti, 2)[1] : '1.0';
 const [slug, take] = args;
 if (!slug || !take) {
-  console.error('usage: npm run align -- <slug> <prise> [--tempo 1.06]');
+  console.error('usage: npm run align -- <slug> <prise> [--tempo 1.0]');
   process.exit(1);
 }
 const voix = path.join(root, 'episodes', slug, 'voix');
