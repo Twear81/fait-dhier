@@ -133,9 +133,10 @@ Tous les composants vivent dans `engine/core/ui` et prennent la couleur et le ca
 
 | Composant | Zone | Durée type |
 |---|---|---|
-| PRESS START (flash) | plein écran | 0,3 s |
+| Texte d'accroche (`hook`) | bannière | beat 01, présent dès l'image 0 |
+| PRESS START (flash) | plein écran | 0,3 s, au début du beat 02 |
 | Carte de niveau | bannière | 1,5–2 s |
-| HUD (niveau + ⏳ n/N) | HUD | permanent |
+| HUD (niveau + ⏳ n/N) | HUD | à partir du beat 02 |
 | Mot-clé | bannière | durée de la phrase |
 | FAIT DÉBLOQUÉ | bannière | 1,5 s, sablier qui vole vers le HUD (≤ 0,6 s) |
 | Checkpoint | bannière | 1,2 s |
@@ -168,7 +169,7 @@ Chaque monde peut ajouter ses propres sons d'ambiance.
 ## 12. Voix et texte
 
 - Voix : Gemini 3.8 Flash TTS · **Charon**, même consigne de ton pour toute la chaîne (voir `tools/tts.py`).
-- Dans le texte TTS : « Uteau » pour Uto, sigles épelés, nombres et dates en lettres, points de suspension pour les pauses dramatiques.
+- Dans le texte TTS : « Uteau » pour Uto, sigles épelés, nombres et dates en lettres, points de suspension pour les pauses dramatiques (jamais dans la première phrase : la voix démarre sur le fait).
 - Tutoiement, phrases courtes, un fait par phrase.
 
 ## 13. Contrôle qualité visuel (avant chaque rendu final)
@@ -179,6 +180,7 @@ Chaque monde peut ajouter ses propres sons d'ambiance.
 - [ ] Aucune animation coupée par le beat suivant (`npm run check`).
 - [ ] L'accent orange n'apparaît que sur Uto, le sablier et les infos clés.
 - [ ] Toits, perspectives et objets dans le bon sens (relire chaque still).
+- [ ] Image 0 = vignette : texte d'accroche en place, une seule image, la cible en grand, ni HUD ni PRESS START (`npm run still -- <slug> 0`).
 - [ ] Accroche lisible sans le son dès la première image.
 - [ ] Niveaux audio conformes, SFX discrets.
 - [ ] Sources listées dans le fact-check de `script.md` (plus affichées à l'écran).

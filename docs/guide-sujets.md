@@ -4,9 +4,30 @@ Ce guide t'aide à creuser une idée **avant** que je la transforme en vidéo.
 Plus tu me donnes de matière (même en vrac, même en vocal retranscrit), plus le résultat sera original
 et moins il ressemblera à « une vidéo d'anecdotes de plus ».
 
+- **D'abord** : le sujet passe-t-il le test du « je ne savais pas » (§0) ?
 - **Pas le temps ?** Réponds juste aux 5 questions express (§1).
 - **Un sujet qui te tient à cœur ?** Parcours les axes (§2 à §5), puis remplis le brief de l'épisode (modèle : [episodes/_modele/brief.md](../episodes/_modele/brief.md)).
 - Les cases vides ne posent pas de problème : je proposerai des options pour ce qui manque.
+
+---
+
+## 0. Le but de la chaîne et le test du sujet
+
+**Fait d'hier sert à apprendre des choses qu'on ne savait pas**, sur plusieurs sujets (cinéma, histoire, géographie, culture G).
+Le pixel art et le jeu sont l'emballage ; ce qui fait rester et partager, c'est le « quoi ?! ».
+Un lieu insolite ou un thème joli ne suffit pas : il faut **un fait que même un curieux ignore**, et qu'on a envie de répéter.
+
+Leçon des premiers épisodes (décembre 2026) : les épisodes géo reposaient sur des lieux (« l'île la plus isolée »), alors que celui qui a le plus intéressé
+était une anecdote précise sur un film connu de tous. Un sujet fort, c'est **un objet connu + un secret dessus**.
+
+### Le test (les 5 cases doivent être cochées)
+- [ ] **« Je ne savais pas ça »** : en une phrase, le fait n°1 surprend quelqu'un de cultivé (pas seulement un enfant).
+- [ ] **« Je vais le raconter »** : on a envie de le dire à quelqu'un le soir même (il est simple à répéter).
+- [ ] **Connu de tous** : le sujet porte sur un film, une personne, un objet ou un lieu que le grand public connaît déjà, ou le fait se comprend sans rien connaître.
+- [ ] **Une accroche concrète** : le fait tient en une situation qu'on se représente, en 14 mots maximum ([trame.md](trame.md) §1 bis), et pas seulement en superlatif.
+- [ ] **De la matière** : au moins 4 autres faits solides et sourcés pour tenir 40 à 50 s, dont un retournement.
+
+Si une case manque, on cherche un autre angle sur le même sujet ou on change de sujet. Ne jamais compenser un sujet faible par plus d'animation.
 
 ---
 
@@ -118,7 +139,9 @@ La structure est fixée par la [trame](trame.md) : tu n'as pas à la construire,
 - La **trace aujourd'hui** : un nom de rue, une expression, une habitude qui en vient ?
 
 ### 🎬 Cinéma
+- Le **film** est-il connu du grand public (vu ou au moins connu de nom par la plupart des gens) ? Sinon, l'accroche doit tenir sans le connaître.
 - Le **film**, l'année, et la **scène** concernée (décrite, sans extrait) ?
+- **L'objet ou le détail culte** qu'on reconnaît en une image (un sabre, un requin, un costume) : c'est lui qui fera l'image 0.
 - Le problème de **tournage** et la solution bricolée ?
 - Ce que le **spectateur n'a jamais remarqué** ?
 - Le **personnage de l'ombre** (cascadeur, accessoiriste, figurant) qui pourrait être « tu » ?
@@ -173,9 +196,11 @@ Des pistes sur lesquelles tes goûts et tes idées m'aideront :
 
 ## 6. Test d'originalité (avant de valider un sujet)
 
+(En plus du test du sujet, §0.)
+
 - [ ] Est-ce que cette vidéo existe déjà telle quelle ailleurs ? Si oui, **quel est notre angle en plus** ?
 - [ ] Le « tu » est-il placé au **meilleur endroit** pour vivre les faits ?
 - [ ] Y a-t-il **au moins un fait** que même un curieux ne connaît pas ?
 - [ ] Chaque fait a-t-il une **mécanique visuelle** (§4), et pas seulement un sous-titre ?
-- [ ] L'accroche fonctionne-t-elle **sans le son** ?
+- [ ] L'accroche fonctionne-t-elle **sans le son**, et pour quelqu'un qui n'a **jamais vu la chaîne** ?
 - [ ] La fin donne-t-elle envie de **revoir ou d'enchaîner** ?

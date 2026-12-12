@@ -48,9 +48,10 @@ Les mêmes éléments reviennent dans **chaque** vidéo, pour qu'on reconnaisse 
 
 | Élément | Rôle | Quand |
 |---|---|---|
-| **▶ PRESS START** | Accroche visuelle immédiate, avec la question du jour | 0–1 s |
-| **Carte de niveau** | « MONDE 1 · GÉOGRAPHIE — Tristan da Cunha », le titre | 1–3 s |
-| **HUD** discret | En haut à gauche : nom du niveau. En haut à droite : compteur ⏳ 0/5 | tout le long |
+| **Accroche** | Le fait le plus surprenant, texte d'accroche dès l'image 0, **sans aucune UI de jeu** ([trame.md](../trame.md) §1 bis) | 0–3 s (beat 01) |
+| **▶ PRESS START** | Lance la partie une fois le spectateur accroché | début du beat 02 |
+| **Carte de niveau** | « MONDE 1 · GÉOGRAPHIE — Tristan da Cunha », le titre | beat 02 |
+| **HUD** discret | En haut à gauche : nom du niveau. En haut à droite : compteur ⏳ 0/5 | du beat 02 à la fin |
 | **Checkpoint** (drapeau) | Change d'étape : âge, date, scène du film | à chaque étape |
 | **⏳ FAIT DÉBLOQUÉ !** | Ponctue les faits forts (son + écharpe qui brille + sablier collecté) | 3 à 6 fois par vidéo |
 | **Choix / quiz** | « Tes voisins sont à… A) 240 km  B) 2 400 km » pendant 1 s, avant la réponse. Ça fait réagir en commentaire | 1 à 2 fois |
@@ -87,6 +88,7 @@ Chaque format est un « mode de jeu ». Ça permet de varier sans perdre l'ident
 - **Copier Celeste** : ni ses sprites, ni ses fraises, ni son interface. On reprend seulement l'esprit (basse résolution, particules, lumière).
 - **Laisser l'interface manger l'écran** : le HUD reste discret, et les zones masquées par l'interface TikTok/Reels restent libres (bas ~20 %, bord droit).
 - **Allonger l'intro** : l'habillage d'ouverture ne dépasse jamais 3 s.
+- **Mettre le jeu avant le fait** : aucun jargon de jeu (« Nouvelle partie », « Difficulté », PRESS START) dans les 3 premières secondes. Il rend l'accroche confuse pour qui ne connaît pas la chaîne, et fait classer la vidéo en « jeux vidéo » par TikTok.
 - **Mettre du jeu sur un sujet grave sans adapter le ton** : en mode Game over, on enlève les scintillements, on passe en musique lente et palette désaturée.
 
 ## 6. À décider

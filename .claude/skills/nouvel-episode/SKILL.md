@@ -44,6 +44,7 @@ Déterminer l'étape d'après les fichiers de `episodes/<slug>/` :
 
 ### 0. Idée
 Poser les 5 questions express de `docs/guide-sujets.md` §1, sauf si la matière est déjà là.
+Passer ensuite le **test du sujet** (§0) : si une case manque, le dire franchement et proposer un autre angle ou un autre sujet avant d'aller plus loin.
 
 ### 0b. Monde et mode
 1. Lire `engine/themes/worlds.json`, le tableau des mondes de `docs/da/univers.md` §1 et le tableau des modes (§3).
@@ -62,14 +63,16 @@ Poser les 5 questions express de `docs/guide-sujets.md` §1, sauf si la matière
 
 ### 2. Brief
 - Remplir `episodes/<slug>/brief.md` avec l'utilisateur, en creusant les axes de `docs/guide-sujets.md` §2 à §5.
-- Points essentiels : faits classés, retournement, « tu », mode, skin d'Uto (avec son écharpe orange).
+- Points essentiels : ce que le spectateur apprend, **l'accroche** (`docs/trame.md` §1 bis), faits classés, retournement, « tu », mode, skin d'Uto (avec son écharpe orange).
 - **ARRÊT** : brief validé.
 
 ### 3. Script et fact-check
 - Lire `docs/trame.md` et appliquer sa méthode en 5 passes (§5) : le brief est coulé dans le squelette et la variante du mode.
 - Remplir `script.md` : beats avec leur acte, bloc « Texte envoyé au TTS » (règles du texte TTS dans `CLAUDE.md`), tableau des sources.
 - Vérifier chaque fait sur au moins une source fiable, et marquer ⚠️ ce qui reste incertain.
-- Respecter la durée et le budget de mots du mode.
+- Respecter la durée et le budget de mots du mode (45 s ≈ 130–150 mots par défaut).
+- Écrire l'accroche selon `docs/trame.md` §1 bis et proposer 2 ou 3 variantes à l'utilisateur.
+- Remplir la section « Publication » (légende, hashtags, titre).
 - Passer la relecture de la trame (§6) avant de présenter le script.
 - **ARRÊT** : script validé.
 
@@ -78,7 +81,7 @@ Livrer :
 - la liste des scènes, en distinguant les scènes réutilisées du kit (`engine/themes/<monde>/scenes`) et les nouvelles (dans l'épisode) ;
 - le skin d'Uto ;
 - la répartition de l'UI par beat (checkpoints, FAIT DÉBLOQUÉ, choix A/B), d'après la grammaire de `docs/da/univers.md` §2 ;
-- un still clé de l'accroche, une fois le code minimal en place.
+- le still de l'image 0 (`npm run still -- <slug> 0`), une fois le code minimal en place : c'est la vignette, elle doit passer le test du pouce.
 
 **ARRÊT** : direction validée.
 
@@ -89,7 +92,8 @@ Livrer :
 
 ### 6. Animation
 1. Charger le skill `remotion-best-practices` avant d'écrire du code Remotion. Les règles de `CLAUDE.md` et de la bible priment sur ce skill.
-2. Créer `video/index.ts` à partir de `video/README.md` (généré par `npm run new`). Remplir `credits` avec les sources du fact-check.
+2. Créer `video/index.ts` à partir de `video/README.md` (généré par `npm run new`). Remplir `credits` avec les sources du fact-check,
+   et `hook: {text}` avec le texte d'accroche du script : le beat 01 ne déclare ni mot-clé ni UI de jeu.
 3. Placer les nouvelles scènes selon la règle de promotion de `CLAUDE.md` : épisode d'abord, thème dès le 2ᵉ épisode du monde, `core` dès le 2ᵉ monde.
 4. Le code React lourd peut aller à un sous-agent Sonnet, avec une spec précise. La DA et la relecture restent ici.
 5. Lancer `npm run check` jusqu'au vert.

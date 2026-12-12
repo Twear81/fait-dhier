@@ -3,6 +3,7 @@
 Chaîne de vidéos verticales (Reels / TikTok / Shorts, ~60 s) d'anecdotes en pixel art, habillées comme un jeu rétro.
 Chaque vidéo est un **niveau**, chaque thème est un **monde**, la mascotte s'appelle **Uto**.
 Langue du contenu : français.
+**But de la chaîne : apprendre des choses qu'on ne savait pas**, sur plusieurs sujets ; priorité actuelle aux anecdotes de films (test du sujet : docs/guide-sujets.md §0).
 
 ## Arborescence
 
@@ -64,6 +65,8 @@ On ne modifie jamais `core` pour un besoin propre à un épisode : on ajoute un 
 - Couleurs de l'art uniquement depuis les palettes (base + monde). Pas de couleur en dur dans les scènes.
 - Zones verticales : HUD 3–9 % · bannière 10–22 % · **action 23–62 %** · sous-titres 64–76 % · bas 24 % décor seul.
   Marges horizontales symétriques de 96 px, UI centrée. Aucune animation d'ambiance derrière ni sous les sous-titres (`ambient()` dans `engine/core/scenes/shapes.ts`).
+- **Accroche** (docs/trame.md §1 bis) : le fait dès le premier mot, sans « … » ; `hook: {text}` dans `defineEpisode` (texte affiché dès l'image 0) ;
+  l'image 0 est la vignette ; aucune UI de jeu (PRESS START, carte, HUD) avant le beat 02. Vidéos de 40–50 s.
 - Une seule cible visuelle par plan, et Uto est la cible quand il est à l'écran.
 - Chaque animation se termine ≥ 0,5 s avant la fin de son beat (vérifié par `npm run check`).
 - L'écharpe orange d'Uto est présente sur tous les skins.
@@ -80,7 +83,7 @@ On ne modifie jamais `core` pour un besoin propre à un épisode : on ajoute un 
 | `npm run studio` | prévisualisation de tous les épisodes |
 | `npm run still -- <slug> <frame>` | image fixe dans `out/<slug>/` |
 | `npm run render -- <slug>` | vidéo dans `out/<slug>/<slug>_vNN.mp4` (numéro auto), après `check` |
-| `npm run check` | typecheck + imports + palette + zones + mondes + timing |
+| `npm run check` | typecheck + imports + palette + zones + mondes + timing + accroche |
 
 ## Façon de travailler
 

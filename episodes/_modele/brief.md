@@ -5,6 +5,9 @@
 
 ## Express
 - **Le fait en une phrase :**
+- **Ce que le spectateur va apprendre (qu'il ne savait pas) :**
+- **L'accroche (≤ 14 mots, le fait dès le premier mot) :**
+- **Test du sujet ([guide-sujets.md](../../docs/guide-sujets.md) §0) :** je ne savais pas ☐ · je vais le raconter ☐ · connu de tous ☐ · accroche concrète ☐ · de la matière ☐
 - **Ce qui m'a fait réagir (et quand) :**
 - **« Tu » est… (où, quand, qui) :**
 - **L'image que je vois :**
@@ -29,7 +32,7 @@
 ## Jeu
 - Monde : Géo / Histoire / Cinéma / Culture G / autre :
 - Mode : Nouvelle partie / Voyage dans le temps / Coulisses / Speedrun / Boss / Game over / Easter egg / nouveau :
-- Durée envisagée :
+- Durée envisagée (40–50 s par défaut) :
 
 ## Visuel
 - Lieu, époque, saison, heure, lumière :

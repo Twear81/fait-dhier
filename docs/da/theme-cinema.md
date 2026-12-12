@@ -28,11 +28,19 @@ Pour l'univers du film évoqué, on ajoute **4 couleurs maximum** inspirées de 
 ## Lumière par défaut
 Plateau sombre découpé par **un cône de projecteur** chaud. Le « film dans le film » est plus coloré que les coulisses.
 
-## Kit de scènes réutilisables (`engine/themes/cinema`)
-- **Plateau de tournage** : caméra, rails de travelling, projecteurs, perche, chaise de réalisateur.
-- **Salle de cinéma** : fauteuils de dos, faisceau du projecteur, écran.
-- **Coulisses** : loges, atelier d'accessoires, fond vert.
-- **Écran dans l'écran** : un cadre où se joue une évocation pixel de la scène (silhouettes, couleurs).
+## Kit de scènes réutilisables (`engine/themes/cinema/scenes`)
+
+Dans le code (import depuis `engine/themes/cinema`) :
+
+| Élément | API | Usage |
+|---|---|---|
+| **Salle de cinéma** + **écran dans l'écran** | `hallScene({screen})`, `drawCinemaHall(ctx, e, {screen, glow})`, `HALL_SCREEN` | rideaux, écran, faisceau, rangs de dos ; l'épisode dessine l'évocation du film sur l'écran. **Décor par défaut de l'accroche** : on reconnaît « un film » dès l'image 0 |
+| **Plateau de tournage** | `stageScene({backdrop, cast})`, `drawStage(ctx, e, {backdrop: 'blue' \| 'green'})`, `STAGE_FLOOR` | fond bleu ou vert, projecteurs, perche, rails, caméra |
+| **Fauteuil de réalisateur** | `chairBack`, `chairFront`, `CHAIR_SEAT` | à dessiner en 2 passes autour d'un personnage assis |
+| **Personnages en gros plan** | `drawBig`, `drawSeated`, `handOf`, options `beard`, `glasses`, `quiff`, `plaid`, `tie`, `robe`, `goggles` | Uto et PNJ au zoom 2 (plans « héros ») |
+| **PNJ types** | tenues `director` (« le réalisateur »), `host` (l'animateur de talk-show) | enregistrées par le kit |
+
+À construire au besoin (règle de promotion) : coulisses (loges, atelier d'accessoires générique), salle de montage, clap de transition.
 
 ## Uto dans ce monde
 **Un métier de l'ombre** : figurant, cascadeur, accessoiriste, perchiste, projectionniste, doublure.
@@ -40,6 +48,16 @@ L'écharpe orange devient le foulard du technicien ou le costume du figurant. Ut
 
 ## PNJ
 « Le réalisateur », « l'acteur principal » sont **des types** (silhouette, accessoire : mégaphone, lunettes noires), pas des sosies.
+
+## Accroche (règle de [trame.md](../trame.md) §1 bis)
+- **Le titre du film** est dit dans le beat 01 ou écrit dans le texte d'accroche : c'est ce qui arrête le pouce, et ce que TikTok lit pour classer la vidéo en « films » et non en « jeux vidéo ».
+- **Le secret d'abord, le métier de « tu » ensuite** : « Un seul Jedi a un sabre violet. Et c'est l'acteur qui l'a exigé. », puis au beat 02 « Tu es accessoiriste sur le tournage, en 2000. »
+- **Image 0** : la salle de cinéma du kit avec, sur l'écran, l'objet culte (la lame violette, l'aileron du requin…), ou cet objet en gros plan.
+- Choisir des **films connus du grand public** ([guide-sujets.md](../guide-sujets.md) §0).
+
+## Publication
+- Légende : « [Film] : [le secret en une phrase] » + `#cinema #film #anecdote #[film]` (+ `#[acteur]` si nommé).
+- Durée : 40–50 s.
 
 ## Modes privilégiés
 - **Coulisses** (format phare) : tu es sur le tournage, les anecdotes tombent.
