@@ -7,8 +7,8 @@ import {PixelBox} from '../../../../engine/core/ui/PixelParts';
 import {popScale} from '../../../../engine/core/ui/GameUi';
 import {CANVAS, outline, text} from '../../../../engine/core/typography';
 import type {Env, Scene} from '../../../../engine/core/types';
-import {drawArena, violetPos} from './arena';
-import {CHAIR_SEAT, chairBack, chairFront, drawBig, drawSeated, drawStage} from '../../../../engine/themes/cinema';
+import {drawArena, drawArenaScreen, violetPos} from './arena';
+import {CHAIR_SEAT, chairBack, chairFront, drawBig, drawSeated, drawStage, hallScene} from '../../../../engine/themes/cinema';
 import {drawGreenMaster} from './people';
 import {drawButtonCloseUp, drawChest, drawMonitors, drawSwatchMenu, drawTalkShow, talkChairFront} from './props';
 import {swatchRow} from './stage';
@@ -32,6 +32,11 @@ const raisedArm = (ctx: Ctx, x: number, hx: number, hy: number, sleeve: [string,
   }
   rect(ctx, hand, hx - 1, hy - 1, 5, 3);
 };
+
+/* ---------------- S0 : la salle (accroche) ---------------- */
+
+/** Beat 01 (accroche, image 0) : la salle de cinéma ; sur l'écran, l'arène et sa marée de lames, une seule violette. */
+export const hookScene = (): Scene => hallScene({id: 'sabre:hall', screen: drawArenaScreen});
 
 /* ---------------- S1 : l'atelier ---------------- */
 
@@ -92,11 +97,11 @@ export const engraveScene = (o: {gogglesAt: number; sparks: Span}): Scene => ({
 });
 
 /** Beat 09 : le coffre s'ouvre, une lame violette en sort ; les écrans d'ordinateur s'affolent. */
-export const chestScene = (o: {openAt: number; igniteAt: number; grow: number; webAt: number}): Scene => ({
+export const chestScene = (o: {openAt: number; igniteAt: number; grow: number; webAt?: number}): Scene => ({
   id: 'sabre:chest',
   draw: (ctx, e) => {
     drawWorkshop(ctx, e, {lampX: 104});
-    drawMonitors(ctx, e, o.webAt);
+    if (o.webAt !== undefined) drawMonitors(ctx, e, o.webAt);
     uto(ctx, e, 56);
     drawChest(ctx, e, o);
     finish(ctx);
@@ -104,7 +109,7 @@ export const chestScene = (o: {openAt: number; igniteAt: number; grow: number; w
   spans: () => [
     {what: 'saber-rise', start: o.openAt, end: o.openAt + 0.3},
     {what: 'violet-ignite', start: o.igniteAt, end: o.igniteAt + o.grow},
-    {what: 'monitors-on', start: o.webAt, end: o.webAt + 0.2},
+    ...(o.webAt !== undefined ? [{what: 'monitors-on', start: o.webAt, end: o.webAt + 0.2}] : []),
   ],
   sfx: () => [{at: o.openAt, name: 'select'}, {at: o.igniteAt, name: 'pop'}],
 });

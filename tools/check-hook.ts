@@ -12,7 +12,6 @@ const LEGACY = new Set([
   'geo-03-tuvalu',
   'geo-04-longyearbyen',
   'geo-05-oimiakon',
-  'cine-01-sabre-violet',
 ]);
 /** the voice starts on the first frame */
 const FIRST_WORD_MAX = 0.3;

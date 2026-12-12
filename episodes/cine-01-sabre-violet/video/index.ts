@@ -1,11 +1,8 @@
-import {
-  buttonScene, chestScene, directorScene, engraveScene, foundScene, guardScene, rackScene, requestScene, scoreScene, searchScene,
-  swatchScene, talkShowScene,
-} from './scenes';
+import {buttonScene, chestScene, directorScene, engraveScene, foundScene, hookScene, rackScene, searchScene, talkShowScene} from './scenes';
 import {defineEpisode} from '../../../engine/core/defineEpisode';
 import {endScene} from '../../../engine/core/scenes';
 import {utoActor} from '../../../engine/core/sprites/utoSkin';
-import {CHECKPOINT_DUR, limit, MARGIN_END} from '../../../engine/core/timing';
+import {CHECKPOINT_DUR, limit} from '../../../engine/core/timing';
 import type {Word} from '../../../engine/core/types';
 import timeline from './timeline.json';
 
@@ -24,9 +21,10 @@ export default defineEpisode({
   theme: 'cinema',
   voice: '../voix/final.wav',
   title: 'Le sabre violet',
-  hud: {level: 'Sabre violet', total: 4, showFrom: 0},
+  hook: {text: 'LE SABRE VIOLET\nCACHE UNE INSULTE'},
+  hud: {level: 'Sabre violet', total: 3, showFrom: 0},
   skin: {outfit: 'propmaker'},
-  credits: ['Graham Norton Show (2013)', 'ScreenCrush', 'Atlanta Black Star (2022)', 'Slashfilm', 'Far Out Magazine', "Yahoo / Men's Health"],
+  credits: ['Graham Norton Show (2013)', 'ScreenCrush', 'Atlanta Black Star (2022)', 'Slashfilm', 'Far Out Magazine'],
   timeline,
   beats: (t, skin) => {
     const {at, spec, T} = t;
@@ -34,113 +32,86 @@ export default defineEpisode({
     const until = (id: string, from: number) => limit(T(id)) - from;
 
     return [
-      // ACTE 1 : accroche
+      // ACTE 1 : accroche (le texte d'accroche est placé par le moteur, aucune UI de jeu)
       {
         ...spec('01'),
-        scene: requestScene(),
-        hl: ['violet'],
-        ui: [
-          {type: 'keyword', at: -0.2, dur: T('01').end - MARGIN_END + 0.2, text: 'UN SABRE\nVIOLET ?'},
-          {type: 'pressFlash', at: 0.25, dur: 0.3},
-        ],
+        scene: hookScene(),
+        hl: ['violet', 'insulte'],
+        ui: [],
       },
+      // ACTE 2 : lancement
       {
         ...spec('02'),
         words: show(spec('02').words, ['deux', 'mille'], '2000'),
-        scene: rackScene({ignite: {start: at('02', 'atelier'), end: at('02', 'bleus')}}),
-        hl: ['bleus', 'verts'],
+        scene: rackScene({ignite: {start: at('02', 'accessoiriste'), end: at('02', 'clones')}}),
+        hl: ["l'attaque", 'clones'],
         ui: [
-          {type: 'levelCard', at: T('02').start, dur: at('02', 'ton') - T('02').start, title: 'Le sabre violet'},
-          {type: 'checkpoint', at: at('02', 'ton'), dur: CHECKPOINT_DUR, label: 'TOURNAGE 2000'},
+          {type: 'pressFlash', at: T('02').start, dur: 0.3},
+          {type: 'levelCard', at: T('02').start, dur: at('02', "l'attaque") - 0.2 - T('02').start, title: 'Le sabre violet'},
+          {type: 'checkpoint', at: at('02', "l'attaque") - 0.2, dur: CHECKPOINT_DUR, label: 'TOURNAGE 2000'},
         ],
       },
-      // ACTE 2 : le problème
+      // ACTE 3 : installation
       {
         ...spec('03'),
-        scene: guardScene({cardAt: at('03', 'mace'), fill: {start: at('03', 'mace') + 0.3, end: limit(T('03'))}}),
-        hl: ['mace', 'windu'],
-        ui: [],
+        scene: searchScene({start: at('03', 'dans'), end: limit(T('03'))}),
+        hl: ['mace', 'windu', 'centaines'],
+        ui: [{type: 'keyword', at: at('03', 'centaines'), dur: until('03', at('03', 'centaines')), text: 'OÙ ES-TU ?'}],
       },
       {
         ...spec('04'),
-        scene: searchScene({start: at('04', 'centaines'), end: limit(T('04'))}),
-        hl: ['centaines', 'chaos'],
-        ui: [{type: 'keyword', at: at('04', 'centaines'), dur: until('04', at('04', 'centaines')), text: 'OÙ ES-TU ?'}],
+        scene: directorScene({crossAt: at('04', 'refuse')}),
+        hl: ['violet', 'refuse'],
+        ui: [],
       },
+      // ACTE 4 : montée
       {
         ...spec('05'),
-        scene: swatchScene({fill: {start: at('05', 'violet') - 0.45, end: at('05', 'violet') - 0.15}}),
-        hl: ['violet'],
-        ui: [{type: 'fact', at: at('05', "qu'"), label: 'UNE COULEUR INÉDITE'}],
+        scene: chestScene({openAt: at('05', 'surprise'), igniteAt: at('05', 'un'), grow: 0.3}),
+        hl: ['surprise', 'violet'],
+        ui: [
+          {type: 'checkpoint', at: T('05').start, dur: CHECKPOINT_DUR, label: 'REPRISES'},
+          {type: 'fact', at: at('05', 'sabre'), label: 'SABRE VIOLET OBTENU'},
+        ],
       },
-      // ACTE 3 : la négociation
       {
         ...spec('06'),
-        scene: directorScene({crossAt: at('06', 'refuse')}),
-        hl: ['refuse'],
-        ui: [{type: 'checkpoint', at: T('06').start, dur: CHECKPOINT_DUR, label: 'LA DEMANDE'}],
+        words: show(spec('06').words, ['trois', 'cents'], '300'),
+        scene: foundScene({start: T('06').start + 0.2, end: at('06', 'repère')}),
+        hl: ['300'],
+        ui: [{type: 'keyword', at: at('06', 'repère'), dur: until('06', at('06', 'repère')), text: 'ME VOILÀ !'}],
       },
+      // ACTE 5 : retournement
       {
         ...spec('07'),
-        scene: scoreScene({blinkAt: at('07', 'deuxième')}),
-        hl: ['classe', 'yoda'],
-        ui: [{type: 'keyword', at: at('07', 'deuxième'), dur: until('07', at('07', 'deuxième')), text: 'N°2'}],
+        scene: engraveScene({gogglesAt: at('07', 'trois'), sparks: {start: at('07', 'gravé'), end: Math.min(at('07', 'bouton', 'end'), limit(T('07')))}}),
+        hl: ['b', 'm', 'f'],
+        ui: [{type: 'checkpoint', at: T('07').start, dur: CHECKPOINT_DUR, label: 'LE CADEAU'}],
       },
       {
         ...spec('08'),
-        scene: directorScene({withUto: true}),
-        hl: ['peut-être'],
-        ui: [{type: 'bubble', at: at('08', 'lâcher'), dur: until('08', at('08', 'lâcher')), x: 126, y: 148, text: 'Tu auras peut-être du violet…'}],
+        words: show(spec('08').words, ['mother'], 'Motherf'),
+        scene: buttonScene({walletAt: at('08', 'comme'), bipAt: at('08', 'mother', 'end')}),
+        hl: ['pulp', 'fiction'],
+        ui: [{type: 'fact', at: at('08', 'comme'), label: 'B.M.F.'}],
       },
-      // ACTE 4 : le retournement
+      // ACTE 6 : chute
       {
         ...spec('09'),
-        scene: chestScene({openAt: at('09', 'surprise'), igniteAt: at('09', 'violet'), grow: 0.3, webAt: at('09', 'internet')}),
-        hl: ['surprise', 'violet'],
-        ui: [
-          {type: 'checkpoint', at: T('09').start, dur: CHECKPOINT_DUR, label: 'REPRISES'},
-          {type: 'fact', at: at('09', 'violet'), label: 'SABRE VIOLET OBTENU'},
-        ],
-      },
-      {
-        ...spec('10'),
-        words: show(spec('10').words, ['trois', 'cents'], '300'),
-        scene: foundScene({start: T('10').start + 0.2, end: at('10', 'repère')}),
-        hl: ['300'],
-        ui: [{type: 'keyword', at: at('10', 'repère'), dur: until('10', at('10', 'repère')), text: 'ME VOILÀ !'}],
-      },
-      // ACTE 5 : le bonus
-      {
-        ...spec('11'),
-        scene: engraveScene({gogglesAt: at('11', 'trois'), sparks: {start: at('11', 'gravées'), end: Math.min(at('11', 'bouton', 'end'), limit(T('11')))}}),
-        hl: ['cadeau'],
-        ui: [{type: 'checkpoint', at: T('11').start, dur: CHECKPOINT_DUR, label: 'LE CADEAU'}],
-      },
-      {
-        ...spec('12'),
-        words: show(spec('12').words, ['mother'], 'Motherf'),
-        scene: buttonScene({walletAt: at('12', 'comme'), bipAt: at('12', 'mother', 'end')}),
-        hl: ['pulp', 'fiction'],
-        ui: [{type: 'fact', at: at('12', 'b'), label: 'B.M.F.'}],
-      },
-      {
-        ...spec('13'),
-        words: show(spec('13').words, ['deux', 'mille', 'vingt-deux'], '2022'),
         scene: talkShowScene(),
         hl: ['non'],
         ui: [
-          {type: 'choice', at: T('13').start, dur: at('13', 'en') - 0.05 - T('13').start, options: ['OUI', 'NON'], correct: 1, revealAt: at('13', 'non')},
-          {type: 'checkpoint', at: at('13', 'en'), dur: CHECKPOINT_DUR, label: '2022'},
-          {type: 'bubble', at: at('13', 'ils'), dur: until('13', at('13', 'ils')), x: 66, y: 126, text: "Parce qu'ils m'aimaient !"},
+          {type: 'choice', at: T('09').start, dur: at('09', 'ils') - 0.05 - T('09').start, options: ['OUI', 'NON'], correct: 1, revealAt: at('09', 'non')},
+          {type: 'bubble', at: at('09', 'ils'), dur: until('09', at('09', 'ils')), x: 66, y: 126, text: "Parce qu'ils m'aimaient !"},
         ],
       },
-      // ACTE 7 : la question finale
+      // ACTE 7 : boucle
       {
-        ...spec('14'),
+        ...spec('10'),
         scene: endScene({hideUtoAt: logoAt}),
         actors: [utoActor(skin, 'adult', 90, 180)],
-        hl: ['saga'],
-        ui: [{type: 'endCard', at: T('14').start, logoAt}],
+        hl: ['couleur'],
+        ui: [{type: 'endCard', at: T('10').start, logoAt}],
       },
     ];
   },

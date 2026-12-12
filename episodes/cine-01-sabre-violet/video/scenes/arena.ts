@@ -125,6 +125,22 @@ const drawJedi = (ctx: Ctx, k: number, f: number, violet: boolean) => {
   if (violet) px(ctx, 'spot1', ex, ey);
 };
 
+/** L'arène recadrée dans l'écran de la salle (accroche) : centrée sur le Jedi violet, sans gradins de premier plan ni curseur. */
+export const drawArenaScreen = (ctx: Ctx, e: Env, r: {x: number; y: number; w: number; h: number}) => {
+  const v = violetPos();
+  ctx.save();
+  // décalage limité pour que l'arène (large de W) couvre tout l'écran
+  const dx = Math.max(r.x + r.w - W, Math.min(r.x, Math.round(r.x + r.w / 2 - v.x)));
+  ctx.translate(dx, Math.round(r.y + r.h / 2 + 6 - v.y));
+  stands(ctx);
+  floor(ctx);
+  pillars(ctx);
+  const order = Array.from({length: N}, (_, k) => k).sort((a, b) => jedi(a).y - jedi(b).y);
+  order.forEach((k) => drawJedi(ctx, k, e.f, k === violetIndex));
+  brackets(ctx, v.x + 2, v.y - 4, e.f);
+  ctx.restore();
+};
+
 export type CursorPath = {start: number; end: number; from: {x: number; y: number}; to?: {x: number; y: number}};
 
 /** Position du curseur : errance (pas de `to`) ou trajet amorti vers `to`, figé après `end`. */
