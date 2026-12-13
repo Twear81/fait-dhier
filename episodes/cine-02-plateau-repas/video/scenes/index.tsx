@@ -58,24 +58,31 @@ const redhead = (ctx: Ctx, e: Env, x: number, feet: number, flip = false) => {
 };
 
 /**
- * Bras droit tendu d'un personnage zoom 2 (non retourné) dont les pieds sont en (x, feet) : la main du rig est recouverte
- * (manche), puis le bras part de l'épaule jusqu'à (tx, ty) ; manche bleu nuit puis avant-bras nu, main ouverte.
+ * L'acteur, bras droit tendu vers (tx, ty) (coordonnées de grille), pieds en (x, feet), au zoom 2.
+ * Le bras pendant du rig est découpé (clip), puis un bras neuf est dessiné dans les pixels du rig (1 px = 2 px de grille) :
+ * 2 px d'épaisseur, contour r3, manche courte du t-shirt puis avant-bras nu, main de 2 × 2.
  */
-const reach = (ctx: Ctx, x: number, feet: number, tx: number, ty: number, sleeve: 'nightA' | 'nightB' = 'nightA') => {
-  rect(ctx, sleeve, x + 12, feet - 16, 2, 6); // le bras du rig devient l'épaule (plus de main pendante)
-  const sx = x + 13;
-  const sy = feet - 16;
-  const n = Math.max(1, Math.round(Math.hypot(tx - sx, ty - sy)));
-  for (let i = 0; i <= n; i++) {
-    const t = i / n;
-    const ax = Math.round(sx + (tx - sx) * t);
-    const ay = Math.round(sy + (ty - sy) * t);
-    rect(ctx, 'r3', ax, ay - 1, 1, 5);
-    rect(ctx, t < 0.4 ? sleeve : 'skin1', ax, ay, 1, 3);
-  }
-  rect(ctx, 'r3', tx, ty - 2, 4, 7);
-  rect(ctx, 'skin1', tx, ty - 1, 3, 5); // paume
-  for (const fy of [-1, 1, 3]) rect(ctx, 'skin2', tx + 3, ty + fy, 2, 1); // doigts
+const studentReach = (ctx: Ctx, e: Env, x: number, feet: number, tx: number, ty: number) => {
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, W, H);
+  ctx.rect(x + 12, feet - 18, 6, 12); // colonne du bras droit (col. 16) sur le buste
+  ctx.clip('evenodd');
+  student(ctx, e, x, feet, false);
+  ctx.restore();
+  big(ctx, x, feet, (c) => {
+    const sx = 6; // colonne 16 du rig
+    const sy = -8; // 2e ligne du buste : l'épaule
+    const ex = Math.round((tx - x) / 2);
+    const ey = Math.round((ty - feet) / 2);
+    const n = Math.max(1, ex - sx);
+    const at = (i: number) => Math.round(sy + ((ey - sy) * i) / n);
+    for (let i = 0; i <= n; i++) rect(c, 'r3', sx + i, at(i) - 1, 1, 4); // contour
+    rect(c, 'r3', ex + 1, at(n) - 1, 2, 4);
+    for (let i = 0; i <= n; i++) rect(c, i < 2 ? 'nightB' : 'skin1', sx + i, at(i), 1, 2); // manche courte puis bras
+    rect(c, 'skin1', ex + 1, at(n), 1, 2); // main
+    px(c, 'skin2', ex + 1, at(n) + 1);
+  });
 };
 
 /* ---------------- S1 : l'accroche ---------------- */
@@ -182,8 +189,7 @@ export const aimScene = (o: {drop: Span}): Scene => ({
     catwalk(ctx, CW3);
     basket(ctx, 90, CW3);
     uto(ctx, e, 60, CW3, 1);
-    student(ctx, e, 96, FEET3, false);
-    reach(ctx, 96, FEET3, TRAY3.x - 4, TRAY3.y + 8); // la main sous le plateau, bras tendu sur le côté
+    studentReach(ctx, e, 110, FEET3, TRAY3.x - 6, TRAY3.y + 6); // la main sous le plateau, bras tendu sur le côté
     big(ctx, TRAY3.x, TRAY3.y, (c) => tray(c, 0, 0, 18, 0));
     const total = o.drop.end - o.drop.start;
     const from = {x: 70, y: CW3 - 10}; // la main d'Uto
@@ -244,21 +250,20 @@ const ClapNumber: React.FC<{sec: number; takes: {at: number; n: number}[]}> = ({
   );
 };
 
-const ACTOR5 = {x: 44, feet: 198};
+const ACTOR5 = {x: 56, feet: 198};
 const FLOOR5 = 196;
 
 /** Une prise ratée, `p` = 0..1 depuis le clap : tout tombe du haut, le bras de l'acteur arrive trop tard, tout s'écrase. */
 const crash = (ctx: Ctx, e: Env, p: number, seed: number) => {
   // le plateau : il tombe à côté de la main, rebondit et finit de travers par terre
   const fallT = clamp(p / 0.5);
-  const tx = 112 + seed * 4;
+  const tx = 118 + seed * 4;
   const ty = Math.round(70 + fallT * fallT * (FLOOR5 - 70) - Math.sin(clamp((p - 0.5) / 0.25) * Math.PI) * 6);
   // la main suit le plateau avec retard et le manque
   const g = easeOut(clamp(p / 0.4));
-  const hx = Math.round(ACTOR5.x + 16 + g * (tx - ACTOR5.x - 40));
-  const hy = Math.round(ACTOR5.feet - 18 + g * 8);
-  student(ctx, e, ACTOR5.x, ACTOR5.feet, false);
-  reach(ctx, ACTOR5.x, ACTOR5.feet, hx, hy);
+  const hx = Math.round(ACTOR5.x + 16 + g * 14);
+  const hy = Math.round(ACTOR5.feet - 16 + g * 4);
+  studentReach(ctx, e, ACTOR5.x, ACTOR5.feet, hx, hy);
   big(ctx, tx, ty, (c) => tray(c, 0, 0, 30, p < 0.5 ? 0.25 : 0.06));
   const items: {dx: number; delay: number; rest: number; draw: Draw}[] = [
     {dx: -22, delay: 0.05, rest: FLOOR5 - 10, draw: (c) => apple(c, 0, 0)},
