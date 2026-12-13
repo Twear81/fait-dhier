@@ -57,6 +57,27 @@ const redhead = (ctx: Ctx, e: Env, x: number, feet: number, flip = false) => {
   });
 };
 
+/**
+ * Bras droit tendu d'un personnage zoom 2 (non retourné) dont les pieds sont en (x, feet) : la main du rig est recouverte
+ * (manche), puis le bras part de l'épaule jusqu'à (tx, ty) ; manche bleu nuit puis avant-bras nu, main ouverte.
+ */
+const reach = (ctx: Ctx, x: number, feet: number, tx: number, ty: number, sleeve: 'nightA' | 'nightB' = 'nightA') => {
+  rect(ctx, sleeve, x + 12, feet - 16, 2, 6); // le bras du rig devient l'épaule (plus de main pendante)
+  const sx = x + 13;
+  const sy = feet - 16;
+  const n = Math.max(1, Math.round(Math.hypot(tx - sx, ty - sy)));
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const ax = Math.round(sx + (tx - sx) * t);
+    const ay = Math.round(sy + (ty - sy) * t);
+    rect(ctx, 'r3', ax, ay - 1, 1, 5);
+    rect(ctx, t < 0.4 ? sleeve : 'skin1', ax, ay, 1, 3);
+  }
+  rect(ctx, 'r3', tx, ty - 2, 4, 7);
+  rect(ctx, 'skin1', tx, ty - 1, 3, 5); // paume
+  for (const fy of [-1, 1, 3]) rect(ctx, 'skin2', tx + 3, ty + fy, 2, 1); // doigts
+};
+
 /* ---------------- S1 : l'accroche ---------------- */
 
 /** L'écran de l'accroche : la cantine, le plateau tenu à bout de bras et les quatre aliments en l'air. */
@@ -162,12 +183,7 @@ export const aimScene = (o: {drop: Span}): Scene => ({
     basket(ctx, 90, CW3);
     uto(ctx, e, 60, CW3, 1);
     student(ctx, e, 96, FEET3, false);
-    // bras tendu sous le plateau, sur le côté
-    for (let x = 106; x <= TRAY3.x; x++) {
-      const y = Math.round(FEET3 - 24 + (x - 106) * -0.2);
-      rect(ctx, 'r3', x, y - 1, 1, 5);
-      rect(ctx, x < 112 ? 'nightB' : 'skin1', x, y, 1, 3);
-    }
+    reach(ctx, 96, FEET3, TRAY3.x - 4, TRAY3.y + 8); // la main sous le plateau, bras tendu sur le côté
     big(ctx, TRAY3.x, TRAY3.y, (c) => tray(c, 0, 0, 18, 0));
     const total = o.drop.end - o.drop.start;
     const from = {x: 70, y: CW3 - 10}; // la main d'Uto
@@ -231,22 +247,6 @@ const ClapNumber: React.FC<{sec: number; takes: {at: number; n: number}[]}> = ({
 const ACTOR5 = {x: 44, feet: 198};
 const FLOOR5 = 196;
 
-/** Bras tendu de l'acteur (manche bleu nuit puis avant-bras nu), de l'épaule jusqu'à la main (x, y), doigts écartés. */
-const reachArm = (ctx: Ctx, x: number, y: number) => {
-  const sx = ACTOR5.x + 10;
-  const sy = ACTOR5.feet - 24;
-  const n = Math.max(1, Math.round(Math.hypot(x - sx, y - sy)));
-  for (let i = 0; i <= n; i++) {
-    const t = i / n;
-    const ax = Math.round(sx + (x - sx) * t);
-    const ay = Math.round(sy + (y - sy) * t);
-    rect(ctx, 'r3', ax, ay - 1, 1, 5);
-    rect(ctx, t < 0.35 ? 'nightB' : 'skin1', ax, ay, 1, 3);
-  }
-  rect(ctx, 'skin2', x, y - 2, 4, 6); // paume
-  for (const fy of [-3, 0, 3]) rect(ctx, 'skin1', x + 4, y + fy, 3, 1); // doigts écartés
-};
-
 /** Une prise ratée, `p` = 0..1 depuis le clap : tout tombe du haut, le bras de l'acteur arrive trop tard, tout s'écrase. */
 const crash = (ctx: Ctx, e: Env, p: number, seed: number) => {
   // le plateau : il tombe à côté de la main, rebondit et finit de travers par terre
@@ -256,9 +256,9 @@ const crash = (ctx: Ctx, e: Env, p: number, seed: number) => {
   // la main suit le plateau avec retard et le manque
   const g = easeOut(clamp(p / 0.4));
   const hx = Math.round(ACTOR5.x + 16 + g * (tx - ACTOR5.x - 40));
-  const hy = Math.round(ACTOR5.feet - 26 + g * 14);
+  const hy = Math.round(ACTOR5.feet - 18 + g * 8);
   student(ctx, e, ACTOR5.x, ACTOR5.feet, false);
-  reachArm(ctx, hx, hy);
+  reach(ctx, ACTOR5.x, ACTOR5.feet, hx, hy);
   big(ctx, tx, ty, (c) => tray(c, 0, 0, 30, p < 0.5 ? 0.25 : 0.06));
   const items: {dx: number; delay: number; rest: number; draw: Draw}[] = [
     {dx: -22, delay: 0.05, rest: FLOOR5 - 10, draw: (c) => apple(c, 0, 0)},
