@@ -4,14 +4,14 @@
 > Relecture avant validation : trame §6.
 
 Monde : 🎬 Cinéma · Mode : « Coulisses » · Durée visée : ≈ 40 s (118 mots, 9 beats)
-Accroche : « Le cri des vélociraptors de Jurassic Park ? Des tortues qui s'accouplent. » · texte à l'écran : `LES RAPTORS ?\nDES TORTUES`
+Accroche : « Les raptors de Jurassic Park ? Des tortues qui s'accouplent. » · texte à l'écran : `LES RAPTORS ?\nDES TORTUES`
 Avatar : **Uto**, bruiteur dans le rôle de Gary Rydstrom. Skin « Chasseur de sons » (casque audio, perche à bonnette poilue, gilet multipoche, enregistreur en bandoulière ; écharpe orange). Il n'apparaît qu'à partir du beat 02.
 Fil (checkpoints) : RAPTOR → T-REX → LE VRAI T-REX.
 
 ## Choix d'écriture
 
 - **Accroche.** C'est le détail que tout le monde a entendu sans le connaître, et le titre du film est dit dès la 6ᵉ syllabe.
-  - **A (retenue)** : « Le cri des vélociraptors de Jurassic Park ? Des tortues qui s'accouplent. » (11 mots) · écran : `LES RAPTORS ?\nDES TORTUES`
+  - **A (retenue)** : « Les raptors de Jurassic Park ? Des tortues qui s'accouplent. » (9 mots) · écran : `LES RAPTORS ?\nDES TORTUES`. Version d'origine « Le cri des vélociraptors… » abandonnée après la voix : l'accroche durait 4,4 s (max 4 s).
   - B : « Dans Jurassic Park, les raptors crient avec la voix de tortues en plein accouplement. » (14 mots, à la limite) · écran : `VOIX DE RAPTOR :\nDES TORTUES`
   - C : « Le rugissement du T-rex de Jurassic Park ? Un bébé éléphant. » (10 mots) · écran : `T-REX =\nBÉBÉ ÉLÉPHANT`. On perd alors le quiz du beat 04, et les tortues passent au beat 03.
 - **« Personne n'a jamais entendu un dinosaure »** n'est plus le retournement. Cette phrase pose le problème du bruiteur au beat 02, et le vrai « Mais » est la science (beat 07).
@@ -29,7 +29,7 @@ Légende UI : `[CARTE]` carte de niveau · `[CP]` checkpoint · `[★]` fait dé
 
 | # | Acte | Voix off | Visuel | UI |
 |---|---|---|---|---|
-| 01 | 1. Accroche | Le cri des vélociraptors de Jurassic Park ? Des tortues qui s'accouplent. | Image 0 (à trancher à l'étape 4) : le verre d'eau qui tremble sur le tableau de bord la nuit, avec une petite tortue posée à côté, ou bien une tortue en grand avec l'ombre d'un raptor derrière | texte d'accroche (`hook`), aucun HUD |
+| 01 | 1. Accroche | Les raptors de Jurassic Park ? Des tortues qui s'accouplent. | Image 0 (direction.md §6) : la voiture de nuit, le verre d'eau qui tremble et la tortue qui crie vers l'ombre du raptor | texte d'accroche (`hook`), aucun HUD |
 | 02 | 2. Lancement | Tu es Gary Rydstrom, le bruiteur du film. Problème : personne n'a jamais entendu un dinosaure. | Studio de bruitage (nouveau) : console, magnétos, écran où passe une silhouette de dinosaure muette ; Uto au casque | PRESS START · `[CARTE]` MONDE 3 · CINÉMA · `[CP]` RAPTOR |
 | 03 | 3. Installation | Ton micro chez les tortues donne l'aboiement des raptors. Et leur sifflement ? Une oie. | Enclos (nouveau) : Uto tend la perche vers deux tortues (petit cœur pixel), la forme d'onde file vers un raptor ; puis une oie qui siffle, l'aile en l'air | `[★]` UNE OIE |
 | 04 | 3. Installation | Et le rugissement du T-rex ? Un lion ? Non : un bébé éléphant. | Choix, puis un éléphanteau qui barrit, trompe levée | `[CP]` T-REX · `[?]` LION / BÉBÉ ÉLÉPHANT · `[★]` BÉBÉ ÉLÉPHANT |
@@ -46,7 +46,7 @@ Mots par acte : accroche 11 · lancement 14 · installation 28 · montée 31 · 
 (« Uto » s'écrit « Uteau » ; sigles épelés ; nombres en lettres. Une ligne par beat. « Ti-rex » et « Ridstrom » forcent la prononciation.)
 
 ```
-Le cri des vélociraptors de Jurassic Park ? Des tortues qui s'accouplent.
+Les raptors de Jurassic Park ? Des tortues qui s'accouplent.
 Tu es Gary Ridstrom, le bruiteur du film. Problème : personne n'a jamais entendu un dinosaure.
 Ton micro chez les tortues donne l'aboiement des raptors. Et leur sifflement ? Une oie.
 Et le rugissement du Ti-rex ? Un lion ? Non : un bébé éléphant.
