@@ -250,39 +250,176 @@ const ClapNumber: React.FC<{sec: number; takes: {at: number; n: number}[]}> = ({
   );
 };
 
-const ACTOR5 = {x: 56, feet: 198};
-const FLOOR5 = 196;
+const ACTOR5 = {x: 44, feet: 198};
+const FLOOR5 = 198;
+const GRAV = 1100; // px de grille / s²
 
-/** Une prise ratée, `p` = 0..1 depuis le clap : tout tombe du haut, le bras de l'acteur arrive trop tard, tout s'écrase. */
-const crash = (ctx: Ctx, e: Env, p: number, seed: number) => {
-  // le plateau : il tombe à côté de la main, rebondit et finit de travers par terre
-  const fallT = clamp(p / 0.5);
-  const tx = 118 + seed * 4;
-  const ty = Math.round(70 + fallT * fallT * (FLOOR5 - 70) - Math.sin(clamp((p - 0.5) / 0.25) * Math.PI) * 6);
-  // la main suit le plateau avec retard et le manque
-  const g = easeOut(clamp(p / 0.4));
-  const hx = Math.round(ACTOR5.x + 16 + g * 14);
-  const hy = Math.round(ACTOR5.feet - 16 + g * 4);
-  studentReach(ctx, e, ACTOR5.x, ACTOR5.feet, hx, hy);
-  big(ctx, tx, ty, (c) => tray(c, 0, 0, 30, p < 0.5 ? 0.25 : 0.06));
-  const items: {dx: number; delay: number; rest: number; draw: Draw}[] = [
-    {dx: -22, delay: 0.05, rest: FLOOR5 - 10, draw: (c) => apple(c, 0, 0)},
-    {dx: 6, delay: 0.12, rest: FLOOR5 - 8, draw: (c) => sandwich(c, 0, 0)},
-    {dx: 28, delay: 0.0, rest: FLOOR5 - 14, draw: (c) => milk(c, 0, 0)},
-    {dx: 48, delay: 0.18, rest: FLOOR5 - 6, draw: (c) => jello(c, 0, 0)},
-  ];
-  items.forEach((it, k) => {
-    const q = clamp((p - it.delay) / 0.55);
-    const land = clamp(q / 0.7);
-    const bounce = q > 0.7 ? Math.sin(((q - 0.7) / 0.3) * Math.PI) * (8 - k) : 0;
-    const y = Math.round(50 - k * 6 + land * land * (it.rest - 50 + k * 6) - bounce);
-    const x = Math.round(tx + it.dx * (0.4 + 0.6 * q) + (seed - 1) * 3);
-    big(ctx, x, y, it.draw);
-  });
-  if (p > 0.5 && p < 0.7) for (const d of [-1, 1]) rect(ctx, 'snow', tx + d * 36, FLOOR5 - 4, 3, 1); // éclat au sol
+/** La main (et donc le plateau collé dessus) à l'instant t : il se démène pour tout rattraper. */
+const handAt = (t: number, seed: number) => {
+  const w = 7 + seed * 1.5;
+  const amp = 9 * clamp(t / 0.12) * (1 - clamp((t - 0.7) / 0.25));
+  return {
+    x: Math.round(ACTOR5.x + 30 + Math.sin(t * w + seed) * amp),
+    y: Math.round(ACTOR5.feet - 18 - Math.abs(Math.sin(t * w * 0.5)) * 3),
+    slope: Math.cos(t * w + seed) * 0.22 * (amp / 9),
+  };
+};
+/** Centre du plateau (zoom 2, 22 px de large = 44 px de grille), posé sur la main. */
+const trayAt = (t: number, seed: number) => {
+  const h = handAt(t, seed);
+  return {x: h.x + 4, y: h.y - 5, slope: h.slope}; // posé à plat sur la paume
+};
+const TRAY_HW = 22;
+/** Haut du plateau à l'abscisse x. */
+const trayTop = (tr: {x: number; y: number; slope: number}, x: number) => tr.y - 2 + (x - tr.x) * tr.slope;
+
+type Fate = 'miss' | 'bounce' | 'catch' | 'head';
+/** Aliments : dessin, demi-largeur et hauteur sous le centre (px de grille, zoom 2). */
+const FOODS: {draw: Draw; hw: number; bot: number; color: 'snow' | 'jello' | 'sep3' | 'roofRed'}[] = [
+  {draw: (c) => apple(c, 0, 0), hw: 10, bot: 12, color: 'roofRed'},
+  {draw: (c) => sandwich(c, 0, 0), hw: 16, bot: 10, color: 'sep3'},
+  {draw: (c) => milk(c, 0, 0), hw: 8, bot: 14, color: 'snow'},
+  {draw: (c) => jello(c, 0, 0), hw: 14, bot: 8, color: 'jello'},
+];
+/** Ce qui arrive à chaque aliment selon la prise (1, 50, 100) : de mieux en mieux, toujours raté. */
+const FATES: Fate[][] = [
+  ['bounce', 'miss', 'bounce', 'miss'],
+  ['catch', 'bounce', 'miss', 'bounce'],
+  ['catch', 'catch', 'catch', 'head'],
+];
+const SPAWN = {dx: [-8, 20, 4, 12], dt: [0, 0.07, 0.14, 0.21]};
+
+type ItemState = {x: number; y: number; vis: boolean; stuck: 'tray' | 'head' | null; floorAt: number | null; floorX: number; squash: number};
+
+/** Simulation déterministe (pas de 1/60 s depuis le clap) d'un aliment jusqu'à l'instant t. */
+const simulate = (k: number, t: number, seed: number): ItemState => {
+  const fate = FATES[seed][k];
+  const f = FOODS[k];
+  const t0 = SPAWN.dt[k];
+  if (t < t0) return {x: 0, y: 0, vis: false, stuck: null, floorAt: null, floorX: 0, squash: 1};
+  const head = {x: ACTOR5.x, y: ACTOR5.feet - 43};
+  const tr0 = trayAt(t0 + 0.3, seed);
+  let x = fate === 'head' ? head.x : fate === 'miss' ? tr0.x + TRAY_HW + f.hw + 2 + (k === 3 ? 34 : 0) : tr0.x + SPAWN.dx[k] * 0.6;
+  let y = 72;
+  let vx = fate === 'miss' ? 14 : 0;
+  let vy = 150;
+  let stuck: ItemState['stuck'] = null;
+  let rel = {x: 0, y: 0};
+  let floorAt: number | null = null;
+  let floorX = 0;
+  let lastHit = -1;
+  let bounced = false;
+  const dt = 1 / 60;
+  for (let s = t0; s < t; s += dt) {
+    if (stuck === 'tray') {
+      const tr = trayAt(s, seed);
+      x = tr.x + rel.x;
+      y = trayTop(tr, x) - f.bot;
+      continue;
+    }
+    if (stuck === 'head') break;
+    vy += GRAV * dt;
+    x += vx * dt;
+    y += vy * dt;
+    const tr = trayAt(s, seed);
+    const top = trayTop(tr, x);
+    const over = Math.abs(x - tr.x) < TRAY_HW + f.hw * 0.5;
+    if (fate === 'head' && y + f.bot >= head.y) {
+      y = head.y - f.bot;
+      stuck = 'head';
+      lastHit = s;
+    } else if (over && vy > 0 && y + f.bot >= top && y + f.bot - vy * dt <= top + 2) {
+      if (fate === 'catch') {
+        stuck = 'tray';
+        rel = {x: x - tr.x, y: 0};
+        lastHit = s;
+      } else if (fate === 'bounce' && !bounced) {
+        bounced = true;
+        y = top - f.bot;
+        vy = -Math.min(vy * 0.4, 130);
+        vx = [-25, 40, 40, 110][k]; // la pomme retombe à ses pieds, le reste part vers l'avant
+        lastHit = s;
+      }
+    }
+    if (y + f.bot >= FLOOR5) {
+      y = FLOOR5 - f.bot;
+      if (floorAt === null) {
+        floorAt = s;
+        floorX = x;
+      }
+      lastHit = s;
+      if (vy > 90) {
+        vy = -Math.min(vy * (k === 0 ? 0.4 : 0.22), 110);
+        vx *= 0.6;
+      } else {
+        vy = 0;
+        vx = k === 0 ? vx * 0.96 : 0; // la pomme roule
+      }
+    }
+  }
+  const sinceHit = t - lastHit;
+  const squash = lastHit >= 0 && sinceHit < 0.08 ? 0.7 : 1;
+  return {x, y, vis: true, stuck, floorAt, floorX, squash};
 };
 
-/** Beat 05 : trois prises ratées enchaînées ; le clap claque, le plateau s'écrase. */
+/** Éclaboussure au sol : gouttes balistiques puis flaque, `a` = âge en secondes. */
+const splash = (ctx: Ctx, k: number, x: number, a: number) => {
+  const col = FOODS[k].color;
+  if (k === 2) ellipse(ctx, 'snow', Math.round(x + 6), FLOOR5 - 1, Math.round(4 + 10 * clamp(a / 0.4)), 1); // flaque de lait
+  if (k === 3) {
+    ellipse(ctx, 'jelloShade', Math.round(x), FLOOR5 - 1, 12, 2);
+    ellipse(ctx, 'jello', Math.round(x - 1), FLOOR5 - 2, 9, 1);
+  }
+  if (a > 0.45) return;
+  const n = k === 0 ? 3 : 7;
+  for (let i = 0; i < n; i++) {
+    const vx = ((i * 37) % 13 - 6) * 12;
+    const vy = -(70 + ((i * 53) % 7) * 14) * (k === 0 ? 0.5 : 1);
+    const px0 = Math.round(x + vx * a);
+    const py0 = Math.round(FLOOR5 - 3 + vy * a + 0.5 * GRAV * a * a);
+    if (py0 < FLOOR5) rect(ctx, k === 0 ? 'bw3' : col, px0, py0, 2, 2);
+  }
+};
+
+/** Bol de gelée retourné par terre. */
+const bowlDown = (ctx: Ctx, x: number) =>
+  big(ctx, x, FLOOR5 - 4, (c) => {
+    rect(c, 'snow2', -4, -2, 8, 1);
+    rect(c, 'snow', -6, -1, 12, 2);
+    rect(c, 'snow2', -7, 1, 14, 1);
+  });
+
+/** Une prise ratée, `t` = secondes depuis le clap : le plateau (collé) reste dans sa main, la nourriture lui échappe. */
+const crash = (ctx: Ctx, e: Env, t: number, seed: number) => {
+  const states = FOODS.map((_, k) => simulate(k, t, seed));
+  // tremblement de l'image au premier contact de chaque aliment avec le sol
+  const shake = states.some((st) => st.floorAt !== null && t - st.floorAt < 0.1) ? (e.f % 2 ? 1 : -1) : 0;
+  ctx.save();
+  ctx.translate(0, shake);
+  // traces au sol (sous le reste)
+  states.forEach((st, k) => {
+    if (st.floorAt !== null) splash(ctx, k, st.floorX, t - st.floorAt);
+  });
+  const h = handAt(t, seed);
+  studentReach(ctx, e, ACTOR5.x, ACTOR5.feet, h.x, h.y);
+  const tr = trayAt(t, seed);
+  big(ctx, tr.x, tr.y, (c) => tray(c, 0, 0, 22, tr.slope));
+  states.forEach((st, k) => {
+    if (!st.vis) return;
+    if (k === 3 && st.floorAt !== null) return bowlDown(ctx, Math.round(st.x));
+    big(ctx, st.x, st.y, FOODS[k].draw);
+    if (st.squash < 1) for (const d of [-1, 1]) rect(ctx, 'snow', Math.round(st.x + d * (FOODS[k].hw + 3)), Math.round(st.y + FOODS[k].bot - 3), 2, 1); // choc
+  });
+  // goutte de sueur dès le premier raté
+  if (states.some((st) => st.floorAt !== null || st.stuck === 'head')) {
+    const sy = ACTOR5.feet - 44 + Math.round(clamp((e.f % 20) / 20) * 3);
+    rect(ctx, 'sky1', ACTOR5.x + 14, sy, 2, 3);
+    px(ctx, 'snow', ACTOR5.x + 14, sy);
+  }
+  ctx.restore();
+};
+
+/** Beat 05 : trois prises ratées enchaînées ; le clap claque, la nourriture s'écrase autour du plateau collé. */
 export const failsScene = (o: {takes: {at: number; n: number}[]; dur: number}): Scene => ({
   id: 'tray:fails',
   draw: (ctx, e) => {
@@ -290,13 +427,20 @@ export const failsScene = (o: {takes: {at: number; n: number}[]; dur: number}): 
     const cur = [...o.takes].reverse().find((k) => e.sec >= k.at) ?? o.takes[0];
     const lt = Math.max(0, e.sec - cur.at);
     clap(ctx, CLAP.x, CLAP.y, lt < 0.25 ? 1 - lt / 0.25 : 0);
-    crash(ctx, e, clamp((lt - 0.25) / o.dur), o.takes.indexOf(cur));
+    crash(ctx, e, Math.min(Math.max(0, lt - 0.25), o.dur), o.takes.indexOf(cur));
     vignette(ctx, 0.2);
   },
   overlay: ({sec}) => <ClapNumber sec={sec} takes={o.takes} />,
   cuts: () => o.takes.slice(1).map((k) => k.at),
   spans: () => o.takes.map((k) => ({what: `take-${k.n}`, start: k.at, end: k.at + 0.25 + o.dur})),
-  sfx: () => o.takes.map((k) => ({at: k.at + 0.25, name: 'select' as const})),
+  sfx: () =>
+    o.takes.flatMap((k, i) => [
+      {at: k.at + 0.25, name: 'select' as const},
+      ...FOODS.flatMap((_, f) => {
+        const st = simulate(f, o.dur, i);
+        return st.floorAt !== null ? [{at: k.at + 0.25 + st.floorAt, name: 'pop' as const}] : [];
+      }),
+    ]),
 });
 
 /* ---------------- S5 : la prise 156 ---------------- */

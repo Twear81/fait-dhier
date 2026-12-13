@@ -73,7 +73,7 @@ export default defineEpisode({
       {
         ...spec('05'),
         words: show(show(show(spec('05').words, ['un'], '1'), ['cinquante'], '50'), ['cent'], '100'),
-        scene: failsScene({takes: takes.map((a, i) => ({at: a, n: [1, 50, 100][i]})), dur: 0.8}),
+        scene: failsScene({takes: takes.map((a, i) => ({at: a, n: [1, 50, 100][i]})), dur: 0.9}),
         hl: ['raté'],
         ui: [
           {type: 'checkpoint', at: takes[1], dur: CHECKPOINT_DUR, label: 'PRISE 50'},
