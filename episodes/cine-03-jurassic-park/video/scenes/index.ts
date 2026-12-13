@@ -150,15 +150,48 @@ export const loopScene = (o: {copy: Span; cards: number[]; fall: number}): Scene
   spans: () => [{what: 'copies', ...o.copy}, ...o.cards.map((a, i) => ({what: `card${i}`, start: a, end: a + o.fall}))],
 });
 
-/** Statuette dorée générique (pas la forme officielle) 8 × 20. */
-const statue = (ctx: Ctx, x: number, y: number) => {
-  rect(ctx, 'stage3', x - 4, y - 4, 9, 4); // socle
-  rect(ctx, 'oilskinShade', x - 1, y - 16, 3, 12);
-  rect(ctx, 'oilskin', x - 1, y - 16, 2, 12);
-  ellipse(ctx, 'oilskin', x, y - 18, 2, 2);
+/** Statuette dorée générique (pas la forme officielle) : personnage bras croisés sur un socle à bobine, 11 × 23, (x, y) = haut. */
+const STATUE = [
+  '...hgs...',
+  '..hggss..',
+  '...ggs...',
+  '....g....',
+  '.hggggss.',
+  'hgggggsss',
+  'hgHHHHsss',
+  'hgggggsss',
+  '.hggDgss.',
+  '.hggDgs..',
+  '..hgDs...',
+  '..hgDs...',
+  '..hgDs...',
+  '..hgDs...',
+  '..hggs...',
+  '..hgss...',
+  '..hgss...',
+  '.hgggss..',
+  '.kkkkkkk.',
+  'kdkdkdkdk',
+  'kkkkkkkkk',
+  '.kkkkkkk.',
+  '.kHHHHHk.',
+  '.kkkkkkk.',
+  'kkkkkkkkk',
+];
+/** Statuette dorée (figure générique bras croisés sur une épée, socle noir à bobine et plaque), 9 × 25. */
+const statue = (ctx: Ctx, x: number, y: number) =>
+  drawSprite(ctx, STATUE, {h: 'accentLight', g: 'oilskin', s: 'oilskinShade', H: 'sun', D: 'accentShade', k: 'ink', d: 'metal2'}, x, y, {outline: 'r3'});
+
+/** Étoile scintillante en croix (4 branches), taille `n`. */
+const sparkle = (ctx: Ctx, x: number, y: number, n: number) => {
+  rect(ctx, 'spot1', x - n, y, 2 * n + 1, 1);
+  rect(ctx, 'spot1', x, y - n, 1, 2 * n + 1);
 };
 
-/** Beat 08 : retour au studio ; deux statuettes tombent sur la console à côté d'Uto, dont l'écharpe brille. */
+/**
+ * Beat 08 : retour au studio ; un projecteur s'allume au-dessus de la console et deux statuettes dorées y tombent
+ * l'une après l'autre (zoom 2), avec des éclats ; l'écharpe d'Uto brille.
+ */
 export const oscarsScene = (o: {lands: number[]; fall: number}): Scene => ({
   id: 'jp:oscars',
   draw: (ctx, e) => {
@@ -169,15 +202,26 @@ export const oscarsScene = (o: {lands: number[]; fall: number}): Scene => ({
         rect(c, 'jungle2', s.x, s.y + s.h - 10, s.w, 10);
         raptor(c, s.x + 30, s.y + 14, false);
       },
-      cast: (c) => uto(c, {...e, glow: e.sec >= o.lands[1]}, 48, DESK_Y - 4),
+      cast: (c) => {
+        uto(c, {...e, glow: e.sec >= o.lands[1]}, 40, DESK_Y - 4);
+        for (let i = 0; i < 70; i++) aRect(c, 'spot1', 0.05, 118 - Math.round(i * 0.5), 94 + i, 30 + i, 1); // cône du projecteur
+      },
     });
     o.lands.forEach((at, i) => {
       const p = prog(e.sec, at - o.fall, o.fall);
       if (p <= 0) return;
-      const x = 100 + i * 30;
-      const y = Math.round(40 + (DESK_Y - 12 - 40) * p * p);
+      const x = 98 + i * 34;
+      const y = Math.round(-50 + (DESK_Y - 12 - 50 + 50) * p * p);
+      if (p >= 1) for (let r = 0; r < 3; r++) aRect(ctx, 'accentLight', 0.08, x - 4 - r * 3, y - 2 - r * 3, 26 + r * 6, 54 + r * 3); // halo
       big(ctx, x, y, 2, (c) => statue(c, 0, 0));
-      if (p >= 1 && e.sec - at < 0.3) for (const d of [-12, 12]) rect(ctx, 'spot1', x + d, y - 40, 1, 4); // éclat
+      if (p >= 1) {
+        const g = Math.round(((e.sec - at) * 40) % 60); // reflet qui descend le long de la figure
+        if (g < 34) rect(ctx, 'cream', x + 4, y + g, 2, 2);
+      }
+      if (p >= 1 && e.sec - at < 0.3) {
+        sparkle(ctx, x - 4, y + 6, 3);
+        sparkle(ctx, x + 22, y + 2, 2);
+      }
     });
     vignette(ctx, 0.2);
   },
@@ -243,7 +287,7 @@ export const calfScene = (o: {revealAt: number; trumpetAt: number}): Scene => ({
     if (e.sec < o.revealAt) {
       drawJungle(ctx, e.f, 200);
       rect(ctx, 'jungle1', 0, 200, W, 120);
-      trex(ctx, 36, 116, 10 + Math.round(2 * Math.sin(e.f / 3)), 0);
+      big(ctx, 20, 100, 2, (c) => trex(c, 0, 0, {drop: 9 + Math.round(Math.sin(e.f / 3)), neck: 40}));
       vignette(ctx, 0.3);
       return;
     }
@@ -272,19 +316,17 @@ export const dogScene = (o: {lightAt: number}): Scene => ({
     rect(ctx, 'wood3', 0, 200, W, 120); // plancher (fixe)
     rect(ctx, 'wood2', 0, 200, W, 2);
     const shake = Math.sin(e.f / 2.5);
-    // l'ombre du T-rex sur le mur : elle tourne autour de son cou au rythme du chien
-    ctx.save();
-    ctx.translate(120, 150);
-    ctx.rotate(shake * 0.08);
-    ctx.translate(-120, -150);
-    trex(ctx, 18, 100, 4, 0);
-    for (let i = 0; i < 26; i++) rect(ctx, 'ink', 4 + i, 112 + Math.round(Math.sin(i / 3 + shake * 2) * 3 * shake), 2, 3); // la proie
-    ctx.restore();
+    // l'ombre du T-rex sur le mur : la tête secoue la proie au rythme du chien (décalage vertical, pixels entiers)
+    const dy = Math.round(shake * 2);
+    big(ctx, 6, 60 + dy * 2, 2, (c) => {
+      trex(c, 0, 0, {drop: 3, shadow: true, neck: 60});
+      for (let i = 0; i < 18; i++) rect(c, 'ink', i - 14, 20 + Math.round(i * 0.3 + Math.sin(i / 2.5) * 2 * shake), 1, 3); // la proie
+    });
     const lit = e.sec >= o.lightAt;
     if (lit) {
       for (let i = 0; i < 46; i++) aRect(ctx, 'spot1', 0.06, 80 - i, 154 + i, 2 * i + 40, 1); // cône de la lampe
     }
-    if (lit) big(ctx, 56, 158, 3, (c) => dog(c, 0, 0, shake)); // le chien reste dans le noir jusqu'à « chien »
+    if (lit) big(ctx, 40, 152, 3, (c) => dog(c, 0, 0, shake)); // le chien reste dans le noir jusqu'à « chien »
     vignette(ctx, 0.25);
   },
   spans: () => [{what: 'light', start: o.lightAt, end: o.lightAt + 0.1}],
@@ -303,10 +345,10 @@ export const realScene = (o: {open: Span; close: Span; swell: Span}): Scene => (
     const jit = swell > 0 && e.f % 4 < 2 ? 1 : 0;
     drawJungle(ctx, e.f, 200);
     rect(ctx, 'jungle1', 0, 200, W, 120);
-    const drop = Math.round(16 * easeOut(prog(e.sec, o.open.start, o.open.end - o.open.start)) * (1 - easeOut(prog(e.sec, o.close.start, o.close.end - o.close.start))));
-    trex(ctx, 30 + jit, 118, drop, swell);
-    if (drop > 8) for (let i = 0; i < 3; i++) rect(ctx, 'bw3', 14 - i * 5, 128 + (i % 2), 2, 1); // « … » : rien ne sort
-    if (swell > 0) rumble(ctx, 76, 140, (e.f % 40) / 40, swell);
+    const drop = Math.round(12 * easeOut(prog(e.sec, o.open.start, o.open.end - o.open.start)) * (1 - easeOut(prog(e.sec, o.close.start, o.close.end - o.close.start))));
+    big(ctx, 14 + jit * 2, 96, 2, (c) => trex(c, 0, 0, {drop, throat: swell, neck: 50}));
+    if (drop > 8) for (let i = 0; i < 3; i++) rect(ctx, 'bw2', 8 - i * 3, 142, 2, 2); // « … » : rien ne sort
+    if (swell > 0) rumble(ctx, 90, 164, (e.f % 40) / 40, swell);
     vignette(ctx, 0.3);
   },
   spans: () => [

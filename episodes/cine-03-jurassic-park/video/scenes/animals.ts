@@ -1,4 +1,5 @@
-import {aRect, Ctx, drawSprite, ellipse, Legend, px, rect} from '../../../../engine/core/pixel/draw';
+import type {PalKey} from '../../../../engine/core/palette';
+import {aRect, Ctx, drawSprite, ellipse, Legend, rect} from '../../../../engine/core/pixel/draw';
 
 /*
  * Les animaux qu'on enregistre (en couleur, ce sont les héros) et les dinosaures (en ombre chinoise).
@@ -85,59 +86,143 @@ const calfRows = (up: boolean) =>
 const CALF: Legend = {k: 'r4', K: 'r5', e: 'ink', m: 'skin3', s: 'snow2'};
 export const calf = (ctx: Ctx, x: number, y: number, up: boolean) => drawSprite(ctx, calfRows(up), CALF, x, y, {outline: 'r3'});
 
-/** Petit chien (jack russell) de profil vers la droite, une corde dans la gueule ; `shake` -1..1 incline la tête. 22 × 14. */
-export const dog = (ctx: Ctx, x: number, y: number, shake: number) => {
-  const d = Math.round(shake);
-  const rows = grid(22, 14, [
-    [2, 13, 'bb'],
-    [3, 12, 'bwwwb'],
-    [4, 12, 'wwewww'],
-    [5, 12, 'wwwwwwn'],
-    [6, 2, 'w'],
-    [6, 11, 'wwwww'],
-    [7, 3, 'wwwwwwwwwww'],
-    [8, 3, 'wwbbbwwwwww'],
-    [9, 3, 'wwbbbwwwww'],
-    [10, 3, 'wwwwwwwwww'],
-    [11, 3, 'w.w....w.w'],
-    [12, 3, 'w.w....w.w'],
-  ]);
-  ctx.save();
-  ctx.translate(x + 15, y + 7);
-  ctx.rotate(d * 0.12);
-  ctx.translate(-(x + 15), -(y + 7));
-  // la corde, tenue dans la gueule, qui fouette
-  for (let i = 0; i < 10; i++) rect(ctx, 'ply1', x + 19 + i, y + 6 + Math.round(Math.sin(i / 2 + d) * 2 * d), 1, 2);
-  ctx.restore();
-  drawSprite(ctx, rows, {w: 'snow', b: 'wood2', e: 'ink', n: 'ink'}, x, y, {outline: 'r3'});
+const DOG = [
+  '................................',
+  '..k.....................BBB.....',
+  '..Wk...................BBBBB....',
+  '..Wk..................dBBBBBB...',
+  '..WW..................dBBBeBWW..',
+  '...WBBB...............BBBBBWWWN.',
+  '...WBBBBWWWWWWWWWWWWWWWBBBWWWWW.',
+  '...WWBBWWWWWWWWWWWWWWWWWBWWWwm..',
+  '...WWWWWWWWWWWWWWWWWWWWWWWww....',
+  '....WWWWWWWWWWWWWWWWWWWWWww.....',
+  '....wWWWwwwwwwwwwwwwwWWWw.......',
+  '....wWW..............WW.WW......',
+  '...wWW...............WW..WW.....',
+  '...WW................WW...WW....',
+  '..WW.................WW....WW...',
+  '.kWW................kWW.....kWW.',
+];
+/**
+ * Jack russell de profil vers la droite, arc-bouté en arrière (tire sur la corde), 32 × 16.
+ * Blanc, tête brune à liseré blanc, tache brune à la base de la queue dressée. `dy` -1..1 : la corde fouette.
+ */
+export const dog = (ctx: Ctx, x: number, y: number, dy: number) => {
+  drawSprite(ctx, DOG, {W: 'snow', w: 'snow2', B: 'wood1', d: 'wood3', e: 'ink', N: 'ink', m: 'skin4', k: 'r3'}, x, y, {outline: 'r3'});
+  // la corde serrée dans la gueule, puis qui fouette vers la droite
+  const my = y + 7;
+  rect(ctx, 'ply2', x + 26, my, 3, 2); // le bout qui dépasse derrière les crocs
+  for (let i = 0; i < 16; i++) {
+    const yy = my + Math.round(i * 0.3 + Math.sin(i / 2.2) * 2 * dy);
+    rect(ctx, 'ply2', x + 29 + i, yy, 1, 2);
+    if (i % 3 !== 0) rect(ctx, 'ply1', x + 29 + i, yy, 1, 1);
+  }
+  rect(ctx, 'snow2', x + 28, my - 1, 1, 1); // un croc sur la corde
 };
 
 /** Petit cœur pixel 5 × 4. */
 export const heart = (ctx: Ctx, x: number, y: number) =>
   drawSprite(ctx, ['rr.rr', 'rrrrr', '.rrr.', '..r..'], {r: 'roofRed'}, x, y, {outline: null});
 
+/** Bord supérieur de la tête (museau, bosse du naseau, front, arcade, crâne), x de 0 (museau) à 58. */
+const topEdge = (x: number) => {
+  if (x < 2) return 7;
+  if (x < 8) return 5 - (x >= 3 && x <= 6 ? 1 : 0); // bosse du naseau
+  if (x < 24) return Math.round(5 - ((x - 8) * 5) / 16);
+  if (x < 31) return x >= 25 && x <= 29 ? -3 + Math.abs(x - 27) : 0; // corne de l'arcade
+  return Math.round(1 + 14 * (1 - Math.sqrt(Math.max(0, 1 - ((x - 31) / 17) ** 2))));
+};
+/** Bord inférieur de la mâchoire du haut et de la joue. */
+const upperBottom = (x: number) => (x < 2 ? 15 : x < 4 ? 17 : x <= 32 ? 18 : x <= 44 ? 28 : 28 - (x - 44) * 3);
+
+export type TrexOpts = {
+  /** ouverture de la mâchoire au bout du museau (px) */
+  drop: number;
+  /** 0..1 : la gorge qui gonfle (grondement bouche fermée) */
+  throat?: number;
+  /** ombre portée : tout d'une couleur, sans détail */
+  shadow?: boolean;
+  /** longueur du cou sous la tête */
+  neck?: number;
+};
+
 /**
- * Tête de T-rex en ombre chinoise, de profil vers la gauche, au zoom 1 de la grille (≈ 80 × 50) ; (x, y) = bout du museau.
- * `drop` = ouverture de la mâchoire (px), `throat` 0..1 = la gorge qui gonfle (grondement bouche fermée), œil jaune.
+ * Tête de T-rex de profil vers la gauche, ≈ 60 × 30 (+ le cou), à dessiner au zoom 2 ; (x, y) = haut du museau.
+ * De nuit : peau sombre modelée (liseré de lune sur le dessus, ventre plus sombre), arcade saillante, œil jaune fendu,
+ * rangée de dents irrégulières ; la mâchoire du bas pivote sur la charnière (cisaillement vertical, pixels entiers).
  */
-export const trex = (ctx: Ctx, x: number, y: number, drop: number, throat: number) => {
-  const shape = (k: 'ink' | 'nightC', o: number) => {
-    ellipse(ctx, k, x + 50 - o, y + 2 - o, 32, 16); // crâne
-    rect(ctx, k, x - o, y - 6 - o, 56, 14); // museau
-    ellipse(ctx, k, x + 34 - o, y - 12 - o, 10, 5); // arcade
-    rect(ctx, k, x + 2 - o, y + 8 + drop - o, 50, 8); // mâchoire
-    rect(ctx, k, x + 56 - o, y + 8 - o, 40, 60); // cou
-    if (throat > 0) ellipse(ctx, k, x + 46 - o, y + 18 + drop, Math.round(8 + 10 * throat), Math.round(4 + 8 * throat)); // gorge
-  };
-  shape('nightC', 1); // liseré de lune (décalé en haut à gauche)
-  shape('ink', 0);
-  if (drop > 1) {
-    rect(ctx, 'stage2', x + 6, y + 8, 46, drop); // intérieur de la gueule
-    for (let t = 8; t < 50; t += 5) rect(ctx, 'bw2', x + t, y + 8, 2, 2); // dents du haut
-    for (let t = 10; t < 50; t += 5) rect(ctx, 'bw2', x + t, y + 6 + drop, 2, 2); // dents du bas
-  } else for (let t = 8; t < 50; t += 5) px(ctx, 'bw2', x + t, y + 8);
-  rect(ctx, 'spot2', x + 32, y - 8, 3, 2); // œil
-  px(ctx, 'ink', x + 33, y - 8);
+export const trex = (ctx: Ctx, x: number, y: number, o: TrexOpts) => {
+  const sh = !!o.shadow;
+  const fill = (k: PalKey, cx: number, top: number, h: number) => h > 0 && rect(ctx, sh ? 'ink' : k, x + cx, y + top, 1, h);
+  const neck = o.neck ?? 60;
+  // le cou, épais, qui descend derrière la mâchoire
+  for (let yy = 16; yy < 16 + neck; yy++) {
+    const k = yy - 16;
+    const l = Math.round(32 + k * 0.25 - Math.min(k, 14) * 0.2);
+    const r = Math.round(49 + k * 0.35);
+    rect(ctx, sh ? 'ink' : 'r2', x + l, y + yy, r - l, 1);
+    if (!sh) {
+      rect(ctx, 'r1', x + r - 6, y + yy, 5, 1);
+      rect(ctx, 'nightC', x + r - 1, y + yy, 1, 1); // liseré de lune sur la nuque
+      if (k % 6 === 3) rect(ctx, 'r3', x + l + 2, y + yy, Math.round((r - l) * 0.5), 1); // plis de la gorge
+    }
+  }
+  // gorge qui gonfle
+  const t = o.throat ?? 0;
+  if (t > 0) {
+    ellipse(ctx, sh ? 'ink' : 'r1', x + 34, y + 34 + Math.round(o.drop / 3), Math.round(5 + 8 * t), Math.round(3 + 7 * t));
+    if (!sh) ellipse(ctx, 'r4', x + 32, y + 32 + Math.round(o.drop / 3), Math.round(2 + 3 * t), Math.round(1 + 3 * t));
+  }
+  // mâchoire du bas, cisaillée autour de la charnière (x = 40)
+  const shear = (cx: number) => Math.round((o.drop * Math.max(0, 40 - cx)) / 38);
+  if (o.drop > 1 && !sh) {
+    for (let cx = 2; cx <= 38; cx++) {
+      const d = shear(cx);
+      rect(ctx, 'velvetDark', x + cx, y + 18, 1, d + 2); // l'intérieur de la gueule
+      if (cx > 7 && cx < 34) rect(ctx, 'velvetRed', x + cx, y + 18 + d - 1, 1, 2); // la langue
+    }
+  }
+  for (let cx = 2; cx <= 42; cx++) {
+    const d = shear(cx);
+    const bot = Math.round(24 + ((cx - 2) * 7) / 40);
+    fill('r1', cx, 19 + d, bot - 19);
+    fill('r2', cx, 19 + d + Math.round((bot - 19) * 0.6), Math.round((bot - 19) * 0.4) + 1);
+    if (!sh) {
+      rect(ctx, 'r4', x + cx, y + 19 + d, 1, 1); // lèvre du bas
+      if (o.drop > 1 && cx % 4 === 1 && cx < 34) rect(ctx, 'snow2', x + cx, y + 17 + d, 1, 2); // dents du bas
+    }
+  }
+  // tête : modelé (liseré de lune, lumière, ton moyen, ombre)
+  for (let cx = 0; cx <= 48; cx++) {
+    const top = topEdge(cx);
+    const bot = upperBottom(cx);
+    const mid = Math.round(top + (bot - top) * 0.5);
+    fill('r1', cx, top, bot - top);
+    fill('r2', cx, mid, bot - mid);
+    if (!sh) {
+      rect(ctx, 'nightC', x + cx, y + top, 1, 1);
+      rect(ctx, 'r4', x + cx, y + top + 1, 1, cx > 1 && cx < 24 ? 2 : 1);
+    }
+  }
+  if (sh) return;
+  // lèvre du haut et dents irrégulières
+  rect(ctx, 'r3', x + 1, y + 17, 32, 1);
+  for (const [cx, h] of [[3, 2], [6, 3], [9, 2], [12, 3], [15, 4], [19, 3], [22, 2], [26, 3], [29, 2]] as const)
+    rect(ctx, 'snow2', x + cx, y + 18, 1, h);
+  // naseau, écailles du museau, rides
+  rect(ctx, 'ink', x + 4, y + 6, 2, 2);
+  for (const [cx, cy] of [[9, 8], [13, 7], [17, 6], [11, 11], [16, 10], [21, 9]] as const) rect(ctx, 'r2', x + cx, y + cy, 2, 1);
+  // joue musclée et fenêtre du crâne derrière l'œil
+  ellipse(ctx, 'r1', x + 40, y + 19, 6, 6);
+  rect(ctx, 'r4', x + 37, y + 14, 5, 1);
+  rect(ctx, 'r3', x + 34, y + 10, 2, 6);
+  // corne de l'arcade, orbite profonde, œil jaune fendu
+  rect(ctx, 'r4', x + 25, y - 2, 4, 1);
+  rect(ctx, 'r3', x + 25, y + 3, 7, 1);
+  rect(ctx, 'ink', x + 27, y + 4, 4, 3);
+  rect(ctx, 'spot2', x + 27, y + 4, 3, 2);
+  rect(ctx, 'ink', x + 28, y + 4, 1, 2);
 };
 
 /** Ondes basses concentriques (le grondement), centrées en (x, y), phase `k` 0..1. */
