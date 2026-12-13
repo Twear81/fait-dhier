@@ -56,7 +56,7 @@ export default defineEpisode({
       // ACTE 3 : installation
       {
         ...spec('03'),
-        scene: aimScene({drop: {start: at('03', 'lâcher'), end: at('03', 'haut', 'end')}}),
+        scene: aimScene({drop: {start: at('03', 'lâcher'), end: at('03', 'doit')}}),
         hl: ['tobey', 'maguire', 'main'],
         ui: [{type: 'keyword', at: at('03', 'rattraper'), dur: until('03', at('03', 'rattraper')), text: "D'UNE MAIN"}],
       },

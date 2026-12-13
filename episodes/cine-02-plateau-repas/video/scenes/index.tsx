@@ -142,9 +142,17 @@ export const crewScene = (): Scene => ({
 
 const CW3 = 100; // passerelle du beat 03 (Uto au zoom 1)
 const FEET3 = 196;
-const TRAY3 = {x: 104, y: 180};
+const TRAY3 = {x: 134, y: 176};
 
-/** Beat 03 : coupe verticale ; Uto en haut lâche la nourriture, l'acteur en bas tend le plateau ; trajectoires en pointillés. */
+/** Où chaque aliment se pose sur le petit plateau du beat 03 (zoom 1) ; la gelée finit sur la brique, comme dans le film. */
+const SPOTS3: {dx: number; y: number; draw: Draw}[] = [
+  {dx: -12, y: TRAY3.y - 6, draw: (c) => apple(c, 0, 0)},
+  {dx: -2, y: TRAY3.y - 6, draw: (c) => sandwich(c, 0, 0)},
+  {dx: 10, y: TRAY3.y - 8, draw: (c) => milk(c, 0, 0)},
+  {dx: 10, y: TRAY3.y - 19, draw: (c) => jello(c, 0, 0)},
+];
+
+/** Beat 03 : coupe verticale ; Uto en haut lâche les aliments un par un, ils tombent sur le plateau tendu par l'acteur. */
 export const aimScene = (o: {drop: Span}): Scene => ({
   id: 'tray:aim',
   draw: (ctx, e) => {
@@ -153,24 +161,28 @@ export const aimScene = (o: {drop: Span}): Scene => ({
     catwalk(ctx, CW3);
     basket(ctx, 90, CW3);
     uto(ctx, e, 60, CW3, 1);
-    student(ctx, e, 104, FEET3);
+    student(ctx, e, 96, FEET3, false);
+    // bras tendu sous le plateau, sur le côté
+    for (let x = 106; x <= TRAY3.x; x++) {
+      const y = Math.round(FEET3 - 24 + (x - 106) * -0.2);
+      rect(ctx, 'r3', x, y - 1, 1, 5);
+      rect(ctx, x < 112 ? 'nightB' : 'skin1', x, y, 1, 3);
+    }
     big(ctx, TRAY3.x, TRAY3.y, (c) => tray(c, 0, 0, 18, 0));
-    rect(ctx, 'skin1', TRAY3.x + 8, TRAY3.y + 10, 6, 3); // main sous le plateau
-    // pointillés : de la main d'Uto jusqu'au plateau, tracés progressivement
-    const p = clamp((e.sec - o.drop.start) / (o.drop.end - o.drop.start));
-    const from = {x: 68, y: CW3 - 12};
-    [-10, -3, 4, 11].forEach((dx, k) => {
-      const n = 26;
-      for (let i = 0; i < n * p; i += 2) {
-        const t = i / n;
-        const x = Math.round(from.x + (TRAY3.x + dx - from.x) * t);
-        const y = Math.round(from.y + (TRAY3.y - 4 - from.y) * t * t + t * (1 - t) * -10);
-        px(ctx, k % 2 ? 'snow' : 'spot1', x, y);
-      }
+    const total = o.drop.end - o.drop.start;
+    const from = {x: 70, y: CW3 - 10}; // la main d'Uto
+    SPOTS3.forEach((sp, k) => {
+      const p = clamp((e.sec - o.drop.start - k * total * 0.2) / (total * 0.4));
+      if (p <= 0) return;
+      const q = p * p; // accélère en tombant
+      const x = Math.round(from.x + (TRAY3.x + sp.dx - from.x) * easeOut(p));
+      const y = Math.round(from.y + (sp.y - from.y) * q);
+      big(ctx, x, y, sp.draw, 1);
+      if (p < 1 && p > 0.15) for (let i = 1; i <= 2; i++) rect(ctx, 'snow', x - 3 + i * 2, y - 8 - i * 3, 1, 2); // traits de vitesse
     });
     vignette(ctx, 0.2);
   },
-  spans: () => [{what: 'trajectories', ...o.drop}],
+  spans: () => [{what: 'drops', ...o.drop}],
 });
 
 /* ---------------- S3 : l'actrice ---------------- */
@@ -216,25 +228,53 @@ const ClapNumber: React.FC<{sec: number; takes: {at: number; n: number}[]}> = ({
   );
 };
 
-/** Plateau qui tombe et nourriture qui rebondit, `p` = 0..1 depuis le lâcher (sol à y = 190). */
-const crash = (ctx: Ctx, p: number, seed: number) => {
-  const fall = easeOut(clamp(p / 0.45));
-  const ty = Math.round(128 + fall * 56);
-  big(ctx, 90 + seed * 4, ty, (c) => tray(c, 0, 0, 40, p < 0.45 ? -0.12 + p * 0.5 : 0.08));
-  const items: [number, Draw][] = [
-    [-50, (c) => apple(c, 0, 0)],
-    [-20, (c) => sandwich(c, 0, 0)],
-    [18, (c) => milk(c, 0, 0)],
-    [52, (c) => jello(c, 0, 0)],
+const ACTOR5 = {x: 44, feet: 198};
+const FLOOR5 = 196;
+
+/** Bras tendu de l'acteur (manche bleu nuit puis avant-bras nu), de l'épaule jusqu'à la main (x, y), doigts écartés. */
+const reachArm = (ctx: Ctx, x: number, y: number) => {
+  const sx = ACTOR5.x + 10;
+  const sy = ACTOR5.feet - 24;
+  const n = Math.max(1, Math.round(Math.hypot(x - sx, y - sy)));
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const ax = Math.round(sx + (x - sx) * t);
+    const ay = Math.round(sy + (y - sy) * t);
+    rect(ctx, 'r3', ax, ay - 1, 1, 5);
+    rect(ctx, t < 0.35 ? 'nightB' : 'skin1', ax, ay, 1, 3);
+  }
+  rect(ctx, 'skin2', x, y - 2, 4, 6); // paume
+  for (const fy of [-3, 0, 3]) rect(ctx, 'skin1', x + 4, y + fy, 3, 1); // doigts écartés
+};
+
+/** Une prise ratée, `p` = 0..1 depuis le clap : tout tombe du haut, le bras de l'acteur arrive trop tard, tout s'écrase. */
+const crash = (ctx: Ctx, e: Env, p: number, seed: number) => {
+  // le plateau : il tombe à côté de la main, rebondit et finit de travers par terre
+  const fallT = clamp(p / 0.5);
+  const tx = 112 + seed * 4;
+  const ty = Math.round(70 + fallT * fallT * (FLOOR5 - 70) - Math.sin(clamp((p - 0.5) / 0.25) * Math.PI) * 6);
+  // la main suit le plateau avec retard et le manque
+  const g = easeOut(clamp(p / 0.4));
+  const hx = Math.round(ACTOR5.x + 16 + g * (tx - ACTOR5.x - 40));
+  const hy = Math.round(ACTOR5.feet - 26 + g * 14);
+  student(ctx, e, ACTOR5.x, ACTOR5.feet, false);
+  reachArm(ctx, hx, hy);
+  big(ctx, tx, ty, (c) => tray(c, 0, 0, 30, p < 0.5 ? 0.25 : 0.06));
+  const items: {dx: number; delay: number; rest: number; draw: Draw}[] = [
+    {dx: -22, delay: 0.05, rest: FLOOR5 - 10, draw: (c) => apple(c, 0, 0)},
+    {dx: 6, delay: 0.12, rest: FLOOR5 - 8, draw: (c) => sandwich(c, 0, 0)},
+    {dx: 28, delay: 0.0, rest: FLOOR5 - 14, draw: (c) => milk(c, 0, 0)},
+    {dx: 48, delay: 0.18, rest: FLOOR5 - 6, draw: (c) => jello(c, 0, 0)},
   ];
-  items.forEach(([dx, draw], k) => {
-    const q = clamp((p - 0.08 * k) / 0.6);
-    const bounce = Math.abs(Math.sin(q * Math.PI * 2.2)) * (1 - q) * 14;
-    const floor = 62 + ((k * 7 + seed * 5) % 4) * 5;
-    const y = Math.round(112 + easeOut(clamp(q * 1.6)) * floor - bounce);
-    const x = Math.round(90 + dx + (dx > 0 ? 1 : -1) * q * 8 * (1 + seed * 0.3));
-    big(ctx, x, y, draw);
+  items.forEach((it, k) => {
+    const q = clamp((p - it.delay) / 0.55);
+    const land = clamp(q / 0.7);
+    const bounce = q > 0.7 ? Math.sin(((q - 0.7) / 0.3) * Math.PI) * (8 - k) : 0;
+    const y = Math.round(50 - k * 6 + land * land * (it.rest - 50 + k * 6) - bounce);
+    const x = Math.round(tx + it.dx * (0.4 + 0.6 * q) + (seed - 1) * 3);
+    big(ctx, x, y, it.draw);
   });
+  if (p > 0.5 && p < 0.7) for (const d of [-1, 1]) rect(ctx, 'snow', tx + d * 36, FLOOR5 - 4, 3, 1); // éclat au sol
 };
 
 /** Beat 05 : trois prises ratées enchaînées ; le clap claque, le plateau s'écrase. */
@@ -245,7 +285,7 @@ export const failsScene = (o: {takes: {at: number; n: number}[]; dur: number}): 
     const cur = [...o.takes].reverse().find((k) => e.sec >= k.at) ?? o.takes[0];
     const lt = Math.max(0, e.sec - cur.at);
     clap(ctx, CLAP.x, CLAP.y, lt < 0.25 ? 1 - lt / 0.25 : 0);
-    crash(ctx, clamp((lt - 0.25) / o.dur), o.takes.indexOf(cur));
+    crash(ctx, e, clamp((lt - 0.25) / o.dur), o.takes.indexOf(cur));
     vignette(ctx, 0.2);
   },
   overlay: ({sec}) => <ClapNumber sec={sec} takes={o.takes} />,
@@ -262,7 +302,7 @@ const SPOTS: {dx: number; dy: number; draw: Draw}[] = [
   {dx: -32, dy: -12, draw: (c) => apple(c, 0, 0)},
   {dx: -6, dy: -10, draw: (c) => sandwich(c, 0, 0)},
   {dx: 24, dy: -16, draw: (c) => milk(c, 0, 0)},
-  {dx: 24, dy: -40, draw: (c) => jello(c, 0, 0)},
+  {dx: 24, dy: -37, draw: (c) => jello(c, 0, 0)},
 ];
 
 /** Beats 06 et 08 : gros plan sur le plateau tenu ; chaque aliment retombe dessus à son heure (`lands`, null = déjà posé). */
