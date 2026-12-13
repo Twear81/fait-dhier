@@ -73,7 +73,7 @@ Règles : `.claude/skills/nouvel-episode/references/publication.md`. Couverture 
 
 ### YouTube Shorts
 - **Titre** : 156 prises pour rattraper un plateau : le secret de la scène culte de Spider-Man
-- **Description** : Tobey Maguire a vraiment rattrapé le plateau de Mary Jane, sans effet numérique… avec un petit coup de pouce.
+- **Description** : Tobey Maguire a vraiment rattrapé le plateau de Mary Jane, sans effet numérique, mais avec la main collée au plateau.
   Sources : commentaire audio du DVD de Spider-Man (John Dykstra, Kirsten Dunst), Snopes (2024), Screen Rant (2024), Slashfilm (2022).
   #spiderman #cinema #anecdote
 
