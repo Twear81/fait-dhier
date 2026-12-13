@@ -3,7 +3,7 @@
 > Script écrit en coulant le brief dans la trame : [docs/trame.md](../../docs/trame.md) (squelette §1, accroche §1 bis, placement §3, mode §4).
 > Relecture avant validation : trame §6.
 
-Monde : 🎬 Cinéma · Mode : « Coulisses » · Durée visée : ≈ 40 s (116 mots, 9 beats ; + ≈ 2 s si écran ASTUCE)
+Monde : 🎬 Cinéma · Mode : « Coulisses » · Durée visée : ≈ 40 s (118 mots, 9 beats)
 Accroche : « Le cri des vélociraptors de Jurassic Park ? Des tortues qui s'accouplent. » · texte à l'écran : `LES RAPTORS ?\nDES TORTUES`
 Avatar : **Uto**, bruiteur dans le rôle de Gary Rydstrom. Skin « Chasseur de sons » (casque audio, perche à bonnette poilue, gilet multipoche, enregistreur en bandoulière ; écharpe orange). Il n'apparaît qu'à partir du beat 02.
 Fil (checkpoints) : RAPTOR → T-REX → LE VRAI T-REX.
@@ -18,7 +18,7 @@ Fil (checkpoints) : RAPTOR → T-REX → LE VRAI T-REX.
 - **Correction 1 : le T-rex.** La source la plus solide (Rydstrom lui-même, NPR 2013) parle du **bébé éléphant**, qui n'a poussé ce cri **qu'une seule fois** : il est réutilisé pour chaque rugissement.
   Le tigre et l'alligator viennent de sources secondaires (No Film School ; anecdotes IMDb d'après le livre *The Making of Jurassic Park*). La voix les dit en second plan (« mêlé de tigre et d'alligator »), sans les mettre en vedette.
 - **Correction 2 : le verre d'eau.** D'après Lantieri lui-même (interview du DVD), la corde de guitare passait à travers la voiture jusqu'au sol, et **un technicien couché sous la voiture la pinçait**. Ce n'est donc pas « sous le tableau de bord » : on dit « sous la voiture ».
-- **Le verre d'eau**, en bonus, est prévu sur un écran de chargement **ASTUCE muet** d'environ 2 s entre les beats 06 et 07. Il fait une respiration avant le « Mais ». Le moteur n'a pas encore de composant ASTUCE : on le confirme à la direction visuelle (étape 4). S'il saute, le fait passe dans la légende et le commentaire épinglé.
+- **Le verre d'eau** reste dans l'image 0 (le verre qui tremble). L'écran ASTUCE est retiré à la direction visuelle, faute de composant et de silence possible entre deux beats : le secret de la corde de guitare passe dans la légende et le commentaire épinglé.
 - **Le retournement** est formulé avec prudence : « sans doute », « pour les scientifiques ». C'est une déduction tirée des oiseaux et des crocodiles (Riede et al., 2016), pas une preuve fossile.
 - **Écartés** : le brachiosaure (âne, vaches, baleines), le dilophosaure (cygne, singe hurleur, serpent à sonnette), la respiration de cheval dans la cuisine et les dauphins.
   Ce sont de bons faits, mais ils n'ajoutent pas de nouvelle image au fil raptor → T-rex. Ils sont gardés pour les commentaires.
@@ -35,12 +35,11 @@ Légende UI : `[CARTE]` carte de niveau · `[CP]` checkpoint · `[★]` fait dé
 | 04 | 3. Installation | Et le rugissement du T-rex ? Un lion ? Non : un bébé éléphant. | Choix, puis un éléphanteau qui barrit, trompe levée | `[CP]` T-REX · `[?]` LION / BÉBÉ ÉLÉPHANT · `[★]` BÉBÉ ÉLÉPHANT |
 | 05 | 4. Montée | Il n'a crié qu'une fois. Ce cri sert à tous les rugissements, mêlé de tigre et d'alligator. | Bande magnétique en boucle : un seul cri copié ×N ; trois cartes « ingrédients » (éléphant, tigre, alligator) qui tombent dans la console | `[★]` UN SEUL CRI |
 | 06 | 4. Montée | Et quand le T-rex secoue sa proie ? Ton petit chien qui tire sur une corde. | Un minuscule chien qui secoue une corde, et l'ombre géante du T-rex qui reproduit le geste derrière lui | `[★]` TON CHIEN |
-| — | (bonus, muet ≈ 2 s) | — | Écran de chargement : coupe de la voiture, un technicien couché dessous qui pince une corde, le verre qui ondule | ASTUCE : LE VERRE QUI TREMBLE ? UNE CORDE DE GUITARE |
 | 07 | 5. Retournement | Mais pour les scientifiques, le vrai T-rex ne rugissait sans doute pas. Il grondait bouche fermée. | Le T-rex ouvre la gueule… rien ne sort ; il ferme la bouche, la gorge gonfle, un « hmmm » grave fait vibrer l'écran | `[CP]` LE VRAI T-REX · `[★]` BOUCHE FERMÉE |
 | 08 | 6. Chute | Ton rugissement inventé te vaut quand même deux Oscars. | Deux statuettes pixel (génériques, pas la forme officielle) qui tombent dans l'inventaire d'Uto ; Uto lève le pouce | aucun pop |
 | 09 | 7. Boucle | Et toi, à quel animal tu volerais sa voix ? | NIVEAU TERMINÉ, SKIN DÉBLOQUÉ « Chasseur de sons », logo | NIVEAU TERMINÉ · ⏳ 5/5 |
 
-Mots par acte : accroche 11 · lancement 14 · installation 28 · montée 31 · retournement 17 · chute 8 · boucle 9 = **118 mots**, soit ≈ 40 s à 2,9 mots/s (+ 2 s d'ASTUCE).
+Mots par acte : accroche 11 · lancement 14 · installation 28 · montée 31 · retournement 17 · chute 8 · boucle 9 = **118 mots**, soit ≈ 40 s à 2,9 mots/s.
 
 ## Texte envoyé au TTS
 
@@ -63,7 +62,7 @@ Et toi, à quel animal tu volerais sa voix ?
 Règles : `.claude/skills/nouvel-episode/references/publication.md`. Couverture = image 0 (`npm run still -- cine-03-jurassic-park 0`).
 
 ### TikTok / Reels
-- **Légende** : Jurassic Park : le cri des vélociraptors, ce sont des tortues qui s'accouplent. Et le T-rex ? Un bébé éléphant. Toi, tu volerais la voix de quel animal ?
+- **Légende** : Jurassic Park : le cri des vélociraptors, ce sont des tortues qui s'accouplent. Et le T-rex ? Un bébé éléphant. Et le verre d'eau qui tremble ? Une corde de guitare pincée sous la voiture. Toi, tu volerais la voix de quel animal ?
 - **Hashtags** : #jurassicpark #dinosaures #bruitage #cinema #anecdote
 - **Commentaire épinglé** : Sources : Gary Rydstrom sur NPR (2013), Slashfilm, No Film School ; Riede et al., *Evolution* (2016) pour le T-rex bouche fermée ; Michael Lantieri pour le verre d'eau (corde de guitare pincée sous la voiture).
 
