@@ -27,7 +27,7 @@ const hookScreen = (ctx: Ctx, e: Env, r: ScreenRect) => {
   big(ctx, cx, ty + bob(e.f, 0), (c) => tray(c, 0, 0, 48, -0.1));
   // bras et main (chemise bleue) qui montent du bas, sous le bord droit du plateau
   big(ctx, cx + 16, ty + 6 + bob(e.f, 0), (c) => {
-    for (let d = 0; d < 5; d++) line(c, d < 1 || d > 3 ? 'navy' : 'roofBlue', 8 + d, 14, 0 + d, 3);
+    for (let d = 0; d < 5; d++) line(c, d < 1 || d > 3 ? 'skin2' : 'skin1', 8 + d, 14, 0 + d, 3); // avant-bras nu (t-shirt)
     rect(c, 'skin2', -2, 0, 9, 3);
     rect(c, 'skin1', -1, 0, 7, 1);
     for (const fx of [0, 2, 4]) px(c, 'skin2', fx, -1); // doigts qui agrippent le bord

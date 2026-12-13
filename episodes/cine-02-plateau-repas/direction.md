@@ -5,17 +5,21 @@
 
 ## 1. Principes
 
-- **Deux lumières** : le « film dans le film » (la cantine : murs crème, carrelage bleu ciel, néons) est clair et coloré ; les coulisses (passerelle, projecteurs, Uto) sont sombres, découpées par un cône chaud.
-- **Les cinq objets sont les héros** : plateau orange, pomme rouge, sandwich, brique de lait blanche, cube de gelée verte. Toujours dessinés au **zoom 2** (au moins), lisibles en vignette. Le décor est assombri derrière eux.
+- **Références** : trois captures du plan (Slashfilm 2022, Screen Rant 2024, extrait YouTube « Scene City »), consultées le 2026-12-13, non versionnées (droits).
+  Relevé : **plateau noir** ; **brique de lait bleue** à pignon blanc avec, posé dessus, **un bol blanc de gelée verte** ; **pomme rouge** ; **sandwich carré** (deux tranches de pain de mie) sur une **assiette en carton blanche** ;
+  l'acteur en **t-shirt bleu nuit à col bleu clair**, cheveux châtains, sans lunettes ; l'actrice en **t-shirt rose à fleurs bleues**, longs cheveux roux ;
+  cantine aux **murs beiges**, plafond gris, suspensions, grandes baies lumineuses, affiche orange au mur.
+- **Deux lumières** : le « film dans le film » (la cantine : murs beiges, plafond gris, suspensions, baies lumineuses) est clair ; les coulisses (passerelle, projecteurs, Uto) sont sombres, découpées par un cône chaud.
+- **Les cinq objets sont les héros** : plateau noir, pomme rouge, sandwich sur son assiette, brique de lait bleue, bol de gelée verte. Toujours dessinés au **zoom 2** (au moins), lisibles en vignette. Le décor est assombri derrière eux.
 - **Une seule cible par plan** : le plateau et ce qui tombe dessus, ou Uto quand il est à l'écran.
-- **Droits** : pas de costume, pas de toile, pas de logo, pas de plan reproduit. « L'acteur » = cheveux bruns, chemise bleue ; « l'actrice » = cheveux roux longs. Des types, jamais des sosies.
-- L'orange accent reste réservé à l'écharpe d'Uto, au sablier et aux mots-clés (le plateau est d'un orange plus brun, `tray`).
+- **Droits** : pas de costume, pas de toile, pas de logo, pas de plan reproduit. « L'acteur » = cheveux châtains, t-shirt bleu nuit ; « l'actrice » = cheveux roux longs, t-shirt rose à fleurs. Des types, jamais des sosies.
+- L'orange accent reste réservé à l'écharpe d'Uto, au sablier et aux mots-clés (l'affiche orange de la cantine prend `dusk2`, plus terne).
 
 ## 2. Palette
 
 **Monde Cinéma** : inchangée (`engine/themes/cinema/palette.ts`).
-**Épisode** (`video/scenes/palette.ts`, 4 couleurs) : `jello`, `jelloShade` (la gelée), `tray`, `trayShade` (le plateau de cantine).
-Pomme `roofRed`/`redShade`, lait `snow`/`navy`, pain `blond`/`sep2`, cantine `wall`, `sky2`/`sky3`, `roofGreen` : base.
+**Épisode** (`video/scenes/palette.ts`, 4 couleurs) : `jello`, `jelloShade` (la gelée), `pink`, `pinkShade` (le t-shirt de l'actrice).
+Plateau `stage1`–`stage3` + `metal1` (monde) ; pomme `roofRed`/`redShade`, lait `chromaBlue`/`navy`/`snow`, pain `blond`/`sep3`, assiettes et bol `snow`/`snow2`, cantine `hazeWarm`, `wallShade`, `sky1` : base.
 
 ## 3. Uto : skin « Lanceur de pommes »
 

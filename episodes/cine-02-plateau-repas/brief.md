@@ -50,7 +50,7 @@
 - Lieu, époque, saison, heure, lumière : plateau de tournage, décor de **cantine de lycée** (néons, carrelage, tables), 2001 ; la lumière bascule du « décor » (chaud) au « plateau » (projecteurs, passerelle) quand on montre l'envers.
 - Décors indispensables : **cantine** (nouveau), **plateau vu de côté** avec caméra et passerelle au-dessus (kit Cinéma : stage), **salle de cinéma** pour l'accroche (kit : hall, comme cine-01) ou la cantine directement.
 - Objets iconiques : le plateau, la gelée verte, la pomme, la brique de lait, le sandwich ; le clap avec le numéro de prise ; le tube de colle.
-- Références : aucune fournie. Le gag visuel tient à la chorégraphie (objets en l'air), à étudier en direction visuelle.
+- Références : trois captures du plan (Slashfilm, Screen Rant, extrait YouTube), relevé détaillé dans [direction.md](direction.md) §1.
 - Clichés à éviter : le costume, la toile d'araignée, le masque.
 
 ## Uto

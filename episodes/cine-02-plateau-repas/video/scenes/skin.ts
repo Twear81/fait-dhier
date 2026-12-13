@@ -13,8 +13,8 @@ registerOutfit('grip', {
   scarf: true,
 });
 
-/** « L'acteur » : cheveux bruns, chemise bleue à col, jean. */
-registerOutfit('student', {jacket: ['roofBlue', 'navy'], pants: 'chromaBlue', boots: 'r3', hat: null, hair: ['wood3', 'r3'], scarf: false});
+/** « L'acteur » (d'après les captures) : t-shirt bleu nuit à col bleu clair (col ajouté par la scène), cheveux châtains, sans lunettes. */
+registerOutfit('student', {jacket: ['nightB', 'nightA'], pants: 'chromaBlue', boots: 'r3', hat: null, hair: ['wood3', 'r3'], scarf: false});
 
-/** « L'actrice » : cheveux roux longs (longHair), haut vert sombre. */
-registerOutfit('redhead', {jacket: ['g3', 'g4'], pants: 'stage2', boots: 'r3', hat: null, hair: ['roofRed', 'redShade'], scarf: false});
+/** « L'actrice » (d'après les captures) : cheveux roux longs (longHair), t-shirt rose à fleurs bleues (fleurs ajoutées par la scène). */
+registerOutfit('redhead', {jacket: ['pink', 'pinkShade'], pants: 'stage2', boots: 'r3', hat: null, hair: ['roofRed', 'redShade'], scarf: false});

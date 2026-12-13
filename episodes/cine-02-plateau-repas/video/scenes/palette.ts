@@ -1,12 +1,13 @@
 import {registerPalette} from '../../../../engine/core/palette';
 
 /**
- * Les couleurs propres au film évoqué (theme-cinema.md : 4 maximum) : la gelée verte et le plateau de cantine.
- * Pomme (roofRed), lait (snow/navy), pain (blond) et murs (wall) viennent de la base.
+ * Les couleurs propres au film évoqué (theme-cinema.md : 4 maximum), relevées sur les captures de la scène :
+ * la gelée verte (dans un bol blanc) et le t-shirt rose à fleurs de l'actrice.
+ * Plateau noir (stage1/stage2), brique de lait bleue (chromaBlue), pomme (roofRed), pain (blond/sep3), murs beiges (hazeWarm) : base et monde.
  */
 registerPalette({
-  jello: '#8fdc6a',
-  jelloShade: '#4f9a3f',
-  tray: '#d9823b',
-  trayShade: '#9c5626',
+  jello: '#5fc24a',
+  jelloShade: '#2f8a2c',
+  pink: '#f08fbf',
+  pinkShade: '#c25e92',
 });

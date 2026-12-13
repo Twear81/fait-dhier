@@ -1,30 +1,32 @@
-import {aRect, Ctx, rect} from '../../../../engine/core/pixel/draw';
+import {aRect, Ctx, ellipse, rect} from '../../../../engine/core/pixel/draw';
 import type {ScreenRect} from '../../../../engine/themes/cinema';
 
-/* Le décor de cantine du lycée, en fond : néons, murs carrelés, frise, tables. Dessiné dans un rectangle (écran ou plein cadre). */
-
+/*
+ * Le décor de cantine du lycée, d'après les captures : plafond gris, suspensions, murs beiges, grandes baies lumineuses,
+ * une affiche orange au mur, élèves en silhouettes. Dessiné dans un rectangle (écran ou plein cadre).
+ */
 export const drawCafeteria = (ctx: Ctx, r: ScreenRect) => {
   const {x, y, w, h} = r;
-  rect(ctx, 'wall', x, y, w, h);
-  // néons au plafond
-  rect(ctx, 'wallShade', x, y, w, 6);
-  for (let i = x + 8; i < x + w; i += 34) {
-    rect(ctx, 'snow', i, y + 2, 20, 2);
-    aRect(ctx, 'spot1', 0.25, i - 4, y + 4, 28, 6);
+  rect(ctx, 'hazeWarm', x, y, w, h);
+  // plafond gris et suspensions
+  const ceil = Math.round(h * 0.22);
+  rect(ctx, 'wallShade', x, y, w, ceil);
+  rect(ctx, 'r5', x, y + ceil - 1, w, 1);
+  for (let i = x + 14; i < x + w; i += 44) {
+    rect(ctx, 'r1', i, y, 1, ceil - 2);
+    ellipse(ctx, 'snow', i, y + ceil, 4, 2);
   }
-  // carrelage (moitié basse du mur) et frise
-  const tile = y + Math.round(h * 0.42);
-  rect(ctx, 'roofGreen', x, tile - 3, w, 2);
-  rect(ctx, 'sky2', x, tile, w, h - tile + y);
-  for (let yy = tile + 5; yy < y + h; yy += 6) rect(ctx, 'sky3', x, yy, w, 1);
-  for (let xx = x + 3; xx < x + w; xx += 6) rect(ctx, 'sky3', xx, tile, 1, h - tile + y);
-  // tables lointaines (silhouettes) en bas
-  const ty = y + h - 12;
-  for (let xx = x - 6; xx < x + w; xx += 46) {
-    rect(ctx, 'slate', xx, ty, 34, 3);
-    rect(ctx, 'r1', xx + 3, ty + 3, 2, 9);
-    rect(ctx, 'r1', xx + 29, ty + 3, 2, 9);
-  }
+  // grandes baies lumineuses
+  const wy = y + ceil + Math.round(h * 0.18);
+  rect(ctx, 'snow2', x + 10, wy, w - 20, 7);
+  for (let i = x + 12; i < x + w - 12; i += 22) rect(ctx, 'sky1', i, wy + 1, 18, 4);
+  // affiche orange
+  rect(ctx, 'dusk2', x + w - 18, wy + 12, 8, 10);
+  rect(ctx, 'sun', x + w - 16, wy + 15, 4, 4);
+  // sol clair (le plateau noir doit s'en détacher)
+  const fy = y + Math.round(h * 0.72);
+  rect(ctx, 'snow2', x, fy, w, y + h - fy);
+  rect(ctx, 'wallShade', x, fy, w, 1);
   // le décor est un peu éteint pour que le plateau et la nourriture ressortent
-  aRect(ctx, 'stage1', 0.35, x, y, w, h);
+  aRect(ctx, 'stage1', 0.3, x, y, w, h);
 };
