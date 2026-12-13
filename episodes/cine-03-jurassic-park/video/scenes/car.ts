@@ -9,20 +9,20 @@ import {ambient} from '../../../../engine/core/scenes/shapes';
 /** Haut du tableau de bord (les objets sont posés dessus). */
 export const DASH_Y = 178;
 
-/** La jungle derrière le pare-brise : ciel de nuit, troncs, fougères, pluie. */
-const jungle = (ctx: Ctx, f: number) => {
+/** La jungle de nuit sous la pluie (ciel, troncs, fougères), jusqu'à `bottom`. */
+export const drawJungle = (ctx: Ctx, f: number, bottom = DASH_Y) => {
   rect(ctx, 'nightA', 0, 0, W, 80);
-  rect(ctx, 'nightB', 0, 80, W, DASH_Y - 80);
-  for (const [x, w] of [[14, 7], [58, 5], [104, 9], [150, 6]] as const) rect(ctx, 'jungle1', x, 40, w, DASH_Y - 40);
+  rect(ctx, 'nightB', 0, 80, W, bottom - 80);
+  for (const [x, w] of [[14, 7], [58, 5], [104, 9], [150, 6]] as const) rect(ctx, 'jungle1', x, 40, w, bottom - 40);
   // fougères au premier plan de la jungle
   for (let i = 0; i < 12; i++) {
     const x = Math.round(hash2(i, 4) * W);
-    ellipse(ctx, i % 2 ? 'jungle2' : 'jungle1', x, DASH_Y - 4 - Math.round(hash2(i, 5) * 10), 12, 8);
+    ellipse(ctx, i % 2 ? 'jungle2' : 'jungle1', x, bottom - 4 - Math.round(hash2(i, 5) * 10), 12, 8);
   }
   // pluie (zone d'action seulement)
   for (let i = 0; i < 40; i++) {
     const x = Math.round((hash2(i, 1) * W + ambient(0, f) * 0.6) % W);
-    const y = Math.round((hash2(i, 2) * DASH_Y + ambient(0, f) * 5) % DASH_Y);
+    const y = Math.round((hash2(i, 2) * bottom + ambient(0, f) * 5) % bottom);
     aRect(ctx, 'rain', 0.35, x, y, 1, 3);
   }
 };
@@ -54,6 +54,6 @@ const cabin = (ctx: Ctx) => {
 };
 
 export const drawCar = (ctx: Ctx, f: number) => {
-  jungle(ctx, f);
+  drawJungle(ctx, f);
   cabin(ctx);
 };

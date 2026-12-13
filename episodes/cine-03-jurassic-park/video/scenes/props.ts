@@ -58,8 +58,8 @@ const tortoiseRows = (open: boolean) =>
   ]);
 
 /** Tortue, (x, y) = coin haut gauche. */
-export const tortoise = (ctx: Ctx, x: number, y: number, open: boolean) =>
-  drawSprite(ctx, tortoiseRows(open), TORTOISE_LEGEND, x, y, {outline: 'ink'});
+export const tortoise = (ctx: Ctx, x: number, y: number, open: boolean, flip = false) =>
+  drawSprite(ctx, tortoiseRows(open), TORTOISE_LEGEND, x, y, {outline: 'ink', flip});
 
 const RAPTOR_LEGEND: Legend = {'#': 'ink', t: 'bw2', e: 'spot2'};
 /** Tête de raptor en ombre chinoise, de profil vers la gauche, gueule ouverte. 30 × 20. */
