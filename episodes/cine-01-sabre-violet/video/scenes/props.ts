@@ -1,7 +1,7 @@
 import {Ctx, ellipse, H, hash2, line, px, rect, W, aRect} from '../../../../engine/core/pixel/draw';
 import type {Env} from '../../../../engine/core/types';
 import {drawBlade, drawHilt, drawLightsaber} from './workshop';
-import {glyphs, glyphsWidth} from './people';
+import {glyphs, glyphsWidth} from '../../../../engine/themes/cinema';
 
 /* S4 nuancier, S6 coffre, S7 bouton gravé, S8 plateau télé. */
 

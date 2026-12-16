@@ -14,6 +14,7 @@ export type {HallOpts, ScreenRect} from './hall';
 export {chairBack, chairFront, CHAIR_SEAT, drawStage, STAGE_FLOOR} from './stage';
 export type {StageOpts} from './stage';
 export {drawBig, drawSeated, handOf} from './people';
+export {glyphs, glyphsWidth} from './glyphs';
 export type {BigOpts} from './people';
 
 /** The cinema hall, the episode draws on the screen (the « screen in the screen » of the hook). */

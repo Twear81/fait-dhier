@@ -40,7 +40,7 @@ export const bookShelf = (ctx: Ctx, y0: number, shelfY: number, seed: number) =>
 };
 
 /** Combiné téléphonique à l'ancienne (13×7), en-tête d'une page d'annuaire : c'est lui qui dit « annuaire » d'un coup d'œil. */
-const phoneIcon = (ctx: Ctx, x: number, y: number) => {
+export const phoneIcon = (ctx: Ctx, x: number, y: number) => {
   rect(ctx, 'ink', x + 2, y, 9, 2); // la poignée
   rect(ctx, 'ink', x, y + 1, 4, 3); // écouteur
   rect(ctx, 'ink', x + 9, y + 1, 4, 3); // micro

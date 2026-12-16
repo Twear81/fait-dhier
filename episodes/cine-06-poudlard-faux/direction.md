@@ -57,9 +57,9 @@ Aucun décor du kit ne convient (salle de cinéma, plateau sur fond bleu ou vert
 | # | Scène | Beats | Contenu | Origine |
 |---|---|---|---|---|
 | S1 | **L'annuaire ouvert** | 01 | Une bibliothèque de livres anciens dans la pénombre. Sur le bureau, un livre relié en cuir, ouvert. Ses pages portent des colonnes « nom ……… numéro » sous un combiné de téléphone. Un halo chaud et de la poussière dans la lumière | **nouvelle**, épisode (✅ codée pour le still) |
-| S2 | **L'atelier** | 02 | Un établi sous un néon, avec des piles d'annuaires blancs et des peaux de cuir. Uto (zoom 2) colle une couverture de cuir sur un annuaire au pistolet à colle. Sur « magique », l'annuaire devient un grimoire (petit scintillement) et entre dans la 1ʳᵉ case de l'inventaire | **nouvelle**, épisode |
+| S2 | **L'atelier** | 02 | Un établi sous un néon, une pile d'annuaires blancs et un grimoire de cuir debout. Uto (zoom 2), pistolet à colle en main. Sur « annuaires », la couverture s'ouvre sur un annuaire blanc au combiné, et l'étiquette FAUX s'y colle ; sur « relie », la couverture se referme (scintillement) et le livre entre dans la 1ʳᵉ case de l'inventaire | **nouvelle**, épisode |
 | S3 | **Le sablier** | 03, 04 | Beat 03 : un grand sablier en laiton, rempli de pierres rouges qui scintillent (générique, sans blason), sur fond de pierre et de bougies floues. Beat 04 : zoom sur le verre, où les « rubis » deviennent des perles percées d'un trou. Uto entre et colle FAUX | **nouvelle**, épisode |
-| S4 | **Les bougies flottantes** | 05 | Un plafond sombre avec une dizaine de bougies suspendues à des fils fins (`metal2`), aux flammes qui vacillent. Sur « brûlent », un fil rougit et casse, et une bougie tombe sur la table (petit éclat). Uto recule d'un bond | **nouvelle**, épisode |
+| S4 | **Les bougies flottantes** | 05 | Un plafond étoilé avec sept bougies qui flottent au-dessus d'une longue table. Sur « fils », les fils qui les tiennent apparaissent ; juste avant « jusqu'à », le feu remonte un fil, le fil casse et la bougie tombe sur la table (petit éclat). Pas d'Uto : la bougie reste la seule cible | **nouvelle**, épisode |
 | S5 | **Les bocaux** | 06 | Une étagère de cachot chargée de bocaux en verre (formes variées, contenus troubles). Uto en ouvre un et en sort un os, avec une étiquette de boucherie à rayures | **nouvelle**, épisode |
 | S6 | **Le lac** | 07 | Sous l'eau, une main générique aux doigts palmés, avec des bulles. Sur « collants », la case se retourne : une paire de collants posée sur l'établi, et Uto colle FAUX | **nouvelle**, épisode |
 | S7 | **Le château, puis la maquette** | 08, 09 | Beat 08 : un château gothique générique sur une falaise, de nuit, avec des centaines de fenêtres allumées, et la caméra qui commence à reculer. Beat 09 : le recul continue. La falaise repose sur des tréteaux, dans un hangar sous des projecteurs de travail. Uto, sur un **escabeau**, colle FAUX au sommet de la plus haute tour : la vraie échelle, une personne à côté de la maquette. Étiquettes : 1/24 · 15 M · 2 500 LUMIÈRES | **nouvelle**, épisode |
@@ -81,7 +81,7 @@ Aucun décor du kit ne convient (salle de cinéma, plateau sur fond bleu ou vert
 | 02 | PRESS START (0,3 s), carte de niveau « MONDE 3 · CINÉMA · Tout est faux à Poudlard » ; le HUD entre (⏳ 0/5) | plein écran · bannière |
 | 03 | checkpoint « GRANDE SALLE », choix « PLASTIQUE / VERRE » (réponse révélée au beat 04 sur « verre ») | bannière |
 | 04 | aucun pop de plus : la réponse du choix compte comme fait (perles) | — |
-| 05 | ⏳ FAIT DÉBLOQUÉ « BOUGIES TOMBÉES » | bannière |
+| 05 | ⏳ FAIT DÉBLOQUÉ « SUR DES FILS » (sur « fils » : la chute vient trop tard dans le beat pour y caler le pop et son vol vers le HUD) | bannière |
 | 06 | checkpoint « CACHOTS », ⏳ FAIT DÉBLOQUÉ « OS DE BOUCHER » | bannière |
 | 07 | checkpoint « LE LAC », ⏳ FAIT DÉBLOQUÉ « DES COLLANTS » | bannière |
 | 08 | checkpoint « LE CHÂTEAU » | bannière |
@@ -109,3 +109,11 @@ Test du pouce :
 - l'écart grimoire / annuaire se lit sans le son, et la voix le confirme dans les 4 premières secondes.
 
 Le still est produit avec un `video/index.ts` **provisoire** (voix muette `voix/_tmp.wav`, minutage fictif `_tmp_timeline.json`), remplacé à l'étape 6.
+
+## 8. Références visuelles
+
+Vérifiées avant de dessiner (règle du 2026-12-16), photos du Warner Bros. Studio Tour London sur Wikimedia Commons, jamais de fan art :
+- **Bureau de Dumbledore** : [Dumbledore's Office (46445782005).jpg](https://commons.wikimedia.org/wiki/File:Dumbledore%27s_Office_(46445782005).jpg) : rayonnages de vieux livres reliés, dos bruns et beiges → S1 ;
+- **Maquette du château** : [Hogwarts Castle Model (40395351793).jpg](https://commons.wikimedia.org/wiki/File:Hogwarts_Castle_Model_(40395351793).jpg), [Hogwarts Castle model, geograph 3264619](https://commons.wikimedia.org/wiki/File:Hogwarts_Castle_model_-_geograph.org.uk_-_3264619.jpg) : flèches coniques fines, tours hautes, éperon rocheux, viaduc à arches, fenêtres allumées, salle noire et projecteurs → S7 (château gothique générique : flèches en rang, pas la silhouette de Poudlard) ;
+- **Grande Salle** : [Great Hall (46637544234).jpg](https://commons.wikimedia.org/wiki/File:Great_Hall_(46637544234).jpg), [Hogwart's Great Hall 04](https://commons.wikimedia.org/wiki/File:Hogwart%E2%80%98s_Great_Hall,_Warner_Bros_Harry_Potter_Studio,_London_04.jpg) : murs de pierre, longues tables, plats dorés → S3, S4 (sablier générique en laiton, sans blason) ;
+- **Classe de potions** : [Potions Classroom (40395286203).jpg](https://commons.wikimedia.org/wiki/File:Potions_Classroom_(40395286203).jpg), [Potions Classroom (47307949392).jpg](https://commons.wikimedia.org/wiki/File:Potions_Classroom_(47307949392).jpg) : hauts bocaux cylindriques, bouchons de verre en pointe, étiquettes crème, étagères sombres → S5.
