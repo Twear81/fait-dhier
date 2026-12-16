@@ -262,8 +262,10 @@ const CHAIR_X = 104;
 /** « AÏE » dans une bulle, au moment où le stylo se plante. */
 const Ouch: React.FC<{sec: number; at: number}> = ({sec, at}) =>
   sec < at ? null : (
-    <div style={{...text(44, 'ink'), position: 'absolute', left: (CHAIR_X - 62) * SCALE, top: 126 * SCALE, padding: '8px 22px', background: col('cream'), border: `${SCALE}px solid ${col('ink')}`, textShadow: 'none'}}>
+    // collée à gauche de la tête de Cameron (tête ≈ x 88–116, y 142–165), pointe vers la bouche
+    <div style={{...text(44, 'ink'), position: 'absolute', left: (CHAIR_X - 45) * SCALE, top: 143 * SCALE, padding: '8px 22px', background: col('cream'), border: `${SCALE}px solid ${col('ink')}`, textShadow: 'none'}}>
       AÏE
+      <div style={{position: 'absolute', right: -3 * SCALE, bottom: -2 * SCALE, width: 3 * SCALE, height: 3 * SCALE, background: col('cream'), borderRight: `${SCALE}px solid ${col('ink')}`, borderBottom: `${SCALE}px solid ${col('ink')}`}} />
     </div>
   );
 
