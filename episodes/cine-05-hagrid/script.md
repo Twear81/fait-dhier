@@ -41,7 +41,7 @@ Légende UI : `[CARTE]` carte de niveau · `[CP]` checkpoint · `[★]` fait dé
 | 07 | 5. Retournement | Mais dans ces plans, le visage de Hagrid… n'est même pas un visage. | Gros plan sur la tête barbue posée sur un support, dans la pénombre de l'atelier ; projecteur qui s'allume dessus | `[CP]` LA TÊTE |
 | 08 | 5. Retournement | C'est une tête robot moulée sur Coltrane, qui cligne des yeux. Dessous, c'est toi. | La tête cligne des yeux (servo), câbles visibles à l'arrière ; elle descend sur les épaules d'Uto (vu de dos ou de trois quarts arrière, pour ne jamais montrer le visage de face) | `[★]` TÊTE ROBOT |
 | 09 | 6. Chute | Au deuxième film, tu as enfin ton rôle : Hagrid adolescent, à visage découvert. | Salle de cinéma (kit) : sur l'écran, une silhouette d'adolescent très grand, sans barbe, avec l'écharpe orange ; Uto dans la salle, la fausse tête posée sur le siège voisin | aucun pop |
-| 10 | 7. Boucle | Et toi, tu aurais repéré la doublure ? | Uto se tourne vers la caméra, hausse les épaules ; NIVEAU TERMINÉ, SKIN DÉBLOQUÉ « Le géant de l'ombre », logo | NIVEAU TERMINÉ · ⏳ 4/4 |
+| 10 | 7. Boucle | Et toi, tu aurais repéré la doublure ? | Uto se tourne vers la caméra, hausse les épaules ; NIVEAU TERMINÉ, SKIN DÉBLOQUÉ « Le géant de l'ombre », logo | NIVEAU TERMINÉ · ⏳ 5/5 |
 
 Mots par acte : accroche 9 · lancement 13 · installation 24 · montée 29 · retournement 28 · chute 13 · boucle 7 = **123 mots**, soit ≈ 42 s à 2,9 mots/s.
 
