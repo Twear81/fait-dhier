@@ -1,0 +1,670 @@
+{
+ "duration": 43.74,
+ "beats": [
+  {
+   "id": "01",
+   "words": [
+    {
+     "w": "Dans",
+     "start": 0.248,
+     "end": 0.4
+    },
+    {
+     "w": "Harry",
+     "start": 0.4,
+     "end": 0.68
+    },
+    {
+     "w": "Potter,",
+     "start": 0.68,
+     "end": 0.98
+    },
+    {
+     "w": "Hagrid",
+     "start": 1.528,
+     "end": 1.92
+    },
+    {
+     "w": "était",
+     "start": 1.92,
+     "end": 2.24
+    },
+    {
+     "w": "joué",
+     "start": 2.24,
+     "end": 2.48
+    },
+    {
+     "w": "par",
+     "start": 2.48,
+     "end": 2.66
+    },
+    {
+     "w": "deux",
+     "start": 2.66,
+     "end": 2.92
+    },
+    {
+     "w": "hommes.",
+     "start": 2.92,
+     "end": 3.26
+    }
+   ]
+  },
+  {
+   "id": "02",
+   "words": [
+    {
+     "w": "Tu",
+     "start": 3.845,
+     "end": 3.92
+    },
+    {
+     "w": "es",
+     "start": 3.92,
+     "end": 4.02
+    },
+    {
+     "w": "la",
+     "start": 4.02,
+     "end": 4.16
+    },
+    {
+     "w": "doublure",
+     "start": 4.16,
+     "end": 4.58
+    },
+    {
+     "w": "de",
+     "start": 4.58,
+     "end": 4.7
+    },
+    {
+     "w": "Hagrid :",
+     "start": 4.7,
+     "end": 5.02
+    },
+    {
+     "w": "un",
+     "start": 5.475,
+     "end": 5.56
+    },
+    {
+     "w": "rugbyman",
+     "start": 5.56,
+     "end": 5.94
+    },
+    {
+     "w": "anglais",
+     "start": 5.94,
+     "end": 6.28
+    },
+    {
+     "w": "de",
+     "start": 6.28,
+     "end": 6.6
+    },
+    {
+     "w": "deux",
+     "start": 6.6,
+     "end": 7.36
+    },
+    {
+     "w": "mètres",
+     "start": 7.36,
+     "end": 7.52
+    },
+    {
+     "w": "huit.",
+     "start": 7.52,
+     "end": 7.61
+    }
+   ]
+  },
+  {
+   "id": "03",
+   "words": [
+    {
+     "w": "Premier",
+     "start": 8.51,
+     "end": 8.7
+    },
+    {
+     "w": "secret :",
+     "start": 8.7,
+     "end": 9.0
+    },
+    {
+     "w": "la",
+     "start": 9.383,
+     "end": 9.56
+    },
+    {
+     "w": "cabane",
+     "start": 9.56,
+     "end": 9.96
+    },
+    {
+     "w": "de",
+     "start": 9.96,
+     "end": 10.08
+    },
+    {
+     "w": "Hagrid.",
+     "start": 10.08,
+     "end": 10.4
+    },
+    {
+     "w": "Construite",
+     "start": 10.821,
+     "end": 11.14
+    },
+    {
+     "w": "une",
+     "start": 11.14,
+     "end": 11.36
+    },
+    {
+     "w": "fois,",
+     "start": 11.36,
+     "end": 11.56
+    },
+    {
+     "w": "ou",
+     "start": 11.56,
+     "end": 11.78
+    },
+    {
+     "w": "deux ?",
+     "start": 11.78,
+     "end": 11.94
+    }
+   ]
+  },
+  {
+   "id": "04",
+   "words": [
+    {
+     "w": "Deux :",
+     "start": 12.624,
+     "end": 12.92
+    },
+    {
+     "w": "une",
+     "start": 13.453,
+     "end": 13.56
+    },
+    {
+     "w": "petite,",
+     "start": 13.56,
+     "end": 13.92
+    },
+    {
+     "w": "où",
+     "start": 14.04,
+     "end": 14.2
+    },
+    {
+     "w": "Coltrane",
+     "start": 14.2,
+     "end": 14.62
+    },
+    {
+     "w": "paraît",
+     "start": 14.62,
+     "end": 14.88
+    },
+    {
+     "w": "énorme,",
+     "start": 14.88,
+     "end": 15.242
+    },
+    {
+     "w": "une",
+     "start": 15.633,
+     "end": 15.76
+    },
+    {
+     "w": "géante,",
+     "start": 15.76,
+     "end": 16.12
+    },
+    {
+     "w": "où",
+     "start": 16.378,
+     "end": 16.44
+    },
+    {
+     "w": "les",
+     "start": 16.44,
+     "end": 16.58
+    },
+    {
+     "w": "enfants",
+     "start": 16.58,
+     "end": 16.82
+    },
+    {
+     "w": "semblent",
+     "start": 16.82,
+     "end": 17.2
+    },
+    {
+     "w": "minuscules.",
+     "start": 17.2,
+     "end": 17.68
+    }
+   ]
+  },
+  {
+   "id": "05",
+   "words": [
+    {
+     "w": "Sur",
+     "start": 18.562,
+     "end": 18.68
+    },
+    {
+     "w": "le",
+     "start": 18.68,
+     "end": 18.8
+    },
+    {
+     "w": "plateau,",
+     "start": 18.8,
+     "end": 19.02
+    },
+    {
+     "w": "les",
+     "start": 19.28,
+     "end": 19.46
+    },
+    {
+     "w": "enfants",
+     "start": 19.46,
+     "end": 19.74
+    },
+    {
+     "w": "reculent",
+     "start": 19.74,
+     "end": 20.08
+    },
+    {
+     "w": "loin",
+     "start": 20.08,
+     "end": 20.42
+    },
+    {
+     "w": "de",
+     "start": 20.42,
+     "end": 20.56
+    },
+    {
+     "w": "la",
+     "start": 20.56,
+     "end": 20.66
+    },
+    {
+     "w": "caméra :",
+     "start": 20.66,
+     "end": 21.02
+    },
+    {
+     "w": "à",
+     "start": 21.41,
+     "end": 21.46
+    },
+    {
+     "w": "l'image,",
+     "start": 21.54,
+     "end": 21.78
+    },
+    {
+     "w": "ils",
+     "start": 21.94,
+     "end": 22.02
+    },
+    {
+     "w": "rapetissent.",
+     "start": 22.02,
+     "end": 22.46
+    }
+   ]
+  },
+  {
+   "id": "06",
+   "words": [
+    {
+     "w": "Toi,",
+     "start": 23.18,
+     "end": 23.4
+    },
+    {
+     "w": "tu",
+     "start": 23.56,
+     "end": 23.64
+    },
+    {
+     "w": "enfiles",
+     "start": 23.64,
+     "end": 23.92
+    },
+    {
+     "w": "un",
+     "start": 23.92,
+     "end": 24.04
+    },
+    {
+     "w": "manteau",
+     "start": 24.04,
+     "end": 24.26
+    },
+    {
+     "w": "vingt-cinq",
+     "start": 24.26,
+     "end": 24.52
+    },
+    {
+     "w": "pour",
+     "start": 24.52,
+     "end": 24.78
+    },
+    {
+     "w": "cent",
+     "start": 24.78,
+     "end": 25.04
+    },
+    {
+     "w": "plus",
+     "start": 25.04,
+     "end": 25.32
+    },
+    {
+     "w": "grand,",
+     "start": 25.32,
+     "end": 25.5
+    },
+    {
+     "w": "parcouru",
+     "start": 25.972,
+     "end": 26.36
+    },
+    {
+     "w": "de",
+     "start": 26.36,
+     "end": 26.42
+    },
+    {
+     "w": "tuyaux",
+     "start": 26.42,
+     "end": 26.7
+    },
+    {
+     "w": "d'eau",
+     "start": 26.78,
+     "end": 26.84
+    },
+    {
+     "w": "froide.",
+     "start": 26.84,
+     "end": 27.08
+    }
+   ]
+  },
+  {
+   "id": "07",
+   "words": [
+    {
+     "w": "Mais",
+     "start": 28.134,
+     "end": 28.2
+    },
+    {
+     "w": "dans",
+     "start": 28.2,
+     "end": 28.32
+    },
+    {
+     "w": "ces",
+     "start": 28.32,
+     "end": 28.46
+    },
+    {
+     "w": "plans,",
+     "start": 28.46,
+     "end": 28.6
+    },
+    {
+     "w": "le",
+     "start": 28.94,
+     "end": 29.0
+    },
+    {
+     "w": "visage",
+     "start": 29.0,
+     "end": 29.28
+    },
+    {
+     "w": "de",
+     "start": 29.28,
+     "end": 29.36
+    },
+    {
+     "w": "Hagrid…",
+     "start": 29.36,
+     "end": 29.64
+    },
+    {
+     "w": "n'est",
+     "start": 30.34,
+     "end": 30.42
+    },
+    {
+     "w": "même",
+     "start": 30.42,
+     "end": 30.58
+    },
+    {
+     "w": "pas",
+     "start": 30.58,
+     "end": 30.78
+    },
+    {
+     "w": "un",
+     "start": 30.78,
+     "end": 30.88
+    },
+    {
+     "w": "visage.",
+     "start": 30.88,
+     "end": 31.2
+    }
+   ]
+  },
+  {
+   "id": "08",
+   "words": [
+    {
+     "w": "C'est",
+     "start": 31.94,
+     "end": 32.02
+    },
+    {
+     "w": "une",
+     "start": 32.02,
+     "end": 32.16
+    },
+    {
+     "w": "tête",
+     "start": 32.16,
+     "end": 32.42
+    },
+    {
+     "w": "robot",
+     "start": 32.42,
+     "end": 32.76
+    },
+    {
+     "w": "moulée",
+     "start": 32.76,
+     "end": 33.3
+    },
+    {
+     "w": "sur",
+     "start": 33.3,
+     "end": 33.46
+    },
+    {
+     "w": "Coltrane,",
+     "start": 33.46,
+     "end": 33.84
+    },
+    {
+     "w": "qui",
+     "start": 33.84,
+     "end": 34.2
+    },
+    {
+     "w": "cligne",
+     "start": 34.2,
+     "end": 34.5
+    },
+    {
+     "w": "des",
+     "start": 34.5,
+     "end": 34.64
+    },
+    {
+     "w": "yeux.",
+     "start": 34.64,
+     "end": 34.82
+    },
+    {
+     "w": "Dessous,",
+     "start": 35.26,
+     "end": 35.58
+    },
+    {
+     "w": "c'est",
+     "start": 35.84,
+     "end": 35.9
+    },
+    {
+     "w": "toi.",
+     "start": 35.9,
+     "end": 36.04
+    }
+   ]
+  },
+  {
+   "id": "09",
+   "words": [
+    {
+     "w": "Au",
+     "start": 37.255,
+     "end": 37.32
+    },
+    {
+     "w": "deuxième",
+     "start": 37.32,
+     "end": 37.54
+    },
+    {
+     "w": "film,",
+     "start": 37.54,
+     "end": 37.78
+    },
+    {
+     "w": "tu",
+     "start": 38.14,
+     "end": 38.2
+    },
+    {
+     "w": "as",
+     "start": 38.2,
+     "end": 38.34
+    },
+    {
+     "w": "enfin",
+     "start": 38.34,
+     "end": 38.66
+    },
+    {
+     "w": "ton",
+     "start": 38.66,
+     "end": 38.82
+    },
+    {
+     "w": "rôle :",
+     "start": 38.82,
+     "end": 39.04
+    },
+    {
+     "w": "Hagrid",
+     "start": 39.505,
+     "end": 39.88
+    },
+    {
+     "w": "adolescent,",
+     "start": 39.88,
+     "end": 40.36
+    },
+    {
+     "w": "à",
+     "start": 40.66,
+     "end": 40.78
+    },
+    {
+     "w": "visage",
+     "start": 40.78,
+     "end": 41.08
+    },
+    {
+     "w": "découvert.",
+     "start": 41.08,
+     "end": 41.42
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "words": [
+    {
+     "w": "Et",
+     "start": 42.173,
+     "end": 42.28
+    },
+    {
+     "w": "toi,",
+     "start": 42.28,
+     "end": 42.44
+    },
+    {
+     "w": "tu",
+     "start": 42.64,
+     "end": 42.76
+    },
+    {
+     "w": "aurais",
+     "start": 42.76,
+     "end": 42.84
+    },
+    {
+     "w": "repéré",
+     "start": 42.84,
+     "end": 43.14
+    },
+    {
+     "w": "la",
+     "start": 43.14,
+     "end": 43.24
+    },
+    {
+     "w": "doublure ?",
+     "start": 43.24,
+     "end": 43.509
+    }
+   ]
+  }
+ ]
+}

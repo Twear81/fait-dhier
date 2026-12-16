@@ -57,8 +57,18 @@ export const giant = (ctx: Ctx, cx: number, sillY: number, top: number, sec: num
       if (v > 0.22) px(ctx, v > 0.75 ? 'snow2' : v > 0.5 ? 'r5' : 'r4', x, y);
     }
   }
+  giantHead(ctx, cx, top + b, sec);
+};
+
+/**
+ * La tête du géant (crinière, bande de visage, barbe), `top` = haut de la crinière ; elle descend jusqu'à top + 66.
+ * Sert au géant entier et à la fausse tête sur son support. `closed` force les yeux fermés (clignement commandé).
+ */
+export const giantHead = (ctx: Ctx, cx: number, top: number, sec: number, closed?: boolean) => {
+  const shoulder = top + 26;
+  const eyesOpen = closed === undefined ? sec % 3.4 < 3.25 : !closed;
   // crinière : grosse masse arrondie, écrasée sous le linteau, qui retombe en longues mèches sur les épaules et la poitrine
-  const hy = top + 14 + b; // centre de la tête
+  const hy = top + 14; // centre de la tête
   for (let y = top; y < shoulder + 34; y++) {
     const dy = y - hy;
     const half = dy < 0 ? Math.round(21 * Math.sqrt(Math.max(0, 1 - (dy * dy) / 300))) : Math.round(22 + Math.min(dy, 12) * 0.2 - Math.max(0, dy - 24) * 0.25);
@@ -73,7 +83,7 @@ export const giant = (ctx: Ctx, cx: number, sillY: number, top: number, sec: num
   rect(ctx, 'skin1', cx - 7, hy - 3, 15, 3);
   rect(ctx, 'r1', cx - 7, hy - 3, 6, 1); // sourcils broussailleux
   rect(ctx, 'r1', cx + 2, hy - 3, 6, 1);
-  if (sec % 3.4 < 3.25) {
+  if (eyesOpen) {
     rect(ctx, 'ink', cx - 5, hy - 1, 2, 2); // yeux noirs, ronds
     rect(ctx, 'ink', cx + 4, hy - 1, 2, 2);
   } else {

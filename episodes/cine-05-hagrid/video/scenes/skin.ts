@@ -12,3 +12,8 @@ registerOutfit('sizeDouble', {
   hair: ['wood3', 'r3'],
   scarf: true,
 });
+
+/** Les trois enfants (génériques, pas d'uniforme d'école) des beats 04 et 05. */
+registerOutfit('kidA', {jacket: ['roofBlue', 'navy'], pants: 'r2', boots: 'r3', hat: null, hair: ['skin5', 'r3'], scarf: false});
+registerOutfit('kidB', {jacket: ['roofGreen', 'g3'], pants: 'r1', boots: 'r3', hat: null, hair: ['blond', 'skin2'], scarf: false});
+registerOutfit('kidC', {jacket: ['r4', 'r1'], pants: 'navy', boots: 'r3', hat: null, hair: ['wood2', 'wood3'], scarf: false});

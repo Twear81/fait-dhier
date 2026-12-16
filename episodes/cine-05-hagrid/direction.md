@@ -51,7 +51,7 @@ Réutilisé :
 | S4 | **Les deux cabanes** | 04 | Écran partagé, même intérieur à deux échelles. Gauche : la grande silhouette touche le plafond, tasse minuscule dans la main. Droite : trois petites silhouettes d'enfants de dos devant une table et une tasse énormes. Étiquettes `PETITE` / `GÉANTE` | **nouvelle**, épisode |
 | S5 | **La perspective forcée** | 05 | Vue de dessus : la caméra en bas, Uto tout près, les trois enfants loin derrière, cône de visée en pointillés. Puis bascule sur le cadre de la caméra (bord de viseur) : Uto énorme, les enfants minuscules à côté de lui | **nouvelle**, épisode |
 | S6 | **L'essayage** | 06 | Atelier des costumes (portants, mannequin). Uto enfile le manteau géant ; vue « rayons X » : tuyaux bleus qui pulsent dans la doublure, un thermomètre qui redescend | **nouvelle**, épisode |
-| S7 | **La tête** | 07, 08 | Atelier sombre, la tête barbue sur un support, projecteur qui s'allume dessus (07). Elle cligne des yeux, câbles à l'arrière ; puis elle descend sur les épaules d'Uto, vu de dos (08) | **nouvelle**, épisode |
+| S7 | **La tête** | 07, 08 | Atelier sombre, la tête barbue sur un support, projecteur qui s'allume dessus (07). Elle cligne des yeux, câbles à l'arrière ; puis, sur « Dessous », le géant entier apparaît et devient translucide : Uto est dedans, la tête sous la fausse tête (08) | **nouvelle**, épisode |
 | S8 | **La salle** | 09 | Salle de cinéma du kit. Sur l'écran : une silhouette d'adolescent très grand, sans barbe, avec l'écharpe orange (Uto dans le rôle). Dans la salle, la fausse tête posée sur le siège voisin | kit + évocation **nouvelle** |
 | S9 | Écran de fin | 10 | NIVEAU TERMINÉ, ⏳ 5/5, SKIN DÉBLOQUÉ « Le géant de l'ombre », logo | core `endScene` |
 
@@ -88,7 +88,7 @@ Test du pouce :
 - « deux hommes » contre un seul personnage ouvre la question « comment ? » ;
 - pas de portrait : le visage se réduit à deux points et un nez.
 
-Le still a été produit avec un `video/index.ts` **provisoire** (voix muette, minutage fictif), non commité : il sera remplacé à l'étape 6.
+Le still a d'abord été produit avec un `video/index.ts` provisoire ; remplacé à l'étape 6 (prise 2).
 
 ## 7. Références visuelles (vérifiées sur internet, 2026-12-16)
 
