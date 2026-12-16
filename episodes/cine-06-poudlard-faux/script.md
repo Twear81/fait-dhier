@@ -4,14 +4,14 @@
 > Relecture avant validation : trame §6.
 
 Monde : 🎬 Cinéma · Mode : « Easter egg » · Durée visée : ≈ 44 s (127 mots, 10 beats)
-Accroche : « Harry Potter : tout est faux. Même les livres de Dumbledore sont des annuaires. » · texte à l'écran : `« TOUT EST FAUX »\nÀ POUDLARD`
+Accroche : « Harry Potter : tout est faux. Même les livres de Dumbledore sont des annuaires. » · texte à l'écran : `HARRY POTTER :\n« TOUT EST FAUX »`
 Avatar : **Uto**, accessoiriste. Skin « Faussaire de Poudlard » (tablier de cuir plein d'outils, crayon derrière l'oreille, lunettes de protection relevées, pistolet à colle ; écharpe orange nouée sous le tablier). Il n'apparaît qu'à partir du beat 02.
 Fil (checkpoints) : GRANDE SALLE → CACHOTS → LE LAC → LE CHÂTEAU. Chaque faux est une case d'**inventaire** qui se retourne de « magique » à « vrai » avec l'étiquette FAUX d'Uto.
 
 ## Choix d'écriture
 
 - **Accroche.** Elle met en avant « tout est faux » (demande de l'utilisateur), avec des guillemets à l'écran qui assument l'exagération, puis la preuve concrète tout de suite : l'annuaire. La variante retenue dit « Harry Potter » dès le premier mot.
-  - A : « Tout est faux à Poudlard. Les livres de Dumbledore ? Des annuaires. » (11 mots) · écran : `« TOUT EST FAUX »\nÀ POUDLARD`
+  - A : « Tout est faux à Poudlard. Les livres de Dumbledore ? Des annuaires. » (11 mots) · écran : `HARRY POTTER :\n« TOUT EST FAUX »`
   - **B (retenue par l'utilisateur)** : « Harry Potter : tout est faux. Même les livres de Dumbledore sont des annuaires. » (14 mots, la limite dure). Risque : le beat 01 doit tenir en 4 s (`npm run check`). Si la prise dépasse, on retire « Même » (13 mots) avant toute autre coupe. · même écran
   - C : « À Poudlard, tout est faux. Même la bibliothèque de Dumbledore : des annuaires. » (12 mots) · même écran
   - Ancienne piste, sans « tout est faux » : « Harry Potter : les livres de Dumbledore sont des annuaires téléphoniques. »
@@ -36,7 +36,7 @@ Légende UI : `[CARTE]` carte de niveau · `[CP]` checkpoint · `[★]` fait dé
 | 01 | 1. Accroche | Harry Potter : tout est faux. Même les livres de Dumbledore sont des annuaires. | Image 0 : gros plan d'un vieux livre relié en cuir, ouvert. Les pages montrent des colonnes de noms et de numéros de téléphone ; derrière, une étagère de livres anciens dans la pénombre | texte d'accroche (`hook`), aucun HUD |
 | 02 | 2. Lancement | Tu es accessoiriste à Poudlard. Ta mission : rendre magique n'importe quoi. | Atelier d'accessoiriste (nouveau) : établi, pots de peinture, piles d'annuaires ; Uto en skin, pistolet à colle à la main, colle une couverture de cuir sur un annuaire | PRESS START · `[CARTE]` MONDE 3 · CINÉMA · grille d'inventaire vide (5 cases) |
 | 03 | 3. Installation | Dans la Grande Salle, les joyaux des sabliers ? Du plastique, ou du verre ? | Un grand sablier rempli de pierres rouges qui brillent (générique, pas de blason) | `[CP]` GRANDE SALLE · `[?]` PLASTIQUE / VERRE |
-| 04 | 3. Installation | Du verre : des dizaines de milliers de perles, venues d'Inde. | Zoom dans le sablier : les « rubis » deviennent des perles de verre ; Uto colle l'étiquette FAUX, la case 1 se remplit | `[★]` PERLES DE VERRE |
+| 04 | 3. Installation | Du verre : des dizaines de milliers de perles, venues d'Inde. | Zoom dans le sablier : les « rubis » deviennent des perles de verre ; Uto colle l'étiquette FAUX, la case 1 se remplit | réponse du choix (compte comme fait) |
 | 05 | 4. Montée | Les bougies flottantes ? De vraies flammes pendues à des fils… jusqu'à ce qu'ils brûlent. | Plafond sombre, bougies suspendues ; un fil grésille, une bougie tombe sur la table (Uto esquive) | `[★]` BOUGIES TOMBÉES |
 | 06 | 4. Montée | Les bocaux de la classe de potions ? Des os du boucher, cuits au four. | Étagère de bocaux (nouveau) ; Uto en ouvre un : un os, une étiquette de boucherie | `[CP]` CACHOTS · `[★]` OS DE BOUCHER |
 | 07 | 4. Montée | Les mains palmées de Harry, sous l'eau ? Des collants fins pour femme, tendus sur ses mains. | Une main générique palmée sous l'eau (bulles) ; retournement de la case : une paire de collants sur l'établi | `[CP]` LE LAC · `[★]` DES COLLANTS |
