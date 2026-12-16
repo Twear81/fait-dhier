@@ -3,16 +3,17 @@
 > Script écrit en coulant le brief dans la trame : [docs/trame.md](../../docs/trame.md) (squelette §1, accroche §1 bis, placement §3, mode §4).
 > Relecture avant validation : trame §6.
 
-Monde : 🎬 Cinéma · Mode : « Easter egg » · Durée visée : ≈ 44 s (127 mots, 10 beats)
-Accroche : « Harry Potter : tout est faux. Même les livres de Dumbledore sont des annuaires. » · texte à l'écran : `HARRY POTTER :\n« TOUT EST FAUX »`
+Monde : 🎬 Cinéma · Mode : « Easter egg » · Durée visée : ≈ 42 s (122 mots, 10 beats)
+Accroche : « Dans Harry Potter, tout est faux. » · texte à l'écran : `HARRY POTTER :\n« TOUT EST FAUX »`
 Avatar : **Uto**, accessoiriste. Skin « Faussaire de Poudlard » (tablier de cuir plein d'outils, crayon derrière l'oreille, lunettes de protection relevées, pistolet à colle ; écharpe orange nouée sous le tablier). Il n'apparaît qu'à partir du beat 02.
 Fil (checkpoints) : GRANDE SALLE → CACHOTS → LE LAC → LE CHÂTEAU. Chaque faux est une case d'**inventaire** qui se retourne de « magique » à « vrai » avec l'étiquette FAUX d'Uto.
 
 ## Choix d'écriture
 
-- **Accroche.** Elle met en avant « tout est faux » (demande de l'utilisateur), avec des guillemets à l'écran qui assument l'exagération, puis la preuve concrète tout de suite : l'annuaire. La variante retenue dit « Harry Potter » dès le premier mot.
+- **Accroche retenue (2026-12-16, choix de l'utilisateur)** : « Dans Harry Potter, tout est faux. » (6 mots, ≈ 2 s). La promesse d'abord, un peu provocante pour retenir le pouce ; l'image 0 montre déjà la preuve (le grimoire rempli de numéros), et la voix la donne dès le beat 02 (« Les livres de Dumbledore ? Des annuaires. »), qui pose aussi le « tu ».
+- **Pistes précédentes.** Elles mettaient en avant « tout est faux » (demande de l'utilisateur), avec des guillemets à l'écran qui assument l'exagération, puis la preuve concrète tout de suite : l'annuaire. La variante retenue dit « Harry Potter » dès le premier mot.
   - A : « Tout est faux à Poudlard. Les livres de Dumbledore ? Des annuaires. » (11 mots) · écran : `HARRY POTTER :\n« TOUT EST FAUX »`
-  - **B (retenue par l'utilisateur)** : « Harry Potter : tout est faux. Même les livres de Dumbledore sont des annuaires. » (14 mots, la limite dure). Risque : le beat 01 doit tenir en 4 s (`npm run check`). Si la prise dépasse, on retire « Même » (13 mots) avant toute autre coupe. · même écran
+  - B (essayée, abandonnée : ≈ 5 s dans les 3 prises, au-delà des 4 s du check) : « Harry Potter : tout est faux. Même les livres de Dumbledore sont des annuaires. » (14 mots, la limite dure). Risque : le beat 01 doit tenir en 4 s (`npm run check`). Si la prise dépasse, on retire « Même » (13 mots) avant toute autre coupe. · même écran
   - C : « À Poudlard, tout est faux. Même la bibliothèque de Dumbledore : des annuaires. » (12 mots) · même écran
   - Ancienne piste, sans « tout est faux » : « Harry Potter : les livres de Dumbledore sont des annuaires téléphoniques. »
   - L'image 0 reste le livre en cuir ouvert sur des colonnes de numéros : le texte dit « tout est faux », l'image montre le premier faux.
@@ -33,8 +34,8 @@ Légende UI : `[CARTE]` carte de niveau · `[CP]` checkpoint · `[★]` fait dé
 
 | # | Acte | Voix off | Visuel | UI |
 |---|---|---|---|---|
-| 01 | 1. Accroche | Harry Potter : tout est faux. Même les livres de Dumbledore sont des annuaires. | Image 0 : gros plan d'un vieux livre relié en cuir, ouvert. Les pages montrent des colonnes de noms et de numéros de téléphone ; derrière, une étagère de livres anciens dans la pénombre | texte d'accroche (`hook`), aucun HUD |
-| 02 | 2. Lancement | Tu es accessoiriste à Poudlard. Ta mission : rendre magique n'importe quoi. | Atelier d'accessoiriste (nouveau) : établi, pots de peinture, piles d'annuaires ; Uto en skin, pistolet à colle à la main, colle une couverture de cuir sur un annuaire | PRESS START · `[CARTE]` MONDE 3 · CINÉMA · grille d'inventaire vide (5 cases) |
+| 01 | 1. Accroche | Dans Harry Potter, tout est faux. | Image 0 : gros plan d'un vieux livre relié en cuir, ouvert. Les pages montrent des colonnes de noms et de numéros de téléphone ; derrière, une étagère de livres anciens dans la pénombre | texte d'accroche (`hook`), aucun HUD |
+| 02 | 2. Lancement | Les livres de Dumbledore ? Des annuaires. Tu es l'accessoiriste qui les relie en cuir. | Atelier d'accessoiriste (nouveau) : établi, pots de peinture, piles d'annuaires ; Uto en skin, pistolet à colle à la main, colle une couverture de cuir sur un annuaire | PRESS START · `[CARTE]` MONDE 3 · CINÉMA · grille d'inventaire vide (5 cases) |
 | 03 | 3. Installation | Dans la Grande Salle, les joyaux des sabliers ? Du plastique, ou du verre ? | Un grand sablier rempli de pierres rouges qui brillent (générique, pas de blason) | `[CP]` GRANDE SALLE · `[?]` PLASTIQUE / VERRE |
 | 04 | 3. Installation | Du verre : des dizaines de milliers de perles, venues d'Inde. | Zoom dans le sablier : les « rubis » deviennent des perles de verre ; Uto colle l'étiquette FAUX, la case 1 se remplit | réponse du choix (compte comme fait) |
 | 05 | 4. Montée | Les bougies flottantes ? De vraies flammes pendues à des fils… jusqu'à ce qu'ils brûlent. | Plafond sombre, bougies suspendues ; un fil grésille, une bougie tombe sur la table (Uto esquive) | `[★]` BOUGIES TOMBÉES |
@@ -44,7 +45,7 @@ Légende UI : `[CARTE]` carte de niveau · `[CP]` checkpoint · `[★]` fait dé
 | 09 | 6. Chute | Vu de loin : une maquette vingt-quatre fois plus petite, avec deux mille cinq cents lumières. | Le dézoom continue : le château tient sur des tréteaux dans un hangar, et Uto, géant à côté, pose l'étiquette FAUX sur la plus haute tour. Étiquettes : 1/24 · 15 M · 2 500 LUMIÈRES | `[★]` UNE MAQUETTE |
 | 10 | 7. Boucle | Maintenant, à toi de trouver les faux. | Inventaire complet (5 cases FAUX) ; NIVEAU TERMINÉ, SKIN DÉBLOQUÉ « Faussaire de Poudlard », logo | NIVEAU TERMINÉ · ⏳ 5/5 |
 
-Mots par acte : accroche 14 · lancement 12 · installation 25 · montée 44 · retournement 9 · chute 16 · boucle 7 = **127 mots**, soit ≈ 44 s à 2,9 mots/s.
+Mots par acte : accroche 6 · lancement 15 · installation 25 · montée 44 · retournement 9 · chute 16 · boucle 7 = **122 mots**, soit ≈ 42 s à 2,9 mots/s.
 Note : l'annuaire de l'accroche n'a pas de case d'inventaire (aucune UI au beat 01). Au beat 02, Uto le fabrique sous nos yeux. À voir à la direction visuelle : une 6ᵉ case pré-remplie, ou non.
 
 ## Texte envoyé au TTS
@@ -52,8 +53,8 @@ Note : l'annuaire de l'accroche n'a pas de case d'inventaire (aucune UI au beat 
 (« Uto » s'écrit « Uteau » ; sigles épelés ; nombres en lettres. Une ligne par beat.)
 
 ```
-Harry Potter : tout est faux. Même les livres de Dumbledore sont des annuaires.
-Tu es accessoiriste à Poudlard. Ta mission : rendre magique n'importe quoi.
+Dans Harry Potter, tout est faux.
+Les livres de Dumbledore ? Des annuaires. Tu es l'accessoiriste qui les relie en cuir.
 Dans la Grande Salle, les joyaux des sabliers ? Du plastique, ou du verre ?
 Du verre : des dizaines de milliers de perles, venues d'Inde.
 Les bougies flottantes ? De vraies flammes pendues à des fils… jusqu'à ce qu'ils brûlent.
