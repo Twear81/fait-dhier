@@ -108,6 +108,13 @@ export const PressFlash: React.FC<{at: number; dur: number}> = ({at, dur}) => {
 };
 
 /* ---------------- Level card (banner zone) ---------------- */
+/** Taille du titre de la carte de niveau : 112 px, réduite (multiple de U) seulement si le titre déborderait de la carte (≈ 0,36 em par caractère en police d'UI). */
+const titleSize = (title: string) => {
+  const room = CONTENT_W - 8 * U;
+  const fit = Math.floor(room / ([...title].length * 0.36) / U) * U;
+  return Math.min(112, fit);
+};
+
 export const LevelCard: React.FC<{at: number; dur: number; world?: string; title: string}> = ({at, dur, world, title}) => {
   const th = useTheme();
   const A = th.accent;
@@ -125,7 +132,7 @@ export const LevelCard: React.FC<{at: number; dur: number; world?: string; title
         <PixelSprite rows={th.world.icon.rows} legend={th.world.icon.legend} scale={6} outline={false} />
       </div>
       <div style={{...labelText(32, 'cream'), position: 'absolute', left: 96, top: 16}}>{world ?? `MONDE ${th.world.number} · ${th.world.label.toUpperCase()}`}</div>
-      <div style={{...text(112, 'cream'), position: 'absolute', width: CONTENT_W, textAlign: 'center', top: 80, textShadow: `${U}px ${U}px 0 ${PAL[th.levelCard.shadow]}`}}>{title}</div>
+      <div style={{...text(titleSize(title), 'cream'), position: 'absolute', width: CONTENT_W, textAlign: 'center', top: 80 + Math.round((112 - titleSize(title)) / 2 / U) * U, textShadow: `${U}px ${U}px 0 ${PAL[th.levelCard.shadow]}`}}>{title}</div>
       <div style={{position: 'absolute', left: 0, bottom: 0, width: CONTENT_W, height: U, background: PAL[A]}} />
     </Panel>
   );

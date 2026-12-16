@@ -1,4 +1,4 @@
-import {beadsScene, candlesScene, castleScene, hookScene, hourglassScene, jarsScene, lakeScene, workshopScene} from './scenes';
+import {candlesScene, castleScene, hookScene, hourglassScene, jarsScene, lakeScene, workshopScene} from './scenes';
 import {defineEpisode} from '../../../engine/core/defineEpisode';
 import {endScene} from '../../../engine/core/scenes';
 import {utoActor} from '../../../engine/core/sprites/utoSkin';
@@ -69,7 +69,9 @@ export default defineEpisode({
       },
       {
         ...spec('04'),
-        scene: beadsScene({reveal: at('04', 'verre'), slap: at('04', 'perles'), inde: at('04', 'venues'), fills}),
+        // même plan que le beat 03, sans fondu : une loupe se pose sur le verre
+        dissolve: false,
+        scene: hourglassScene({fills, lens: {start: T('04').start, reveal: at('04', 'verre'), slap: at('04', 'perles'), inde: at('04', 'venues')}}),
         hl: ['perles', "d'inde"],
         ui: [{type: 'choice', at: T('04').start, dur: 1.4, options: ['PLASTIQUE', 'VERRE'], correct: 1, revealAt: at('04', 'verre')}],
       },

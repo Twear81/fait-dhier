@@ -199,8 +199,72 @@ const drawStoneHall = (ctx: Ctx, sec: number) => {
   [[14, 104, 0], [34, 126, 1], [146, 100, 2], [164, 124, 3]].forEach(([x, y, k]) => floatingCandle(ctx, x, y, ta, k));
 };
 
-/** Beat 03 : le grand sablier en laiton rempli de « rubis » qui coulent et scintillent, seul au centre (cible unique). */
-export const hourglassScene = (o: {fills: Fills}): Scene => ({
+/** La loupe : centre et rayon de verre (le cercle reste entre la barre d'inventaire et le rebord de pierre). */
+const LENS = {x: 90, y: 140, r: 40};
+
+/** Remplit `fn` dans le disque de centre (cx, cy) et de rayon r, découpé ligne par ligne (bord net, sur la grille). */
+const inDisc = (ctx: Ctx, cx: number, cy: number, r: number, fn: () => void) => {
+  ctx.save();
+  ctx.beginPath();
+  for (let dy = -r; dy <= r; dy++) {
+    const half = Math.round(Math.sqrt(r * r - dy * dy));
+    ctx.rect(cx - half, cy + dy, half * 2 + 1, 1);
+  }
+  ctx.clip();
+  fn();
+  ctx.restore();
+};
+
+type Lens = {start: number; reveal: number; slap: number; inde: number};
+
+/**
+ * La loupe posée sur le verre du sablier (beat 04) : elle grossit depuis le centre à `start` ; dedans, les « rubis » en très gros plan.
+ * À `reveal` (« verre »), un balayage les change en perles rondes percées ; à `slap` (« perles »), l'étiquette FAUX ;
+ * à `inde` (« venues »), une étiquette de sac « INDE ».
+ */
+const drawLens = (ctx: Ctx, sec: number, o: Lens) => {
+  const r = Math.round(LENS.r * easeInOut(prog(sec, o.start, 0.35)));
+  if (r < 2) return;
+  const {x: cx, y: cy} = LENS;
+  // le manche, puis la monture en laiton
+  for (let k = 0; k < 4; k++) line(ctx, k < 2 ? 'wood3' : 'wood2', cx + Math.round(r * 0.7) + k, cy + Math.round(r * 0.7), cx + Math.round(r * 0.7) + 22 + k, cy + Math.round(r * 0.7) + 22);
+  ellipse(ctx, 'wood1', cx, cy, r + 3, r + 3);
+  ellipse(ctx, 'blond', cx, cy, r + 2, r + 2);
+  const sweep = prog(sec, o.reveal, 0.4);
+  inDisc(ctx, cx, cy, r, () => {
+    rect(ctx, 'stage1', cx - r, cy - r, r * 2 + 1, r * 2 + 1);
+    const s = r / LENS.r; // les perles grossissent avec la loupe
+    for (let row = -4; row <= 4; row++) {
+      const y = Math.round(cy + row * 13 * s);
+      const ruby = sweep < (row + 5) / 9;
+      for (let col = -4; col <= 4; col++) {
+        const x = Math.round(cx + (col * 14 + (row % 2 ? 7 : 0)) * s);
+        if (s > 0.6) bead(ctx, x, y, ruby);
+        else px(ctx, 'roofRed', x, y);
+      }
+    }
+    if (sweep > 0 && sweep < 1) rect(ctx, 'spot1', cx - r, Math.round(cy - r + sweep * 2 * r), 2 * r + 1, 1); // la ligne de balayage
+    aRect(ctx, 'sky1', 0.1, cx - r, cy - r, 2 * r + 1, 2 * r + 1);
+    aRect(ctx, 'snow', 0.3, cx - r + 10, cy - r, 3, 2 * r + 1); // reflet du verre
+  });
+  fauxLabel(ctx, cx, cy, sec, o.slap);
+  // l'étiquette de sac « INDE », qui glisse depuis la droite
+  const ip = prog(sec, o.inde, 0.3);
+  if (ip > 0) {
+    const tw = glyphsWidth('INDE') + 6;
+    const x = Math.round(lerp(W + 2, 150 - tw / 2, easeInOut(ip)));
+    rect(ctx, 'wood3', x, 100, tw, 11);
+    rect(ctx, 'ply1', x + 1, 101, tw - 2, 9);
+    glyphs(ctx, 'INDE', x + 3, 103, 'wood3');
+    line(ctx, 'sep2', x - 5, 96, x, 102); // la ficelle
+  }
+};
+
+/**
+ * Beats 03 et 04 : le grand sablier en laiton rempli de « rubis » qui coulent et scintillent, seul au centre (cible unique).
+ * Avec `lens` (beat 04, enchaîné sans fondu), une loupe se pose sur le verre et montre les perles.
+ */
+export const hourglassScene = (o: {fills: Fills; lens?: Lens}): Scene => ({
   id: 'pf:hourglass',
   draw: (ctx, e) => {
     drawStoneHall(ctx, e.sec);
@@ -210,59 +274,25 @@ export const hourglassScene = (o: {fills: Fills}): Scene => ({
     }
     ctx.globalAlpha = 1;
     hourglass(ctx, ambient(140, e.sec));
+    if (o.lens) drawLens(ctx, e.sec, o.lens);
     rect(ctx, 'r3', 0, 192, W, 7); // le rebord de pierre
     rect(ctx, 'r1', 0, 192, W, 1);
     inventory(ctx, e.sec, o.fills);
     floor(ctx, 'r3');
     vignette(ctx, 0.3);
   },
-  spans: (b) => fillSpans(o.fills, b),
-});
-
-/* ---------------- S3 bis : les perles au très gros plan (beat 04) ---------------- */
-
-/**
- * Beat 04 : au travers du verre, les « rubis » en très gros plan. À `reveal` (« verre »), un balayage de haut en bas
- * les change en perles rondes percées d'un trou ; à `slap` (« perles »), l'étiquette FAUX ; à `inde` (« venues »), une étiquette de sac « INDE ».
- */
-export const beadsScene = (o: {reveal: number; slap: number; inde: number; fills: Fills}): Scene => ({
-  id: 'pf:beads',
-  draw: (ctx, e) => {
-    rect(ctx, 'stage1', 0, 0, W, 199);
-    const sweep = prog(e.sec, o.reveal, 0.4);
-    for (let r = 0; r < 8; r++) {
-      const y = 98 + r * 13;
-      const ruby = sweep < (r + 1) / 8;
-      for (let x = r % 2 ? 1 : 8; x < W + 6; x += 14) bead(ctx, x, y, ruby);
-    }
-    // le verre : reflets verticaux
-    aRect(ctx, 'sky1', 0.1, 0, 90, W, 109);
-    aRect(ctx, 'snow', 0.35, 14, 90, 3, 109);
-    aRect(ctx, 'snow', 0.2, 20, 90, 1, 109);
-    aRect(ctx, 'snow', 0.25, 160, 90, 2, 109);
-    if (sweep > 0 && sweep < 1) rect(ctx, 'spot1', 0, Math.round(92 + sweep * 106), W, 1); // la ligne de balayage
-    fauxLabel(ctx, 90, 142, e.sec, o.slap);
-    // l'étiquette de sac « INDE », qui glisse depuis la droite
-    const ip = prog(e.sec, o.inde, 0.3);
-    if (ip > 0) {
-      const tw = glyphsWidth('INDE') + 6;
-      const x = Math.round(lerp(W + 2, 148 - tw / 2, easeInOut(ip)));
-      rect(ctx, 'wood3', x, 176, tw, 11);
-      rect(ctx, 'ply1', x + 1, 177, tw - 2, 9);
-      glyphs(ctx, 'INDE', x + 3, 179, 'wood3');
-      line(ctx, 'sep2', x - 6, 170, x, 178); // la ficelle
-    }
-    inventory(ctx, e.sec, o.fills);
-    floor(ctx);
-    vignette(ctx, 0.3);
-  },
   spans: (b) => [
-    {what: 'rubis → perles', start: o.reveal, end: o.reveal + 0.4},
-    {what: 'étiquette FAUX', start: o.slap, end: o.slap + SLAP},
-    {what: 'étiquette INDE', start: o.inde, end: o.inde + 0.3},
+    ...(o.lens
+      ? [
+          {what: 'loupe', start: o.lens.start, end: o.lens.start + 0.35},
+          {what: 'rubis → perles', start: o.lens.reveal, end: o.lens.reveal + 0.4},
+          {what: 'étiquette FAUX', start: o.lens.slap, end: o.lens.slap + SLAP},
+          {what: 'étiquette INDE', start: o.lens.inde, end: o.lens.inde + 0.3},
+        ]
+      : []),
     ...fillSpans(o.fills, b),
   ],
-  sfx: () => [{at: o.slap, name: 'pop' as SfxName}],
+  sfx: () => (o.lens ? [{at: o.lens.slap, name: 'pop' as SfxName}] : []),
 });
 
 /* ---------------- S4 : les bougies flottantes (beat 05) ---------------- */
