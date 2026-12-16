@@ -230,7 +230,7 @@ export const chaosScene = (o: {bag: number}): Scene => ({
       rect(ctx, 'sky1', 88 + side * 5 - (side > 0 ? 1 : 0), FEET - 23 + Math.round(ty), 2, 2);
     }
     // « l'acteur » et son sac en papier (de profil vers la gauche)
-    drawBig(ctx, 146, FEET, {outfit: 'actorDenim', skin: 1, age: 'adult', t: e.f + 11, flip: true});
+    drawBig(ctx, 146, FEET, {outfit: 'paxtonLovett', skin: 1, age: 'adult', t: e.f + 11, flip: true});
     if (e.sec >= o.bag) {
       const breath = (Math.sin((e.sec - o.bag) * 7) + 1) / 2;
       const bw = 7 + Math.round(breath * 4);
@@ -249,12 +249,12 @@ export const chaosScene = (o: {bag: number}): Scene => ({
 
 /* ---------------- S5 : le fauteuil du réalisateur (beat 07) ---------------- */
 
-/** Un stylo pixel 9 × 2 (pointe à gauche). */
+/** Un stylo pixel 9 × 2, pointe à droite (il vole de la gauche vers le bras). Corps rouge : lisible sur la chemise bleu clair. */
 const pen = (ctx: Ctx, x: number, y: number) => {
-  px(ctx, 'ink', x, y);
-  rect(ctx, 'metal1', x + 1, y, 2, 1);
-  rect(ctx, 'chromaBlue', x + 3, y, 6, 2);
-  px(ctx, 'navy', x + 8, y - 1);
+  rect(ctx, 'roofRed', x, y, 6, 2);
+  px(ctx, 'redShade', x, y - 1);
+  rect(ctx, 'metal1', x + 6, y, 2, 1);
+  px(ctx, 'ink', x + 8, y);
 };
 
 const CHAIR_X = 104;
@@ -268,7 +268,7 @@ const Ouch: React.FC<{sec: number; at: number}> = ({sec, at}) =>
   );
 
 /**
- * Beat 07 : le moniteur sur pied et le fauteuil du réalisateur ; « le réalisateur » (casquette, type sans ressemblance)
+ * Beat 07 : le moniteur sur pied et le fauteuil du réalisateur ; James Cameron (chemise en chambray, barbe grise, d'après les photos de 1996)
  * tangue sur sa chaise. À `stab`, un stylo surgit de la gauche et se plante dans son bras : « AÏE ».
  */
 export const directorScene = (o: {stab: number}): Scene => ({
@@ -283,13 +283,13 @@ export const directorScene = (o: {stab: number}): Scene => ({
     aRect(ctx, 'haze1', 0.5, 140, 124, 20, 6);
     const sway = Math.round(Math.sin(e.sec * 2.6) * 2);
     chairBack(ctx, CHAIR_X, FEET);
-    drawSeated(ctx, CHAIR_X + sway, FEET - CHAIR_SEAT, FEET, {outfit: 'directorCap', skin: 1, age: 'adult', t: e.f + 5, glasses: true});
+    drawSeated(ctx, CHAIR_X + sway, FEET - CHAIR_SEAT, FEET, {outfit: 'cameron96', skin: 1, age: 'adult', t: e.f + 5, beard: true});
     chairFront(ctx, CHAIR_X, FEET);
     dizzy(ctx, CHAIR_X + sway, FEET - CHAIR_SEAT - 36, e.sec);
     const p = prog(e.sec, o.stab, 0.25);
     if (p > 0) {
-      const tx = CHAIR_X - 14 + sway;
-      const ty = FEET - CHAIR_SEAT - 14;
+      const tx = CHAIR_X - 30 + sway; // pointe dans le haut du bras gauche
+      const ty = FEET - CHAIR_SEAT - 11;
       big(ctx, Math.round(tx - 70 * (1 - easeOut(p))), ty, (c) => pen(c, 0, 0));
     }
     vignette(ctx, 0.25);
