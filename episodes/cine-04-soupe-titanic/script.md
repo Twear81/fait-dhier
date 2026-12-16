@@ -44,7 +44,7 @@ Légende UI : `[CARTE]` carte de niveau · `[CP]` checkpoint · `[★]` fait dé
 | 08 | 4. Montée | Bilan : plus de cinquante personnes à l'hôpital. | Façade d'hôpital de nuit (nouveau), file d'ambulances aux gyrophares, compteur qui grimpe jusqu'à 50+ | `[CP]` HÔPITAL · `[★]` 50 À L'HÔPITAL |
 | 09 | 5. Retournement | Mais le coupable ? Trente ans plus tard, personne ne sait qui a fait le coup. | Bureau d'enquête (nouveau) : dossier « SOUPE · 1996 », tampon rouge « NON RÉSOLU » qui claque | `[CP]` ENQUÊTE · `[★]` NON RÉSOLU |
 | 10 | 6. Chute | Seul indice de la police : il n'était sans doute pas du coin. | Silhouette « SUSPECT ? » vide dans le dossier, une flèche qui sort de la carte du Canada | aucun pop |
-| 11 | 7. Boucle | Et toi, tu reprends de la soupe ? | Uto regarde son bol, hésite ; NIVEAU TERMINÉ, SKIN DÉBLOQUÉ « Rescapé de la soupe », logo | NIVEAU TERMINÉ · ⏳ 4/4 |
+| 11 | 7. Boucle | Et toi, tu reprends de la soupe ? | Uto regarde son bol, hésite ; NIVEAU TERMINÉ, SKIN DÉBLOQUÉ « Rescapé de la soupe », logo | NIVEAU TERMINÉ · ⏳ 5/5 |
 
 Mots par acte : accroche 10 · lancement 9 · installation 36 · montée 33 · retournement 15 · chute 12 · boucle 7 = **122 mots**, soit ≈ 42 s à 2,9 mots/s.
 
