@@ -31,6 +31,7 @@ export default defineEpisode({
     const {at, spec, T} = t;
     const logoAt = t.voiceEnd - 0.1;
     const cardEnd = at('02', 'un') - 0.2;
+    const choiceAt = T('03').start + CHECKPOINT_DUR;
 
     return [
       // ACTE 1 : accroche (le texte d'accroche est placé par le moteur, aucune UI de jeu)
@@ -39,7 +40,7 @@ export default defineEpisode({
       {
         ...spec('02'),
         words: show(spec('02').words, ['deux', 'mètres', 'huit'], '2,08 m'),
-        scene: rulerScene({mark: at('02', 'doublure'), big: at('02', 'huit')}),
+        scene: rulerScene({mark: at('02', 'doublure'), big: at('02', 'rugbyman')}),
         hl: ['doublure', 'rugbyman', '2,08'],
         ui: [
           {type: 'pressFlash', at: T('02').start, dur: 0.3},
@@ -53,14 +54,18 @@ export default defineEpisode({
         hl: ['cabane', 'deux'],
         ui: [
           {type: 'checkpoint', at: T('03').start, dur: CHECKPOINT_DUR, label: 'LA CABANE'},
-          {type: 'choice', at: at('03', 'construite'), dur: T('04').start - at('03', 'construite') + 0.6, options: ['1 FOIS', '2 FOIS'], correct: 1, revealAt: T('04').start},
         ],
       },
       {
         ...spec('04'),
-        scene: twoHutsScene({small: at('04', 'petite'), big: at('04', 'géante')}),
+        scene: twoHutsScene({small: T('04').start, big: at('04', 'géante')}),
         hl: ['petite', 'géante', 'minuscules'],
-        ui: [{type: 'fact', at: at('04', 'minuscules') - 0.3, label: '2 CABANES'}],
+        ui: [
+          // Le choix est posé pendant le beat 03 (juste après le checkpoint) mais rattaché ici :
+          // la réponse « Deux » ouvre le beat 04, le dévoilement doit tomber sur ce mot.
+          {type: 'choice', at: choiceAt, dur: at('04', 'deux') + 1.2 - choiceAt, options: ['1 FOIS', '2 FOIS'], correct: 1, revealAt: at('04', 'deux')},
+          {type: 'fact', at: at('04', 'minuscules') - 0.3, label: '2 CABANES'},
+        ],
       },
       // ACTE 4 : montée
       {
@@ -85,7 +90,7 @@ export default defineEpisode({
       // ACTE 5 : retournement
       {
         ...spec('07'),
-        scene: headScene({light: at('07', 'visage')}),
+        scene: headScene({light: T('07').start + 0.1}),
         hl: ['visage'],
         ui: [{type: 'checkpoint', at: T('07').start, dur: CHECKPOINT_DUR, label: 'LA TÊTE'}],
       },
