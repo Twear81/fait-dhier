@@ -58,7 +58,7 @@ export default defineEpisode({
       },
       {
         ...spec('04'),
-        scene: twoHutsScene({small: T('04').start, big: at('04', 'géante')}),
+        scene: twoHutsScene({small: at('04', 'petite'), big: at('04', 'géante')}),
         hl: ['petite', 'géante', 'minuscules'],
         ui: [
           // Le choix est posé pendant le beat 03 (juste après le checkpoint) mais rattaché ici :

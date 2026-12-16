@@ -172,7 +172,7 @@ const giantSet = (ctx: Ctx, e: Env) => {
 export const twoHutsScene = (o: {small: number; big: number}): Scene => ({
   id: 'hg:twohuts',
   draw: (ctx, e) => {
-    rect(ctx, 'nightA', 0, 0, W, H);
+    drawHutWide(ctx, e.sec); // la cabane du beat 03 reste à l'écran jusqu'à « petite »
     const ps = easeOut(prog(e.sec, o.small, 0.4));
     const pb = easeOut(prog(e.sec, o.big, 0.4));
     if (ps > 0) {
@@ -187,7 +187,7 @@ export const twoHutsScene = (o: {small: number; big: number}): Scene => ({
       giantSet(ctx, e);
       ctx.restore();
     }
-    rect(ctx, 'ink', SPLIT, PANEL_TOP, 1, H - PANEL_TOP);
+    if (ps > 0) rect(ctx, 'ink', SPLIT, PANEL_TOP, 1, H - PANEL_TOP);
     vignette(ctx, 0.25);
   },
   spans: () => [
