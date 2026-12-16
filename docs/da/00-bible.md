@@ -180,6 +180,7 @@ Chaque monde peut ajouter ses propres sons d'ambiance.
 - [ ] Aucune animation coupée par le beat suivant (`npm run check`).
 - [ ] L'accent orange n'apparaît que sur Uto, le sablier et les infos clés.
 - [ ] Toits, perspectives et objets dans le bon sens (relire chaque still).
+- [ ] Personnages évoqués, décors et objets reconnaissables comparés à des images de référence trouvées sur internet (listées dans `direction.md`), jamais dessinés de mémoire.
 - [ ] Image 0 = vignette : texte d'accroche en place, une seule image, la cible en grand, ni HUD ni PRESS START (`npm run still -- <slug> 0`).
 - [ ] Accroche lisible sans le son dès la première image.
 - [ ] Niveaux audio conformes, SFX discrets.

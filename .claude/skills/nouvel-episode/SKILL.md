@@ -77,6 +77,11 @@ Passer ensuite le **test du sujet** (§0) : si une case manque, le dire franchem
 - **ARRÊT** : script validé.
 
 ### 4. Direction visuelle
+**Avant de dessiner, chercher des images de référence sur internet** pour chaque personnage évoqué, décor et objet reconnaissable
+(photos du film, du lieu ou de l'objet réel : wiki, Studio Tour, presse ; pas de fan art ni d'illustration de jeu).
+Les télécharger dans le scratchpad, **les ouvrir et les regarder**, puis noter dans `direction.md` (§ « Références ») ce qui doit se reconnaître
+(silhouette, couleurs, matières, forme du toit…) avec le lien. Ne jamais dessiner de mémoire. Relire chaque still en le comparant à ces images.
+
 Livrer :
 - la liste des scènes, en distinguant les scènes réutilisées du kit (`engine/themes/<monde>/scenes`) et les nouvelles (dans l'épisode) ;
 - le skin d'Uto ;

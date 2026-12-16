@@ -9,7 +9,7 @@ Le skill `/nouvel-episode` (`.claude/skills/nouvel-episode/`) guide ces étapes 
 | 1 | **Création** | Claude | `npm run new -- <slug>`, ce qui crée `episodes/<slug>/` | — |
 | 2 | **Brief** | toi + Claude | `brief.md` rempli (angle, faits classés, « tu », mode, skin) | toi |
 | 3 | **Script et fact-check** | Claude | `script.md` : le brief coulé dans la [trame](trame.md) (beats, bloc TTS, tableau des sources) | toi |
-| 4 | **Direction visuelle** | Claude | liste des scènes (réutilisées du kit ou nouvelles), skin d'Uto, **still de l'image 0** (la vignette de l'accroche) | toi |
+| 4 | **Direction visuelle** | Claude | **images de référence vérifiées sur internet** (personnages évoqués, décors, objets), liste des scènes (réutilisées du kit ou nouvelles), skin d'Uto, **still de l'image 0** (la vignette de l'accroche) | toi |
 | 5 | **Voix** | Claude | `npm run tts -- <slug>` (3 prises), puis `npm run align -- <slug> <prise>` | toi (écoute de la prise) |
 | 6 | **Animation** | Claude (+ sous-agent) | `episodes/<slug>/video/`, nouvelles scènes, `npm run check` au vert | — |
 | 7 | **Revue** | Claude puis toi | stills de chaque beat relus, `npm run render`, ce qui donne `out/<slug>/<slug>_vNN.mp4` | toi |
