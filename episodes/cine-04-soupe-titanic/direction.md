@@ -61,7 +61,7 @@ La cantine de cine-02 ne convient pas non plus : c'était la cantine d'un lycée
 | S5 | **Le fauteuil du réalisateur** | 07 | Fauteuil du kit, moniteur sur pied. Le PNJ « le réalisateur » (casquette, sans barbe ni sosie) tangue sur sa chaise. Sur « stylo », un **stylo pixel** surgit de la gauche, avec un « AÏE » en bulle | **nouvelle**, épisode (avec le kit) |
 | S6 | **L'hôpital** | 08 | Façade d'un hôpital de nuit, enseigne générique « URGENCES », file de trois ambulances aux gyrophares rouge et bleu. Un compteur pixel grimpe de 0 à « 50+ » | **nouvelle**, épisode |
 | S7 | **Le dossier** | 09, 10 | Bureau d'enquête sous une lampe : dossier « SOUPE · 1996 », une photo de la marmite agrafée. Beat 09 : le tampon rouge **« NON RÉSOLU »** claque. Beat 10 : une fiche « SUSPECT » avec une silhouette vide et un « ? », et une flèche en pointillés qui sort du cadre (le coupable « pas du coin ») | **nouvelle**, épisode |
-| S8 | Écran de fin | 11 | NIVEAU TERMINÉ, ⏳ 5/5, SKIN DÉBLOQUÉ « Rescapé de la soupe », logo | core `endScene` |
+| S8 | Écran de fin | 11 | NIVEAU TERMINÉ, ⏳ 4/4, SKIN DÉBLOQUÉ « Rescapé de la soupe », logo | core `endScene` |
 
 **Promotion à surveiller** : la silhouette d'équipe (`crewSilhouette`) et le tampon de dossier pourront servir à d'autres anecdotes de tournage. On les laisse dans l'épisode tant qu'un second épisode du monde ne les réutilise pas.
 
@@ -70,10 +70,10 @@ La cantine de cine-02 ne convient pas non plus : c'était la cantine d'un lycée
 | # | UI | Zone |
 |---|---|---|
 | 01 | texte d'accroche « TITANIC : / SOUPE DROGUÉE » seul, aucun HUD | bannière |
-| 02 | PRESS START (0,3 s), carte de niveau « MONDE 3 · CINÉMA · La soupe de Titanic », checkpoint « CANTINE » ; le HUD entre (⏳ 0/5) | plein écran · bannière |
+| 02 | PRESS START (0,3 s), carte de niveau « MONDE 3 · CINÉMA · La soupe de Titanic », checkpoint « CANTINE » ; le HUD entre (⏳ 0/4) | plein écran · bannière |
 | 03 | aucun pop | — |
-| 04 | checkpoint « PLATEAU », choix « COQUILLAGES / DROGUE » (réponse au beat 05, sur « PCP ») | bannière |
-| 05 | ⏳ FAIT DÉBLOQUÉ « DU PCP » | bannière |
+| 04 | checkpoint « PLATEAU » | bannière |
+| 05 | choix « COQUILLAGES / DROGUE » (réponse sur « PCP »), puis mot-clé « DU PCP » | bannière |
 | 06 | aucun pop | — |
 | 07 | ⏳ FAIT DÉBLOQUÉ « UN STYLO » | bannière |
 | 08 | checkpoint « HÔPITAL », ⏳ FAIT DÉBLOQUÉ « 50 À L'HÔPITAL » | bannière |
@@ -81,7 +81,7 @@ La cantine de cine-02 ne convient pas non plus : c'était la cantine d'un lycée
 | 10 | aucun pop (on laisse respirer) | — |
 | 11 | écran de fin | plein écran |
 
-4 FAIT DÉBLOQUÉ, 1 choix A/B et 4 checkpoints. Le compteur affiche ⏳ 5 : le choix compte comme un fait, comme dans cine-03.
+3 FAIT DÉBLOQUÉ, 1 choix A/B et 4 checkpoints. Le compteur affiche ⏳ 4 : le choix compte comme un fait, comme dans cine-03. Le choix est dans le beat 05 (un pop ne peut pas chevaucher deux beats) et « DU PCP » devient un mot-clé.
 
 ## 6. Image 0 (vignette)
 

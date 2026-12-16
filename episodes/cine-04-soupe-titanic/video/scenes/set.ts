@@ -78,3 +78,25 @@ export const drawTable = (ctx: Ctx) => {
   rect(ctx, 'ply2', 0, TABLE_Y + 3, W, H - TABLE_Y - 3);
   for (let y = TABLE_Y + 12; y < H; y += 14) rect(ctx, 'wood2', 0, y, W, 1);
 };
+
+/** Le devant du quai (sous les sous-titres : fixe) : dalles de béton et bord en bois. */
+export const drawQuayFront = (ctx: Ctx) => {
+  rect(ctx, 'stage2', 0, TABLE_Y, W, H - TABLE_Y);
+  for (let y = TABLE_Y + 10; y < H; y += 16) rect(ctx, 'stage1', 0, y, W, 1);
+  for (let x = 0; x < W; x += 30) rect(ctx, 'stage1', x, TABLE_Y, 1, H - TABLE_Y);
+};
+
+/** Caméra de cinéma sur trépied, pieds au sol en (x, floor). */
+export const tripodCamera = (ctx: Ctx, x: number, floor: number) => {
+  line(ctx, 'metal2', x, floor - 30, x - 9, floor);
+  line(ctx, 'metal2', x, floor - 30, x + 9, floor);
+  line(ctx, 'metal2', x, floor - 30, x, floor);
+  rect(ctx, 'stage1', x - 12, floor - 44, 22, 14);
+  rect(ctx, 'stage3', x - 11, floor - 43, 20, 2);
+  rect(ctx, 'metal2', x - 18, floor - 41, 6, 8); // objectif
+  rect(ctx, 'metal1', x - 18, floor - 40, 1, 6);
+  for (const dx of [-6, 4]) {
+    rect(ctx, 'stage1', x + dx - 4, floor - 54, 9, 9); // bobines
+    rect(ctx, 'metal2', x + dx, floor - 50, 1, 1);
+  }
+};

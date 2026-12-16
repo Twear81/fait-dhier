@@ -1,0 +1,690 @@
+{
+ "duration": 38.16,
+ "beats": [
+  {
+   "id": "01",
+   "words": [
+    {
+     "w": "Le",
+     "start": 0.0,
+     "end": 0.14
+    },
+    {
+     "w": "tournage",
+     "start": 0.14,
+     "end": 0.58
+    },
+    {
+     "w": "de",
+     "start": 0.58,
+     "end": 0.68
+    },
+    {
+     "w": "Titanic ?",
+     "start": 0.68,
+     "end": 0.94
+    },
+    {
+     "w": "Toute",
+     "start": 1.585,
+     "end": 1.76
+    },
+    {
+     "w": "l'équipe",
+     "start": 1.94,
+     "end": 2.2
+    },
+    {
+     "w": "droguée",
+     "start": 2.2,
+     "end": 2.6
+    },
+    {
+     "w": "par",
+     "start": 2.6,
+     "end": 2.74
+    },
+    {
+     "w": "une",
+     "start": 2.74,
+     "end": 2.88
+    },
+    {
+     "w": "soupe.",
+     "start": 2.88,
+     "end": 3.15
+    }
+   ]
+  },
+  {
+   "id": "02",
+   "words": [
+    {
+     "w": "Tu",
+     "start": 3.704,
+     "end": 3.76
+    },
+    {
+     "w": "es",
+     "start": 3.76,
+     "end": 3.88
+    },
+    {
+     "w": "machiniste,",
+     "start": 3.88,
+     "end": 4.42
+    },
+    {
+     "w": "une",
+     "start": 4.42,
+     "end": 4.7
+    },
+    {
+     "w": "nuit",
+     "start": 4.7,
+     "end": 4.86
+    },
+    {
+     "w": "d'août",
+     "start": 4.98,
+     "end": 5.1
+    },
+    {
+     "w": "mille",
+     "start": 5.1,
+     "end": 5.39
+    },
+    {
+     "w": "neuf",
+     "start": 5.39,
+     "end": 5.68
+    },
+    {
+     "w": "cent",
+     "start": 5.68,
+     "end": 5.97
+    },
+    {
+     "w": "quatre-vingt-seize,",
+     "start": 5.97,
+     "end": 6.26
+    },
+    {
+     "w": "au",
+     "start": 6.26,
+     "end": 6.36
+    },
+    {
+     "w": "Canada.",
+     "start": 6.36,
+     "end": 6.62
+    }
+   ]
+  },
+  {
+   "id": "03",
+   "words": [
+    {
+     "w": "Au",
+     "start": 7.197,
+     "end": 7.26
+    },
+    {
+     "w": "menu :",
+     "start": 7.26,
+     "end": 7.48
+    },
+    {
+     "w": "une",
+     "start": 7.801,
+     "end": 7.94
+    },
+    {
+     "w": "soupe",
+     "start": 7.94,
+     "end": 8.24
+    },
+    {
+     "w": "aux",
+     "start": 8.24,
+     "end": 8.36
+    },
+    {
+     "w": "fruits",
+     "start": 8.36,
+     "end": 8.46
+    },
+    {
+     "w": "de",
+     "start": 8.46,
+     "end": 8.56
+    },
+    {
+     "w": "mer.",
+     "start": 8.56,
+     "end": 8.76
+    },
+    {
+     "w": "Si",
+     "start": 9.259,
+     "end": 9.44
+    },
+    {
+     "w": "bonne",
+     "start": 9.44,
+     "end": 9.66
+    },
+    {
+     "w": "que",
+     "start": 9.66,
+     "end": 9.9
+    },
+    {
+     "w": "tu",
+     "start": 9.9,
+     "end": 10.12
+    },
+    {
+     "w": "te",
+     "start": 10.12,
+     "end": 10.22
+    },
+    {
+     "w": "ressers.",
+     "start": 10.22,
+     "end": 10.56
+    }
+   ]
+  },
+  {
+   "id": "04",
+   "words": [
+    {
+     "w": "Une",
+     "start": 11.257,
+     "end": 11.36
+    },
+    {
+     "w": "heure",
+     "start": 11.36,
+     "end": 11.46
+    },
+    {
+     "w": "plus",
+     "start": 11.46,
+     "end": 11.64
+    },
+    {
+     "w": "tard,",
+     "start": 11.64,
+     "end": 11.8
+    },
+    {
+     "w": "tout",
+     "start": 12.08,
+     "end": 12.16
+    },
+    {
+     "w": "le",
+     "start": 12.16,
+     "end": 12.28
+    },
+    {
+     "w": "plateau",
+     "start": 12.28,
+     "end": 12.5
+    },
+    {
+     "w": "vacille.",
+     "start": 12.5,
+     "end": 12.9
+    },
+    {
+     "w": "Des",
+     "start": 13.366,
+     "end": 13.42
+    },
+    {
+     "w": "coquillages",
+     "start": 13.42,
+     "end": 13.84
+    },
+    {
+     "w": "pas",
+     "start": 13.84,
+     "end": 14.0
+    },
+    {
+     "w": "frais ?",
+     "start": 14.0,
+     "end": 14.2
+    }
+   ]
+  },
+  {
+   "id": "05",
+   "words": [
+    {
+     "w": "Non :",
+     "start": 14.628,
+     "end": 14.84
+    },
+    {
+     "w": "du",
+     "start": 15.269,
+     "end": 15.48
+    },
+    {
+     "w": "pé",
+     "start": 15.48,
+     "end": 15.9
+    },
+    {
+     "w": "cé",
+     "start": 15.9,
+     "end": 16.177
+    },
+    {
+     "w": "pé,",
+     "start": 16.425,
+     "end": 16.511
+    },
+    {
+     "w": "une",
+     "start": 16.933,
+     "end": 17.06
+    },
+    {
+     "w": "drogue",
+     "start": 17.06,
+     "end": 17.34
+    },
+    {
+     "w": "puissante",
+     "start": 17.34,
+     "end": 17.86
+    },
+    {
+     "w": "qui",
+     "start": 17.86,
+     "end": 18.0
+    },
+    {
+     "w": "fait",
+     "start": 18.0,
+     "end": 18.1
+    },
+    {
+     "w": "halluciner.",
+     "start": 18.1,
+     "end": 18.54
+    }
+   ]
+  },
+  {
+   "id": "06",
+   "words": [
+    {
+     "w": "Certains",
+     "start": 19.08,
+     "end": 19.54
+    },
+    {
+     "w": "rient,",
+     "start": 19.54,
+     "end": 19.72
+    },
+    {
+     "w": "d'autres",
+     "start": 19.94,
+     "end": 20.08
+    },
+    {
+     "w": "pleurent.",
+     "start": 20.08,
+     "end": 20.56
+    },
+    {
+     "w": "Bill",
+     "start": 20.86,
+     "end": 21.06
+    },
+    {
+     "w": "Paxton",
+     "start": 21.06,
+     "end": 21.4
+    },
+    {
+     "w": "veut",
+     "start": 21.4,
+     "end": 21.58
+    },
+    {
+     "w": "respirer",
+     "start": 21.58,
+     "end": 21.96
+    },
+    {
+     "w": "dans",
+     "start": 21.96,
+     "end": 22.06
+    },
+    {
+     "w": "un",
+     "start": 22.06,
+     "end": 22.2
+    },
+    {
+     "w": "sac",
+     "start": 22.2,
+     "end": 22.36
+    },
+    {
+     "w": "en",
+     "start": 22.36,
+     "end": 22.46
+    },
+    {
+     "w": "papier.",
+     "start": 22.46,
+     "end": 22.68
+    }
+   ]
+  },
+  {
+   "id": "07",
+   "words": [
+    {
+     "w": "Même",
+     "start": 23.203,
+     "end": 23.46
+    },
+    {
+     "w": "James",
+     "start": 23.46,
+     "end": 23.68
+    },
+    {
+     "w": "Cameron",
+     "start": 23.68,
+     "end": 23.98
+    },
+    {
+     "w": "est",
+     "start": 23.98,
+     "end": 24.1
+    },
+    {
+     "w": "touché.",
+     "start": 24.1,
+     "end": 24.36
+    },
+    {
+     "w": "Un",
+     "start": 24.678,
+     "end": 24.76
+    },
+    {
+     "w": "membre",
+     "start": 24.76,
+     "end": 25.0
+    },
+    {
+     "w": "de",
+     "start": 25.0,
+     "end": 25.1
+    },
+    {
+     "w": "l'équipe",
+     "start": 25.18,
+     "end": 25.36
+    },
+    {
+     "w": "lui",
+     "start": 25.36,
+     "end": 25.52
+    },
+    {
+     "w": "plante",
+     "start": 25.52,
+     "end": 25.76
+    },
+    {
+     "w": "un",
+     "start": 25.76,
+     "end": 25.98
+    },
+    {
+     "w": "stylo.",
+     "start": 25.98,
+     "end": 26.22
+    }
+   ]
+  },
+  {
+   "id": "08",
+   "words": [
+    {
+     "w": "Bilan :",
+     "start": 26.892,
+     "end": 27.18
+    },
+    {
+     "w": "plus",
+     "start": 27.517,
+     "end": 27.62
+    },
+    {
+     "w": "de",
+     "start": 27.62,
+     "end": 27.78
+    },
+    {
+     "w": "cinquante",
+     "start": 27.78,
+     "end": 28.22
+    },
+    {
+     "w": "personnes",
+     "start": 28.22,
+     "end": 28.64
+    },
+    {
+     "w": "à",
+     "start": 28.64,
+     "end": 28.76
+    },
+    {
+     "w": "l'hôpital.",
+     "start": 28.8,
+     "end": 29.1
+    }
+   ]
+  },
+  {
+   "id": "09",
+   "words": [
+    {
+     "w": "Mais",
+     "start": 29.48,
+     "end": 29.84
+    },
+    {
+     "w": "le",
+     "start": 29.84,
+     "end": 29.94
+    },
+    {
+     "w": "coupable ?",
+     "start": 29.94,
+     "end": 30.32
+    },
+    {
+     "w": "Trente",
+     "start": 30.32,
+     "end": 30.98
+    },
+    {
+     "w": "ans",
+     "start": 30.98,
+     "end": 31.18
+    },
+    {
+     "w": "plus",
+     "start": 31.18,
+     "end": 31.36
+    },
+    {
+     "w": "tard,",
+     "start": 31.36,
+     "end": 31.52
+    },
+    {
+     "w": "personne",
+     "start": 31.74,
+     "end": 32.02
+    },
+    {
+     "w": "ne",
+     "start": 32.02,
+     "end": 32.16
+    },
+    {
+     "w": "sait",
+     "start": 32.16,
+     "end": 32.28
+    },
+    {
+     "w": "qui",
+     "start": 32.28,
+     "end": 32.4
+    },
+    {
+     "w": "a",
+     "start": 32.4,
+     "end": 32.48
+    },
+    {
+     "w": "fait",
+     "start": 32.48,
+     "end": 32.56
+    },
+    {
+     "w": "le",
+     "start": 32.56,
+     "end": 32.64
+    },
+    {
+     "w": "coup.",
+     "start": 32.64,
+     "end": 32.76
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "words": [
+    {
+     "w": "Seul",
+     "start": 33.26,
+     "end": 33.58
+    },
+    {
+     "w": "indice",
+     "start": 33.58,
+     "end": 33.8
+    },
+    {
+     "w": "de",
+     "start": 33.8,
+     "end": 33.88
+    },
+    {
+     "w": "la",
+     "start": 33.88,
+     "end": 33.98
+    },
+    {
+     "w": "police :",
+     "start": 33.98,
+     "end": 34.26
+    },
+    {
+     "w": "il",
+     "start": 34.638,
+     "end": 34.72
+    },
+    {
+     "w": "n'était",
+     "start": 34.8,
+     "end": 34.94
+    },
+    {
+     "w": "sans",
+     "start": 34.94,
+     "end": 35.16
+    },
+    {
+     "w": "doute",
+     "start": 35.16,
+     "end": 35.3
+    },
+    {
+     "w": "pas",
+     "start": 35.3,
+     "end": 35.44
+    },
+    {
+     "w": "du",
+     "start": 35.44,
+     "end": 35.54
+    },
+    {
+     "w": "coin.",
+     "start": 35.54,
+     "end": 35.74
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "words": [
+    {
+     "w": "Et",
+     "start": 36.619,
+     "end": 36.7
+    },
+    {
+     "w": "toi,",
+     "start": 36.7,
+     "end": 36.88
+    },
+    {
+     "w": "tu",
+     "start": 37.14,
+     "end": 37.56
+    },
+    {
+     "w": "reprends",
+     "start": 37.56,
+     "end": 37.84
+    },
+    {
+     "w": "de",
+     "start": 37.84,
+     "end": 37.84
+    },
+    {
+     "w": "la",
+     "start": 37.84,
+     "end": 37.94
+    },
+    {
+     "w": "soupe ?",
+     "start": 37.94,
+     "end": 38.16
+    }
+   ]
+  }
+ ]
+}

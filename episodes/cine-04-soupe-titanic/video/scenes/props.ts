@@ -48,16 +48,16 @@ export const ladle = (ctx: Ctx, cx: number, hx: number, hy: number) => {
  * La vapeur droguée : deux rubans violets qui montent du bord en s'enroulant en spirale jusqu'à `topY`, qui tourne lentement.
  * `t` en secondes (ambiance au-dessus des sous-titres).
  */
-export const spiralSteam = (ctx: Ctx, cx: number, baseY: number, topY: number, t: number) => {
+export const spiralSteam = (ctx: Ctx, cx: number, baseY: number, topY: number, t: number, grow = 1) => {
   const h = baseY - topY;
   for (const [k, ph] of [['haze2', Math.PI], ['haze1', 0]] as const) {
     for (let i = 0; i < 160; i++) {
       const u = i / 160;
-      const r = 4 + u * 26;
-      const a = u * Math.PI * 5 + ph - t * 2.2;
+      const r = (4 + u * 26) * grow;
+      const a = u * Math.PI * 5 + ph - t * 2.2 * grow;
       const x = Math.round(cx + Math.cos(a) * r);
       const y = Math.round(baseY - u * h + Math.sin(a) * r * 0.25);
-      const s = u < 0.3 ? 3 : u < 0.85 ? 2 : 1;
+      const s = Math.round((u < 0.3 ? 3 : u < 0.85 ? 2 : 1) * Math.min(grow, 1.5));
       aRect(ctx, k, 0.9 - u * 0.4, x, y, s, s);
     }
   }
@@ -105,5 +105,34 @@ export const crewSilhouette = (ctx: Ctx, x: number, feet: number, tilt: number, 
   } else {
     line(ctx, 'stage1', sx - 6, sy, sx - 8, sy + 13);
     line(ctx, 'stage1', sx + 6, sy, sx + 8, sy + 13);
+  }
+};
+
+/** Un bol de soupe (crème, vapeur violette discrète), bord en (x, y). */
+export const bowl = (ctx: Ctx, x: number, y: number, f: number, full = true) => {
+  rect(ctx, 'snow2', x - 6, y, 13, 1);
+  rect(ctx, 'snow', x - 5, y + 1, 11, 3);
+  rect(ctx, 'snow2', x - 4, y + 4, 9, 1);
+  if (full) {
+    rect(ctx, 'soup1', x - 5, y, 11, 1);
+    px(ctx, 'roofRed', x - 2, y);
+    const k = Math.floor(f / 8) % 3;
+    px(ctx, 'haze1', x - 1 + k, y - 2);
+    px(ctx, 'haze1', x + 1 - k, y - 4);
+  }
+};
+
+/** Des étoiles qui tournent au-dessus d'une tête (centre (x, y)), `n` étoiles, temps `t` en s. */
+export const dizzy = (ctx: Ctx, x: number, y: number, t: number, n = 3) => {
+  for (let i = 0; i < n; i++) {
+    const a = t * 5 + (i * Math.PI * 2) / n;
+    const sx = Math.round(x + Math.cos(a) * 9);
+    const sy = Math.round(y + Math.sin(a) * 3);
+    const k = i % 2 ? 'haze1' : 'spot1';
+    px(ctx, k, sx, sy);
+    px(ctx, k, sx - 1, sy);
+    px(ctx, k, sx + 1, sy);
+    px(ctx, k, sx, sy - 1);
+    px(ctx, k, sx, sy + 1);
   }
 };

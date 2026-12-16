@@ -37,14 +37,14 @@ Légende UI : `[CARTE]` carte de niveau · `[CP]` checkpoint · `[★]` fait dé
 | 01 | 1. Accroche | Le tournage de Titanic ? Toute l'équipe droguée par une soupe. | Image 0 : la marmite fumante en gros plan, une louche, une fumée violette qui forme une spirale ; derrière, des silhouettes d'équipe qui vacillent sous un projecteur | texte d'accroche (`hook`), aucun HUD |
 | 02 | 2. Lancement | Tu es machiniste, une nuit d'août 1996, au Canada. | Plateau de nuit sur un quai (kit plateau) : projecteurs, câbles, caméra ; Uto en skin « Rescapé de la soupe » traverse avec un câble sur l'épaule | PRESS START · `[CARTE]` MONDE 3 · CINÉMA · `[CP]` CANTINE |
 | 03 | 3. Installation | Au menu : une soupe aux fruits de mer. Si bonne que tu te ressers. | Tente-cantine (nouveau) : le cuisinier (générique) remplit le bol d'Uto ; Uto revient tendre son bol, deuxième louche | — |
-| 04 | 3. Installation | Une heure plus tard, tout le plateau vacille. Des coquillages pas frais ? | Le plateau qui tangue (léger roulis de l'image), des étoiles au-dessus des têtes ; choix affiché | `[CP]` PLATEAU · `[?]` COQUILLAGES / DROGUE |
-| 05 | 3. Installation | Non : du PCP, une drogue puissante qui fait halluciner. | Retour sur la marmite : la fumée devient violette et tourbillonne, des spirales pixel | `[★]` DU PCP |
+| 04 | 3. Installation | Une heure plus tard, tout le plateau vacille. Des coquillages pas frais ? | Le plateau qui tangue (léger roulis de l'image), des étoiles au-dessus des têtes | `[CP]` PLATEAU |
+| 05 | 3. Installation | Non : du PCP, une drogue puissante qui fait halluciner. | Retour sur la marmite : la fumée devient violette et tourbillonne, des spirales pixel ; choix COQUILLAGES / DROGUE, réponse sur « PCP » | `[?]` COQUILLAGES / DROGUE · mot-clé DU PCP |
 | 06 | 4. Montée | Certains rient, d'autres pleurent. Bill Paxton veut respirer dans un sac en papier. | L'équipe en sprites : l'un rit, l'autre pleure ; une silhouette (Paxton, non caricaturé) souffle dans un sac en papier qui se gonfle et se dégonfle | — |
 | 07 | 4. Montée | Même James Cameron est touché. Un membre de l'équipe lui plante un stylo. | Fauteuil du réalisateur et moniteur ; silhouette de Cameron (casquette) qui tangue ; un stylo pixel surgit, « AÏE » | `[★]` UN STYLO |
 | 08 | 4. Montée | Bilan : plus de cinquante personnes à l'hôpital. | Façade d'hôpital de nuit (nouveau), file d'ambulances aux gyrophares, compteur qui grimpe jusqu'à 50+ | `[CP]` HÔPITAL · `[★]` 50 À L'HÔPITAL |
 | 09 | 5. Retournement | Mais le coupable ? Trente ans plus tard, personne ne sait qui a fait le coup. | Bureau d'enquête (nouveau) : dossier « SOUPE · 1996 », tampon rouge « NON RÉSOLU » qui claque | `[CP]` ENQUÊTE · `[★]` NON RÉSOLU |
 | 10 | 6. Chute | Seul indice de la police : il n'était sans doute pas du coin. | Silhouette « SUSPECT ? » vide dans le dossier, une flèche qui sort de la carte du Canada | aucun pop |
-| 11 | 7. Boucle | Et toi, tu reprends de la soupe ? | Uto regarde son bol, hésite ; NIVEAU TERMINÉ, SKIN DÉBLOQUÉ « Rescapé de la soupe », logo | NIVEAU TERMINÉ · ⏳ 5/5 |
+| 11 | 7. Boucle | Et toi, tu reprends de la soupe ? | Uto regarde son bol, hésite ; NIVEAU TERMINÉ, SKIN DÉBLOQUÉ « Rescapé de la soupe », logo | NIVEAU TERMINÉ · ⏳ 4/4 |
 
 Mots par acte : accroche 10 · lancement 9 · installation 36 · montée 33 · retournement 15 · chute 12 · boucle 7 = **122 mots**, soit ≈ 42 s à 2,9 mots/s.
 
