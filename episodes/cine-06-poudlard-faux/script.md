@@ -77,7 +77,7 @@ Règles : `.claude/skills/nouvel-episode/references/publication.md`. Couverture 
 ### YouTube Shorts
 - **Titre** : Tout est faux à Poudlard : les livres de Dumbledore sont des annuaires (Harry Potter)
 - **Description** : Annuaires, perles de verre, os de boucher, collants et une maquette : les faux de Poudlard dans les films Harry Potter.
-  Sources : Warner Bros. Studio Tour London ; Warner Bros. Studio Tour Tokyo ; Guinness World Records ; John Richardson (Yahoo) ; Slashfilm ; GeekDad (2012).
+  Sources : Warner Bros. Studio Tour London (histoire, Grande Salle, accessoires, Art Department) ; Warner Bros. Studio Tour Tokyo ; Guinness World Records ; John Richardson, superviseur des effets spéciaux (via Yahoo) ; Slashfilm ; HuffPost ; HeyUGuys.
 - **Hashtags** : #harrypotter #poudlard #cinema
 
 ## Fact-check
