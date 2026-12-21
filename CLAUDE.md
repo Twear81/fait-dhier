@@ -69,6 +69,8 @@ On ne modifie jamais `core` pour un besoin propre à un épisode : on ajoute un 
 - **Accroche** (docs/trame.md §1 bis) : dit le sujet **et** donne envie de rester ; le fait dès le premier mot, sans « … » ; `hook: {text}` dans `defineEpisode` (texte affiché dès l'image 0) ;
   l'image 0 est la vignette ; aucune UI de jeu (PRESS START, carte, HUD) avant le beat 02. Vidéos de 35–45 s.
 - Une seule cible visuelle par plan, et Uto est la cible quand il est à l'écran.
+- **Références avant de dessiner (bloquant)** : pour chaque personne ou personnage évoqué, décor et objet reconnaissable, chercher des photos sur internet (œuvre, lieu réel, presse), **les ouvrir et les regarder**, puis noter dans `direction.md` § Références ce qu'on en retient, avec le lien, **avant d'écrire le code du plan** ; comparer ensuite chaque still à ces photos. Jamais de mémoire. Les références servent aux costumes, décors, accessoires et à la mise en scène ; les personnages restent des dessins originaux, pas des sosies (fiche du monde).
+- **Chaque plan se rattache au sujet** : un personnage dans un décor de l'univers évoqué (ou du tournage), jamais un objet isolé sur un fond passe-partout.
 - Chaque animation se termine ≥ 0,5 s avant la fin de son beat (vérifié par `npm run check`).
 - L'écharpe orange d'Uto est présente sur tous les skins.
 - Texte TTS : écrire « Uteau » pour Uto, épeler les sigles, écrire les nombres en lettres.
