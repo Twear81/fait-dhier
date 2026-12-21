@@ -16,6 +16,8 @@ const GLYPHS: Record<string, string[]> = {
   G: ['.XX', 'X..', 'X.X', 'X.X', '.XX'],
   H: ['X.X', 'X.X', 'XXX', 'X.X', 'X.X'],
   I: ['XXX', '.X.', '.X.', '.X.', 'XXX'],
+  J: ['..X', '..X', '..X', 'X.X', '.X.'],
+  Y: ['X.X', 'X.X', '.X.', '.X.', '.X.'],
   L: ['X..', 'X..', 'X..', 'X..', 'XXX'],
   M: ['X.X', 'XXX', 'XXX', 'X.X', 'X.X'],
   N: ['XX.', 'X.X', 'X.X', 'X.X', 'X.X'],
@@ -26,6 +28,9 @@ const GLYPHS: Record<string, string[]> = {
   T: ['XXX', '.X.', '.X.', '.X.', '.X.'],
   U: ['X.X', 'X.X', 'X.X', 'X.X', 'XXX'],
   X: ['X.X', 'X.X', '.X.', 'X.X', 'X.X'],
+  À: ['X..', '.X.', 'X.X', 'XXX', 'X.X'],
+  W: ['X...X', 'X...X', 'X.X.X', 'X.X.X', '.X.X.'],
+  '.': ['...', '...', '...', '...', '.X.'],
   È: ['X..', 'XXX', 'X..', 'XX.', 'XXX'],
   0: ['XXX', 'X.X', 'X.X', 'X.X', 'XXX'],
   1: ['.X.', 'XX.', '.X.', '.X.', 'XXX'],
@@ -38,14 +43,17 @@ const GLYPHS: Record<string, string[]> = {
   ' ': ['...', '...', '...', '...', '...'],
 };
 
+/** Chasse d'un caractère (largeur + 1 d'espace) : 4 px, 6 pour le W. */
+const advance = (ch: string) => (GLYPHS[ch]?.[0].length ?? 3) + 1;
+
 /** Écrit `txt` en mini-police, chaque pixel de glyphe = `s` px logiques ; (x, y) = coin haut gauche. Caractère inconnu : case vide. */
 export const glyphs = (ctx: Ctx, txt: string, x: number, y: number, k: PalKey, s = 1) => {
-  [...txt].forEach((ch, n) => {
-    const g = GLYPHS[ch];
-    if (!g) return;
-    g.forEach((row, j) => [...row].forEach((c, i) => c === 'X' && rect(ctx, k, x + n * 4 * s + i * s, y + j * s, s, s)));
-  });
+  let cx = x;
+  for (const ch of txt) {
+    GLYPHS[ch]?.forEach((row, j) => [...row].forEach((c, i) => c === 'X' && rect(ctx, k, cx + i * s, y + j * s, s, s)));
+    cx += advance(ch) * s;
+  }
 };
 
-/** Largeur en px logiques de `txt` (3 px par glyphe + 1 d'espace, au zoom `s`). */
-export const glyphsWidth = (txt: string, s = 1) => [...txt].length * 4 * s - s;
+/** Largeur en px logiques de `txt` au zoom `s`. */
+export const glyphsWidth = (txt: string, s = 1) => [...txt].reduce((w, ch) => w + advance(ch), -1) * s;

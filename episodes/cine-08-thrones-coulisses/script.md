@@ -4,6 +4,7 @@
 > Relecture avant validation : trame §6.
 
 Monde : 🎬 Cinéma · Mode : Coulisses · Durée visée : ≈ 44 s (128 mots, 11 beats)
+Durée livrée : 39,8 s (prise 3, sans accélération) · rendu `v02`
 Accroche : « Game of Thrones a planté la tête d'un président. Devine pourquoi. » · texte à l'écran : `GAME OF THRONES :\nUN PRÉSIDENT ?`
 Avatar : **Uto**, accessoiriste. Skin « Accessoiriste de Westeros » (parka sombre, tablier à outils, pinceau, écharpe orange). Il n'apparaît qu'à partir du beat 02.
 Fil (porté par la voix et le décor, sans bannière) : atelier → costumes → audition → plateau → montage → réserve de têtes.
@@ -32,11 +33,11 @@ Légende UI : `[CARTE]` carte de niveau · `[?]` quiz (**une fois par vidéo, se
 | 02 | 2. Lancement | Tu es accessoiriste sur la série, en deux mille dix. | Atelier : Uto dépoussière le trône d'épées | PRESS START, `[CARTE]` MONDE 3 · CINÉMA, le HUD entre |
 | 03 | 3. Installation | Les capes de la Garde de Nuit : peau d'ours, ou tapis Ikea ? | Une grande cape de fourrure noire sur un mannequin | `[?]` PEAU D'OURS / TAPIS IKEA |
 | 04 | 3. Installation | Des tapis Ikea, rasés et vieillis. | La cape tombe à plat : c'est un tapis, Uto le rase | réponse du quiz |
-| 05 | 4. Montée | Jon Snow ? Audition avec un œil au beurre noir, après une bagarre au McDonald's. | Gros plan d'un jeune acteur (type, pas de sosie) : le coquard apparaît | |
-| 06 | 4. Montée | Le cœur de cheval de Daenerys ? Une sorte de gros bonbon. | Un cœur rouge géant qui tremblote comme une gelée | |
-| 07 | 4. Montée | Et le faux sang colle tellement qu'Emilia Clarke reste scotchée aux toilettes. | Une porte de toilettes de plateau, une traînée rouge et collante ; la porte est secouée de l'intérieur | |
+| 05 | 4. Montée | Jon Snow ? Audition avec un œil au beurre noir, après une bagarre au McDonald's. | La table du casting : un comédien (type) avec un coquard, son texte à la main ; au mur, la planche de costume « JON SNOW » | |
+| 06 | 4. Montée | Le cœur de cheval de Daenerys ? Une sorte de gros bonbon. | Temple en roseaux tressés : une comédienne (type) tient le cœur ; braseros, prêtresses, mouches, clap « DAENERYS » | |
+| 07 | 4. Montée | Et le faux sang colle tellement qu'Emilia Clarke reste scotchée aux toilettes. | La même comédienne collée au siège des toilettes par le faux sang ; Uto la tire | |
 | 08 | 5. Retournement | Mais le premier épisode est si raté qu'on en refait quatre-vingt-dix pour cent. | Une bobine géante, tampon « À REFAIRE » | |
-| 09 | 5. Retournement | Les premiers spectateurs n'avaient même pas compris que Jaime et Cersei sont frère et sœur. | Deux silhouettes blondes couronnées ; un grand point d'interrogation entre elles | |
+| 09 | 5. Retournement | Les premiers spectateurs n'avaient même pas compris que Jaime et Cersei sont frère et sœur. | Projection : à l'écran un chevalier doré et une reine en grenat devant le trône (« JAIME », « CERSEI ») ; les spectateurs se posent la question | |
 | 10 | 6. Chute | La tête ? George W. Bush. On les louait en gros : on a pris celles qu'on avait. | Une étagère pleine de têtes d'accessoires de dos ; Uto en attrape une au hasard et la plante sur la pique ; étiquette « G. W. BUSH » sur la caisse | |
 | 11 | 7. Boucle | Sur quel tournage on se glisse ensuite ? | Uto et la pique ; NIVEAU TERMINÉ, SKIN DÉBLOQUÉ « Accessoiriste de Westeros », logo | NIVEAU TERMINÉ |
 
@@ -62,18 +63,18 @@ Sur quel tournage on se glisse ensuite ?
 
 ## Publication
 
-Règles : `.claude/skills/nouvel-episode/references/publication.md`. Couverture = image 0 (`npm run still -- cine-08-thrones-coulisses 0`).
+Règles : `.claude/skills/nouvel-episode/references/publication.md`. Vidéo : `out/cine-08-thrones-coulisses/cine-08-thrones-coulisses_v02.mp4`. Couverture = image 0 (`npm run still -- cine-08-thrones-coulisses 0`).
 
 ### TikTok / Reels
-- **Légende** : Game of Thrones : une tête plantée sur une pique était à l'effigie de George W. Bush. Tu connais un autre secret de tournage de la série ?
-- **Hashtags** : #gameofthrones #jonsnow #serie #anecdote #cinema
-- **Commentaire épinglé** : Sources : CBS News (tête de George W. Bush), RTÉ (tapis Ikea), SYFY (pilote refait), CBS News (audition de Kit Harington), Looper (Emilia Clarke).
+- **Légende** : Game of Thrones : une tête plantée sur une pique était à l'effigie de George W. Bush. Sur quel tournage on se glisse ensuite ?
+- **Hashtags** : #gameofthrones #jonsnow #emiliaclarke #anecdote #cinema
+- **Commentaire épinglé** : Sources : CBS News (tête de George W. Bush, audition de Kit Harington), RTÉ (tapis Ikea), SYFY (pilote refait), HuffPost UK (frère et sœur), Looper (cœur et faux sang).
 
 ### YouTube Shorts
-- **Titre** : Game of Thrones : pourquoi la tête de George W. Bush est sur une pique
-- **Description** : La tête d'un président, des tapis Ikea, un faux sang très collant : les coulisses de Game of Thrones.
+- **Titre** : Pourquoi la tête de George W. Bush est dans Game of Thrones
+- **Description** : La tête d'un président, des capes en tapis Ikea et un faux sang très collant : les coulisses de Game of Thrones.
   Sources : CBS News ; RTÉ ; SYFY ; HuffPost UK ; Time ; Looper.
-- **Hashtags** : #gameofthrones #serie #anecdote
+- **Hashtags** : #gameofthrones #cinema #anecdote
 
 ## Fact-check
 | Fait | Statut (✅ / ⚠️) | Source |
@@ -86,4 +87,4 @@ Règles : `.claude/skills/nouvel-episode/references/publication.md`. Couverture 
 | Emilia Clarke collée aux toilettes par le faux sang (Jimmy Kimmel Live, 2012) | ✅ (son propre récit) | [Looper](https://www.looper.com/893935/the-fake-blood-on-game-of-thrones-put-emilia-clarke-in-a-very-sticky-situation) |
 | Le premier pilote refait à environ 90 % (92 % selon David Benioff) | ✅ | [SYFY](https://www.syfy.com/index.php/syfy-wire/game-of-thrones-original-pilot-problems-recasting-and-reshoots) |
 | Les premiers spectateurs du pilote n'avaient pas compris que Jaime et Cersei étaient frère et sœur | ✅ | [HuffPost UK](https://huffingtonpost.co.uk/entry/game-of-thrones-unaired-pilot_n_5c0af138e4b0ab8cf6934dbe) |
-| « Tu es accessoiriste, en 2010 » : point de vue fictif ; la saison 1 a été tournée en 2010 | ⚠️ (date de tournage de mémoire, non vérifiée) | |
+| « Tu es accessoiriste, en 2010 » : point de vue fictif ; la saison 1 a été tournée à partir de juillet 2010 | ✅ | [Wikipédia, saison 1](https://en.wikipedia.org/wiki/Game_of_Thrones_season_1) |

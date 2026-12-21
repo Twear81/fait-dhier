@@ -1,0 +1,700 @@
+{
+ "duration": 39.2,
+ "beats": [
+  {
+   "id": "01",
+   "words": [
+    {
+     "w": "Game",
+     "start": 0.245,
+     "end": 0.52
+    },
+    {
+     "w": "of",
+     "start": 0.52,
+     "end": 0.66
+    },
+    {
+     "w": "Thrones",
+     "start": 0.66,
+     "end": 0.94
+    },
+    {
+     "w": "a",
+     "start": 0.94,
+     "end": 1.2
+    },
+    {
+     "w": "planté",
+     "start": 1.2,
+     "end": 1.64
+    },
+    {
+     "w": "la",
+     "start": 1.64,
+     "end": 1.8
+    },
+    {
+     "w": "tête",
+     "start": 1.8,
+     "end": 2.0
+    },
+    {
+     "w": "d'un",
+     "start": 2.1,
+     "end": 2.18
+    },
+    {
+     "w": "président.",
+     "start": 2.18,
+     "end": 2.52
+    },
+    {
+     "w": "Devine",
+     "start": 3.146,
+     "end": 3.42
+    },
+    {
+     "w": "pourquoi.",
+     "start": 3.42,
+     "end": 3.7
+    }
+   ]
+  },
+  {
+   "id": "02",
+   "words": [
+    {
+     "w": "Tu",
+     "start": 4.193,
+     "end": 4.26
+    },
+    {
+     "w": "es",
+     "start": 4.26,
+     "end": 4.38
+    },
+    {
+     "w": "accessoiriste",
+     "start": 4.38,
+     "end": 5.06
+    },
+    {
+     "w": "sur",
+     "start": 5.06,
+     "end": 5.24
+    },
+    {
+     "w": "la",
+     "start": 5.24,
+     "end": 5.36
+    },
+    {
+     "w": "série,",
+     "start": 5.36,
+     "end": 5.6
+    },
+    {
+     "w": "en",
+     "start": 5.74,
+     "end": 5.9
+    },
+    {
+     "w": "deux",
+     "start": 5.9,
+     "end": 6.287
+    },
+    {
+     "w": "mille",
+     "start": 6.287,
+     "end": 6.45
+    },
+    {
+     "w": "dix.",
+     "start": 6.673,
+     "end": 7.06
+    }
+   ]
+  },
+  {
+   "id": "03",
+   "words": [
+    {
+     "w": "Les",
+     "start": 7.207,
+     "end": 7.34
+    },
+    {
+     "w": "capes",
+     "start": 7.34,
+     "end": 7.56
+    },
+    {
+     "w": "de",
+     "start": 7.56,
+     "end": 7.64
+    },
+    {
+     "w": "la",
+     "start": 7.64,
+     "end": 7.72
+    },
+    {
+     "w": "Garde",
+     "start": 7.72,
+     "end": 7.88
+    },
+    {
+     "w": "de",
+     "start": 7.88,
+     "end": 8.04
+    },
+    {
+     "w": "Nuit :",
+     "start": 8.04,
+     "end": 8.2
+    },
+    {
+     "w": "peau",
+     "start": 8.702,
+     "end": 8.8
+    },
+    {
+     "w": "d'ours,",
+     "start": 8.9,
+     "end": 9.06
+    },
+    {
+     "w": "ou",
+     "start": 9.06,
+     "end": 9.28
+    },
+    {
+     "w": "tapis",
+     "start": 9.28,
+     "end": 9.54
+    },
+    {
+     "w": "Ikea ?",
+     "start": 9.54,
+     "end": 9.8
+    }
+   ]
+  },
+  {
+   "id": "04",
+   "words": [
+    {
+     "w": "Des",
+     "start": 10.511,
+     "end": 10.68
+    },
+    {
+     "w": "tapis",
+     "start": 10.68,
+     "end": 11.12
+    },
+    {
+     "w": "Ikea,",
+     "start": 11.12,
+     "end": 11.52
+    },
+    {
+     "w": "rasés",
+     "start": 11.52,
+     "end": 12.2
+    },
+    {
+     "w": "et",
+     "start": 12.2,
+     "end": 12.4
+    },
+    {
+     "w": "vieillis.",
+     "start": 12.4,
+     "end": 12.743
+    }
+   ]
+  },
+  {
+   "id": "05",
+   "words": [
+    {
+     "w": "Jon",
+     "start": 13.434,
+     "end": 13.6
+    },
+    {
+     "w": "Snow ?",
+     "start": 13.6,
+     "end": 13.88
+    },
+    {
+     "w": "Audition",
+     "start": 14.419,
+     "end": 14.72
+    },
+    {
+     "w": "avec",
+     "start": 14.72,
+     "end": 15.02
+    },
+    {
+     "w": "un",
+     "start": 15.02,
+     "end": 15.18
+    },
+    {
+     "w": "œil",
+     "start": 15.18,
+     "end": 15.38
+    },
+    {
+     "w": "au",
+     "start": 15.38,
+     "end": 15.46
+    },
+    {
+     "w": "beurre",
+     "start": 15.46,
+     "end": 15.62
+    },
+    {
+     "w": "noir,",
+     "start": 15.62,
+     "end": 15.84
+    },
+    {
+     "w": "après",
+     "start": 15.84,
+     "end": 16.18
+    },
+    {
+     "w": "une",
+     "start": 16.18,
+     "end": 16.36
+    },
+    {
+     "w": "bagarre",
+     "start": 16.36,
+     "end": 16.78
+    },
+    {
+     "w": "au",
+     "start": 16.78,
+     "end": 16.88
+    },
+    {
+     "w": "McDonald's.",
+     "start": 16.88,
+     "end": 17.366
+    }
+   ]
+  },
+  {
+   "id": "06",
+   "words": [
+    {
+     "w": "Le",
+     "start": 17.921,
+     "end": 18.04
+    },
+    {
+     "w": "cœur",
+     "start": 18.04,
+     "end": 18.26
+    },
+    {
+     "w": "de",
+     "start": 18.26,
+     "end": 18.4
+    },
+    {
+     "w": "cheval",
+     "start": 18.4,
+     "end": 18.7
+    },
+    {
+     "w": "de",
+     "start": 18.7,
+     "end": 18.82
+    },
+    {
+     "w": "Daenerys ?",
+     "start": 18.82,
+     "end": 19.24
+    },
+    {
+     "w": "Une",
+     "start": 19.709,
+     "end": 19.82
+    },
+    {
+     "w": "sorte",
+     "start": 19.82,
+     "end": 20.0
+    },
+    {
+     "w": "de",
+     "start": 20.0,
+     "end": 20.16
+    },
+    {
+     "w": "gros",
+     "start": 20.16,
+     "end": 20.36
+    },
+    {
+     "w": "bonbon.",
+     "start": 20.36,
+     "end": 20.68
+    }
+   ]
+  },
+  {
+   "id": "07",
+   "words": [
+    {
+     "w": "Et",
+     "start": 21.04,
+     "end": 21.42
+    },
+    {
+     "w": "le",
+     "start": 21.42,
+     "end": 21.56
+    },
+    {
+     "w": "faux",
+     "start": 21.56,
+     "end": 21.76
+    },
+    {
+     "w": "sang",
+     "start": 21.76,
+     "end": 21.98
+    },
+    {
+     "w": "colle",
+     "start": 21.98,
+     "end": 22.22
+    },
+    {
+     "w": "tellement",
+     "start": 22.22,
+     "end": 22.64
+    },
+    {
+     "w": "qu'Emilia",
+     "start": 22.88,
+     "end": 23.12
+    },
+    {
+     "w": "Clarke",
+     "start": 23.12,
+     "end": 23.44
+    },
+    {
+     "w": "reste",
+     "start": 23.44,
+     "end": 23.68
+    },
+    {
+     "w": "scotchée",
+     "start": 23.68,
+     "end": 24.18
+    },
+    {
+     "w": "aux",
+     "start": 24.18,
+     "end": 24.24
+    },
+    {
+     "w": "toilettes.",
+     "start": 24.24,
+     "end": 24.56
+    }
+   ]
+  },
+  {
+   "id": "08",
+   "words": [
+    {
+     "w": "Mais",
+     "start": 25.452,
+     "end": 25.56
+    },
+    {
+     "w": "le",
+     "start": 25.56,
+     "end": 25.7
+    },
+    {
+     "w": "premier",
+     "start": 25.7,
+     "end": 25.92
+    },
+    {
+     "w": "épisode",
+     "start": 25.92,
+     "end": 26.28
+    },
+    {
+     "w": "est",
+     "start": 26.28,
+     "end": 26.42
+    },
+    {
+     "w": "si",
+     "start": 26.42,
+     "end": 26.66
+    },
+    {
+     "w": "raté",
+     "start": 26.66,
+     "end": 26.96
+    },
+    {
+     "w": "qu'on",
+     "start": 27.08,
+     "end": 27.16
+    },
+    {
+     "w": "en",
+     "start": 27.16,
+     "end": 27.26
+    },
+    {
+     "w": "refait",
+     "start": 27.26,
+     "end": 27.48
+    },
+    {
+     "w": "quatre-vingt-dix",
+     "start": 27.48,
+     "end": 27.933
+    },
+    {
+     "w": "pour",
+     "start": 27.933,
+     "end": 28.387
+    },
+    {
+     "w": "cent.",
+     "start": 28.387,
+     "end": 28.44
+    }
+   ]
+  },
+  {
+   "id": "09",
+   "words": [
+    {
+     "w": "Les",
+     "start": 29.119,
+     "end": 29.24
+    },
+    {
+     "w": "premiers",
+     "start": 29.24,
+     "end": 29.42
+    },
+    {
+     "w": "spectateurs",
+     "start": 29.42,
+     "end": 29.88
+    },
+    {
+     "w": "n'avaient",
+     "start": 29.98,
+     "end": 30.14
+    },
+    {
+     "w": "même",
+     "start": 30.14,
+     "end": 30.26
+    },
+    {
+     "w": "pas",
+     "start": 30.26,
+     "end": 30.46
+    },
+    {
+     "w": "compris",
+     "start": 30.46,
+     "end": 30.72
+    },
+    {
+     "w": "que",
+     "start": 30.72,
+     "end": 30.84
+    },
+    {
+     "w": "Jaime",
+     "start": 30.84,
+     "end": 31.06
+    },
+    {
+     "w": "et",
+     "start": 31.06,
+     "end": 31.26
+    },
+    {
+     "w": "Cersei",
+     "start": 31.26,
+     "end": 31.56
+    },
+    {
+     "w": "sont",
+     "start": 31.56,
+     "end": 31.7
+    },
+    {
+     "w": "frère",
+     "start": 31.7,
+     "end": 31.9
+    },
+    {
+     "w": "et",
+     "start": 31.9,
+     "end": 32.04
+    },
+    {
+     "w": "sœur.",
+     "start": 32.04,
+     "end": 32.196
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "words": [
+    {
+     "w": "La",
+     "start": 33.025,
+     "end": 33.14
+    },
+    {
+     "w": "tête ?",
+     "start": 33.14,
+     "end": 33.34
+    },
+    {
+     "w": "George",
+     "start": 33.808,
+     "end": 34.0
+    },
+    {
+     "w": "double",
+     "start": 34.0,
+     "end": 34.2
+    },
+    {
+     "w": "vé",
+     "start": 34.2,
+     "end": 34.4
+    },
+    {
+     "w": "Bush.",
+     "start": 34.4,
+     "end": 34.52
+    },
+    {
+     "w": "On",
+     "start": 35.075,
+     "end": 35.32
+    },
+    {
+     "w": "les",
+     "start": 35.32,
+     "end": 35.44
+    },
+    {
+     "w": "louait",
+     "start": 35.44,
+     "end": 35.68
+    },
+    {
+     "w": "en",
+     "start": 35.68,
+     "end": 35.8
+    },
+    {
+     "w": "gros :",
+     "start": 35.8,
+     "end": 36.0
+    },
+    {
+     "w": "on",
+     "start": 36.18,
+     "end": 36.26
+    },
+    {
+     "w": "a",
+     "start": 36.26,
+     "end": 36.4
+    },
+    {
+     "w": "pris",
+     "start": 36.4,
+     "end": 36.46
+    },
+    {
+     "w": "celles",
+     "start": 36.46,
+     "end": 36.66
+    },
+    {
+     "w": "qu'on",
+     "start": 36.7,
+     "end": 36.76
+    },
+    {
+     "w": "avait.",
+     "start": 36.76,
+     "end": 36.88
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "words": [
+    {
+     "w": "Sur",
+     "start": 37.708,
+     "end": 37.86
+    },
+    {
+     "w": "quel",
+     "start": 37.86,
+     "end": 38.06
+    },
+    {
+     "w": "tournage",
+     "start": 38.06,
+     "end": 38.42
+    },
+    {
+     "w": "on",
+     "start": 38.42,
+     "end": 38.5
+    },
+    {
+     "w": "se",
+     "start": 38.5,
+     "end": 38.62
+    },
+    {
+     "w": "glisse",
+     "start": 38.62,
+     "end": 38.82
+    },
+    {
+     "w": "ensuite ?",
+     "start": 38.82,
+     "end": 39.02
+    }
+   ]
+  }
+ ]
+}
