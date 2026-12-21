@@ -11,7 +11,7 @@
 - **Test du sujet ([guide-sujets.md](../../docs/guide-sujets.md) §0) :** je ne savais pas ☑ · je vais le raconter ☑ · connu de tous ☑ · accroche concrète ☑ · de la matière ☑
 - **Ce qui m'a fait réagir (et quand) :** demande de l'utilisateur : plusieurs anecdotes marquantes sur Game of Thrones dans une seule vidéo.
 - **« Tu » est… (où, quand, qui) :** accessoiriste sur le tournage de la saison 1, en 2010.
-- **L'image que je vois :** une tête sur une pique, vue de dos, avec un grand point d'interrogation.
+- **L'image que je vois :** une tête sur une pique, vue de profil, avec un grand point d'interrogation.
 - **Sources :** voir le tableau (à revérifier une par une au fact-check).
 
 ## Faits (du plus fort au plus faible)
@@ -30,7 +30,7 @@
 ## Ton
 - Émotion finale visée : complicité du secret partagé, envie de le raconter.
 - Ton : complice et amusé.
-- Limites ou sensibilités : la tête est montrée de dos ou non reconnaissable, sans caricature d'une personne vivante, sans sang. Les anévrismes d'Emilia Clarke sont gardés pour une autre vidéo. Ne pas dire que la tête était « un vrai président » : c'est un accessoire à son effigie.
+- Limites ou sensibilités : la tête est montrée de profil, générique et non reconnaissable, sans caricature d'une personne vivante, sans sang. Les anévrismes d'Emilia Clarke sont gardés pour une autre vidéo. Ne pas dire que la tête était « un vrai président » : c'est un accessoire à son effigie.
 
 ## Jeu
 - Monde : Cinéma

@@ -4,7 +4,7 @@
 > Relecture avant validation : trame §6.
 
 Monde : 🎬 Cinéma · Mode : Coulisses · Durée visée : ≈ 44 s (128 mots, 11 beats)
-Accroche : « Game of Thrones a planté la tête d'un président. Devine pourquoi. » · texte à l'écran : `UN PRÉSIDENT\nSUR UNE PIQUE ?`
+Accroche : « Game of Thrones a planté la tête d'un président. Devine pourquoi. » · texte à l'écran : `GAME OF THRONES :\nUN PRÉSIDENT ?`
 Avatar : **Uto**, accessoiriste. Skin « Accessoiriste de Westeros » (parka sombre, tablier à outils, pinceau, écharpe orange). Il n'apparaît qu'à partir du beat 02.
 Fil (porté par la voix et le décor, sans bannière) : atelier → costumes → audition → plateau → montage → réserve de têtes.
 
@@ -20,7 +20,7 @@ Fil (porté par la voix et le décor, sans bannière) : atelier → costumes →
   - Le cœur est une matière moulée proche du bonbon gélifié : « une sorte de gros bonbon ».
   - Le frère et la sœur : la source parle des premiers spectateurs, pas des amis des créateurs.
   - Part refaite : 92 % d'après David Benioff, arrondie à « quatre-vingt-dix pour cent ».
-- **Tête** : accessoire à l'effigie de Bush, montré de dos ou non reconnaissable.
+- **Tête** : accessoire à l'effigie de Bush, montré de profil, générique et non reconnaissable.
 
 ## Beats
 
@@ -28,7 +28,7 @@ Légende UI : `[CARTE]` carte de niveau · `[?]` quiz (**une fois par vidéo, se
 
 | # | Acte | Voix off | Visuel | UI |
 |---|---|---|---|---|
-| 01 | 1. Accroche | Game of Thrones a planté la tête d'un président. Devine pourquoi. | Image 0 : une tête sur une pique, vue de dos, en très grand, sur un ciel gris | texte d'accroche seul |
+| 01 | 1. Accroche | Game of Thrones a planté la tête d'un président. Devine pourquoi. | Image 0 : une tête sur une pique, de profil, en très grand, sur un ciel pâle | texte d'accroche seul |
 | 02 | 2. Lancement | Tu es accessoiriste sur la série, en deux mille dix. | Atelier : Uto dépoussière le trône d'épées | PRESS START, `[CARTE]` MONDE 3 · CINÉMA, le HUD entre |
 | 03 | 3. Installation | Les capes de la Garde de Nuit : peau d'ours, ou tapis Ikea ? | Une grande cape de fourrure noire sur un mannequin | `[?]` PEAU D'OURS / TAPIS IKEA |
 | 04 | 3. Installation | Des tapis Ikea, rasés et vieillis. | La cape tombe à plat : c'est un tapis, Uto le rase | réponse du quiz |
@@ -37,7 +37,7 @@ Légende UI : `[CARTE]` carte de niveau · `[?]` quiz (**une fois par vidéo, se
 | 07 | 4. Montée | Et le faux sang colle tellement qu'Emilia Clarke reste scotchée aux toilettes. | Une porte de toilettes de plateau, une traînée rouge et collante ; la porte est secouée de l'intérieur | |
 | 08 | 5. Retournement | Mais le premier épisode est si raté qu'on en refait quatre-vingt-dix pour cent. | Une bobine géante, tampon « À REFAIRE » | |
 | 09 | 5. Retournement | Les premiers spectateurs n'avaient même pas compris que Jaime et Cersei sont frère et sœur. | Deux silhouettes blondes couronnées ; un grand point d'interrogation entre elles | |
-| 10 | 6. Chute | La tête ? George W. Bush. On les louait en gros : on a pris celles qu'on avait. | Une étagère pleine de têtes d'accessoires de dos ; Uto en attrape une au hasard et la plante sur la pique | |
+| 10 | 6. Chute | La tête ? George W. Bush. On les louait en gros : on a pris celles qu'on avait. | Une étagère pleine de têtes d'accessoires de dos ; Uto en attrape une au hasard et la plante sur la pique ; étiquette « G. W. BUSH » sur la caisse | |
 | 11 | 7. Boucle | Sur quel tournage on se glisse ensuite ? | Uto et la pique ; NIVEAU TERMINÉ, SKIN DÉBLOQUÉ « Accessoiriste de Westeros », logo | NIVEAU TERMINÉ |
 
 Mots par acte : accroche 11 · lancement 10 · installation 18 · montée 37 · retournement 28 · chute 17 · boucle 7 = **128 mots**.
