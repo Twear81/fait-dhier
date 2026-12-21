@@ -30,15 +30,14 @@ C'est un fil rouge entre les vidéos, et une miniature de transition d'une secon
 ### La mascotte
 - **Un seul personnage**, petit et très lisible, à la Celeste mais original.
 - **Signature fixe : une écharpe couleur sablier** (orange `#f2a43a`), présente sur tous les skins.
-  Elle **s'illumine** quand un fait est débloqué. C'est son « tic » visuel, comme les cheveux de Madeline.
+  C'est son « tic » visuel, comme les cheveux de Madeline.
 - **Nom : Uto.** Dans les épisodes « Nouvelle partie », c'est aussi le prénom de l'avatar (« Tu t'appelles Uto Glass »).
 - **Un skin par épisode** (pêcheur de Tristan, légionnaire, chef opérateur, scaphandrier…).
   En fin de vidéo : « **SKIN DÉBLOQUÉ** ». Ça devient une **collection** que les gens suivent
   (« lequel la prochaine fois ? »). Elle peut nourrir une publication épinglée, la grille du profil ou de futurs produits dérivés.
 
-### L'objet à collectionner : le **sablier**
-Chaque fait marquant = un petit sablier qui scintille et s'ajoute au compteur ⏳.
-Un objet universel qui marche pour tous les thèmes et rappelle le nom de la chaîne.
+### Le **sablier**
+Le symbole de la chaîne (logo). Il n'est plus collecté à l'écran : compteur et FAIT DÉBLOQUÉ retirés le 2026-12-21 (écran trop chargé).
 
 ---
 
@@ -51,13 +50,11 @@ Les mêmes éléments reviennent dans **chaque** vidéo, pour qu'on reconnaisse 
 | **Accroche** | Le fait le plus surprenant, texte d'accroche dès l'image 0, **sans aucune UI de jeu** ([trame.md](../trame.md) §1 bis) | 0–3 s (beat 01) |
 | **▶ PRESS START** | Lance la partie une fois le spectateur accroché | début du beat 02 |
 | **Carte de niveau** | « MONDE 1 · GÉOGRAPHIE — Tristan da Cunha », le titre | beat 02 |
-| **HUD** discret | En haut à gauche : nom du niveau. En haut à droite : compteur ⏳ 0/5 | du beat 02 à la fin |
-| **Checkpoint** (drapeau) | Change d'étape : âge, date, scène du film | à chaque étape |
-| **⏳ FAIT DÉBLOQUÉ !** | Ponctue les faits forts (son + écharpe qui brille + sablier collecté) | 3 à 6 fois par vidéo |
-| **Choix / quiz** | « Tes voisins sont à… A) 240 km  B) 2 400 km » pendant 1 s, avant la réponse. Ça fait réagir en commentaire | 1 à 2 fois |
+| **HUD** discret | En haut à gauche : nom du niveau, rien d'autre | du beat 02 à la fin |
+| **Choix / quiz** | « Tes voisins sont à… A) 240 km  B) 2 400 km » pendant 1 s, avant la réponse. Ça fait réagir en commentaire | **1 fois**, seul pop-up de la vidéo |
 | **Bulles de dialogue PNJ** | Citations et répliques de personnages | si besoin |
 | **Écran de chargement + astuce** | Transition qui glisse un **mini-fait bonus** (« ASTUCE : … ») | 0 à 1 fois |
-| **NIVEAU TERMINÉ** | Bilan : ⏳ 5/5, skin débloqué | fin |
+| **NIVEAU TERMINÉ** | Skin débloqué | fin |
 | **Crédits** | Retirés de l'écran de fin (décision geo-02) : les sources restent dans `script.md` | — |
 | ~~CONTINUE ? 3… 2… 1…~~ | Retiré (décision geo-02) : la vidéo se termine sur la question finale, logo à l'écran | — |
 
@@ -79,9 +76,8 @@ Chaque format est un « mode de jeu ». Ça permet de varier sans perdre l'ident
 ## 4. Identité sonore
 
 - **Jingle de démarrage** (3 notes) sur PRESS START, toujours le même.
-- **Son « fait débloqué »** : arpège montant + scintillement. Les gens doivent pouvoir le reconnaître les yeux fermés.
+- **Son de la bonne réponse** : arpège montant + scintillement. Les gens doivent pouvoir le reconnaître les yeux fermés.
 - **Une musique par monde** (même tempo, instrumentation différente) : chiptune océan, chiptune médiéval, chiptune ciné…
-- Son de checkpoint (drapeau), son de boîte de dialogue (bips de texte, à doser pour ne pas couvrir la voix).
 
 ## 5. Ce qu'on s'interdit
 
@@ -95,5 +91,4 @@ Chaque format est un « mode de jeu ». Ça permet de varier sans perdre l'ident
 
 1. ~~Nom de la mascotte~~ → **Uto** ✅
 2. Le look de base (silhouette, couleur de l'écharpe confirmée en orange ?).
-3. Garder le compteur ⏳ visible en permanence ou seulement aux moments clés ?
-4. Le quiz « choix A/B » : à tester dès l'épisode 1 ou plus tard ?
+3. ~~Quiz « choix A/B »~~ → une fois par vidéo ✅

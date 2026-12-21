@@ -51,7 +51,8 @@ export type EpisodeDef = {
   /** voice file, relative to the video/ folder of the episode (read by tools/sync-assets.mjs) */
   voice: string;
   title: string;
-  hud: {level: string; total: number; showFrom: number};
+  /** `total`: facts counted by the hourglass counter, only for episodes made before 2026-12-21; omitted = no counter */
+  hud: {level: string; total?: number; showFrom: number};
   /**
    * The hook (docs/trame.md §1, acte 1): the text shown in the banner from frame 0, fully popped, until the end of the
    * first beat (4 to 6 words, '\n' for a 2nd line). The engine places it and keeps the HUD hidden during the hook;

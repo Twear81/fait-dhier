@@ -38,7 +38,7 @@ const Panel: React.FC<{y: number; h: number; fill?: PalKey; border?: PalKey; w?:
 
 /* ---------------- HUD (two mirrored boxes + hourglass watermark) ---------------- */
 const HUD_W = 368;
-export const Hud: React.FC<{level: string; total: number; count: number; lastIncrement: number; showFrom: number}> = ({
+export const Hud: React.FC<{level: string; total?: number; count: number; lastIncrement: number; showFrom: number}> = ({
   level, total, count, lastIncrement, showFrom,
 }) => {
   const th = useTheme();
@@ -59,23 +59,25 @@ export const Hud: React.FC<{level: string; total: number; count: number; lastInc
         </div>
         <div style={{...text(40, 'cream'), position: 'absolute', left: 104, top: 28}}>{level.toUpperCase()}</div>
       </PixelBox>
-      <PixelBox
-        x={CANVAS.w - MARGIN - HUD_W}
-        y={y}
-        w={HUD_W}
-        h={h}
-        fill="ink"
-        border={pop >= 0 && pop < 0.5 ? A : th.frame}
-        shadow={false}
-        style={{transform: `scale(${scale})`, transformOrigin: 'center'}}
-      >
-        <div style={{position: 'absolute', left: 24, top: 12}}>
-          <PixelSprite rows={HOURGLASS} legend={HOURGLASS_LEGEND} scale={8} outline={false} />
-        </div>
-        <div style={{...text(56, 'cream'), position: 'absolute', right: 32, top: 20}}>
-          <span style={{color: PAL[A]}}>{count}</span>/{total}
-        </div>
-      </PixelBox>
+      {!!total && (
+        <PixelBox
+          x={CANVAS.w - MARGIN - HUD_W}
+          y={y}
+          w={HUD_W}
+          h={h}
+          fill="ink"
+          border={pop >= 0 && pop < 0.5 ? A : th.frame}
+          shadow={false}
+          style={{transform: `scale(${scale})`, transformOrigin: 'center'}}
+        >
+          <div style={{position: 'absolute', left: 24, top: 12}}>
+            <PixelSprite rows={HOURGLASS} legend={HOURGLASS_LEGEND} scale={8} outline={false} />
+          </div>
+          <div style={{...text(56, 'cream'), position: 'absolute', right: 32, top: 20}}>
+            <span style={{color: PAL[A]}}>{count}</span>/{total}
+          </div>
+        </PixelBox>
+      )}
     </>
   );
 };
@@ -448,8 +450,8 @@ export const Bubble: React.FC<{at: number; dur: number; x: number; y: number; te
 };
 
 /* ---------------- End card (niveau terminé -> logo; the video ends right after the closing question) ---------------- */
-/** `total` = facts of the level (all unlocked). `title` replaces « NIVEAU TERMINÉ » (geo-03: « NIVEAU SAUVEGARDÉ »). No credits nor CONTINUE countdown any more (sources stay in script.md). */
-export const EndCard: React.FC<{at: number; logoAt: number; total: number; title?: string}> = ({at, logoAt, total, title = 'NIVEAU TERMINÉ'}) => {
+/** `total` = facts of the level (all unlocked), omitted = no hourglass row. `title` replaces « NIVEAU TERMINÉ » (geo-03: « NIVEAU SAUVEGARDÉ »). No credits nor CONTINUE countdown any more (sources stay in script.md). */
+export const EndCard: React.FC<{at: number; logoAt: number; total?: number; title?: string}> = ({at, logoAt, total, title = 'NIVEAU TERMINÉ'}) => {
   const th = useTheme();
   const A = th.accent;
   const {sec, f} = useSec();
@@ -466,7 +468,7 @@ export const EndCard: React.FC<{at: number; logoAt: number; total: number; title
               <div style={{...text(120, A), position: 'absolute', width: CONTENT_W, textAlign: 'center', top: 40, textShadow: `${U}px ${U}px 0 ${PAL.r3}`}}>{title}</div>
             </Panel>
           </div>
-          {t > 0.5 && (
+          {!!total && t > 0.5 && (
             <div style={{position: 'absolute', left: MARGIN, width: CONTENT_W, top: ZONE.action.y + 3 * U, display: 'flex', justifyContent: 'center', gap: 24, transform: `scale(${popScale((t - 0.5) / POP_DUR)})`}}>
               {Array.from({length: total}, (_, i) => (
                 <PixelSprite key={i} rows={HOURGLASS} legend={HOURGLASS_LEGEND} scale={8} />

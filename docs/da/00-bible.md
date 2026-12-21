@@ -12,7 +12,7 @@ L'univers de jeu (modes, grammaire du niveau, collection de skins) est décrit d
 1. **Celeste, mais avec la lumière du vrai monde.** Petits personnages expressifs, profondeur, particules, lumière douce. Couleurs naturelles, jamais fluo.
 2. **La clarté avant le détail.** Un spectateur doit comprendre chaque plan en 0,5 s sur un téléphone.
 3. **Une seule cible par plan.** Le regard sait toujours où aller. Uto est la cible quand il est à l'écran.
-4. **Le jeu raconte.** Chaque élément d'interface (checkpoint, fait débloqué, choix, inventaire…) porte une information. Aucun n'est décoratif.
+4. **Le jeu raconte.** L'écran reste presque vide : le seul pop-up est le quiz A/B, une fois par vidéo ([trame.md](../trame.md) §2 bis). Les yeux sont sur les sous-titres, l'image se comprend d'un coup d'œil.
 5. **Le mouvement ne s'arrête jamais.** Chaque plan a au moins une animation d'ambiance (vagues, nuages, particules, respiration d'Uto), au-dessus de la ligne des sous-titres.
 
 ## 2. Format technique
@@ -30,9 +30,9 @@ L'univers de jeu (modes, grammaire du niveau, collection de skins) est décrit d
 ```
   0 % ┌──────────────────────────┐
       │  marge haute             │
-  3 % │  HUD                     │  nom du niveau · compteur ⏳
+  3 % │  HUD                     │  nom du niveau
   9 % ├──────────────────────────┤
- 10 % │  BANNIÈRE                │  mot-clé, FAIT DÉBLOQUÉ, checkpoint, choix, carte de niveau
+ 10 % │  BANNIÈRE                │  texte d'accroche, quiz, carte de niveau
  22 % ├──────────────────────────┤
  23 % │                          │
       │  ACTION                  │  tout ce qui bouge et compte : Uto, PNJ, objets clés
@@ -57,7 +57,7 @@ L'univers de jeu (modes, grammaire du niveau, collection de skins) est décrit d
 |---|---|---|
 | Encre UI (boîtes) | `#1d1b1a` | fond des boîtes de texte et du HUD |
 | Crème texte | `#fbf7ee` | texte principal |
-| **Accent sablier** | `#f2a43a` | **réservé** : écharpe d'Uto, mots-clés, sablier, FAIT DÉBLOQUÉ. N'apparaît **jamais** dans les décors |
+| **Accent sablier** | `#f2a43a` | **réservé** : écharpe d'Uto, texte d'accroche, quiz, logo. N'apparaît **jamais** dans les décors |
 | Peaux | `#f1c9a5` `#d9a27c` `#a8704a` `#6b4430` | diversité réaliste selon le lieu et l'époque |
 | Neutres | `#f4f4ef` `#d8dad6` `#7a6e64` `#3e3833` `#2a2522` | neige, nuages, pierre, ombres |
 
@@ -104,7 +104,7 @@ La **v3/v4** est la bonne zone :
 | Taille | Adulte **16×24 px** logiques. Enfant ≈ 70 %, ado ≈ 85 %, âgé : même taille mais voûté. Bébé : emmailloté dans des bras, visage visible |
 | Silhouette | Tête ronde assez grande (≈ 40 % de la hauteur), corps simple, lisible en ombre chinoise |
 | Visage | Yeux de 1×2 px, bouche de 1 à 2 px. Émotions de base : neutre, joie, surprise, tristesse, peur |
-| **Écharpe orange** | Toujours présente, quel que soit le skin. Elle flotte légèrement en idle et **s'illumine** sur FAIT DÉBLOQUÉ |
+| **Écharpe orange** | Toujours présente, quel que soit le skin. Elle flotte légèrement en idle |
 | Skin | 4 à 6 couleurs max, silhouette d'Uto conservée, lisible sur le décor du monde. Un accessoire signature |
 | Animations obligatoires | idle (2–4 images, respiration, clignement), marche (4 images), réaction de surprise. Plus un **geste signature** par skin |
 | Placement | Dans la zone d'action, le plus proche de la caméra parmi les personnages, jamais coupé par l'UI |
@@ -136,11 +136,8 @@ Tous les composants vivent dans `engine/core/ui` et prennent la couleur et le ca
 | Texte d'accroche (`hook`) | bannière | beat 01, présent dès l'image 0 |
 | PRESS START (flash) | plein écran | 0,3 s, au début du beat 02 |
 | Carte de niveau | bannière | 1,5–2 s |
-| HUD (niveau + ⏳ n/N) | HUD | à partir du beat 02 |
-| Mot-clé | bannière | durée de la phrase |
-| FAIT DÉBLOQUÉ | bannière | 1,5 s, sablier qui vole vers le HUD (≤ 0,6 s) |
-| Checkpoint | bannière | 1,2 s |
-| Choix A/B | bannière | 1–1,5 s, puis la bonne réponse clignote |
+| HUD (nom du niveau) | HUD | à partir du beat 02 |
+| Quiz A/B (une fois par vidéo, seul pop-up) | bannière | 1–1,5 s, puis la bonne réponse clignote |
 | Étiquettes, bulles PNJ | action | selon le beat |
 | Sous-titres | sous-titres | toujours |
 | Écran de fin (NIVEAU TERMINÉ, logo) : la vidéo s'arrête 0,8 s après la question finale | plein écran | durée de la dernière phrase + 0,8 s |
@@ -163,7 +160,7 @@ Cadres : bordures en blocs de 8 px (la grille d'UI `U`), coin coupé, ombre port
 | Musique | ≈ −31 dB en moyenne sous la voix, remonte dans les pauses | une boucle par monde, même tempo (~100–105 BPM) |
 | SFX | ≈ −22 dB sous les pics de voix (pop et curseur : −26 dB) | **un son = un sens**, toujours le même |
 
-SFX communs : `start` (PRESS START), `fact` (fait débloqué, signature de la chaîne), `checkpoint`, `pop` (mot-clé), `select` (curseur de choix).
+SFX communs : `start` (PRESS START), `fact` (bonne réponse du quiz, signature de la chaîne), `select` (curseur de choix).
 Chaque monde peut ajouter ses propres sons d'ambiance.
 
 ## 12. Voix et texte

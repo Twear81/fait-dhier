@@ -102,7 +102,8 @@ export type EpisodeData = {
   /** path given to staticFile() */
   voice: string;
   durationSec: number;
-  hud: {level: string; total: number; showFrom: number};
+  /** `total`: facts counted by the hourglass counter, only for episodes made before 2026-12-21; omitted = no counter */
+  hud: {level: string; total?: number; showFrom: number};
   /** the hook (docs/trame.md §1, acte 1): keyword on screen from frame 0, during the first beat; absent on episodes made before the rule */
   hook?: {text: string};
   beats: Beat[];

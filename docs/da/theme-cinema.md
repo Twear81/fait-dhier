@@ -51,8 +51,9 @@ L'écharpe orange devient le foulard du technicien ou le costume du figurant. Ut
 
 ## Accroche (règle de [trame.md](../trame.md) §1 bis)
 - **Le titre du film** est dit dans le beat 01 ou écrit dans le texte d'accroche : c'est ce qui arrête le pouce, et ce que TikTok lit pour classer la vidéo en « films » et non en « jeux vidéo ».
-- **Le secret d'abord, le métier de « tu » ensuite** : « Un seul Jedi a un sabre violet. Et c'est l'acteur qui l'a exigé. », puis au beat 02 « Tu es accessoiriste sur le tournage, en 2000. »
+- **Le secret d'abord, le métier de « tu » ensuite** : « Dans Star Wars, un seul Jedi a un sabre violet. Devine pourquoi. », puis au beat 02 « Tu es accessoiriste sur le tournage, en 2000. »
 - **Image 0** : la salle de cinéma du kit avec, sur l'écran, l'objet culte (la lame violette, l'aileron du requin…), ou cet objet en gros plan.
+- **Sujet précis + suite promise** ([trame.md](../trame.md) §1 bis) : pas de « tout est faux » seul.
 - Choisir des **films connus du grand public** ([guide-sujets.md](../guide-sujets.md) §0).
 
 ## Publication

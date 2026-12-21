@@ -47,7 +47,7 @@ export default defineEpisode({
   theme: '${theme}',
   voice: '../voix/final.wav',
   title: 'Titre affiché',
-  hud: {level: 'Titre court', total: 5, showFrom: 0}, // total = nombre de faits à débloquer
+  hud: {level: 'Titre court', showFrom: 0},
   credits: ['source 1', 'source 2'], // sources de l'écran de fin (cf. fact-check de script.md)
   skin: {outfit: 'fisherman'}, // skin d'Uto du jour
   // texte d'accroche (6 mots max, \\n = 2e ligne), affiché dès l'image 0 pendant le beat 01 (docs/trame.md §1 bis)
@@ -57,6 +57,7 @@ export default defineEpisode({
   beats: (t, skin) => [
     // beat 01 = l'accroche : sa scène (l'image 0 est la vignette) et ui: [] (ni mot-clé ni UI de jeu, vérifié par npm run check)
     // beat 02 : {type: 'pressFlash', at: t.T('02').start, dur: 0.3} puis la carte de niveau ; le HUD entre seul
+    // ensuite, seule UI permise : un quiz {type: 'choice', …} (ni 'fact', ni 'checkpoint', ni 'keyword') ; puis l'écran de fin
     // {...t.spec('01'), scene, hl: [], ui: []}, un objet par beat de timeline.json
   ],
 });

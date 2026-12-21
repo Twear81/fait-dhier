@@ -50,7 +50,7 @@ Préfixes de monde : `geo`, `hist`, `cine`, `cg`. La liste qui fait foi est `eng
 
 | Couche | Contient | Peut importer |
 |---|---|---|
-| `engine/core` | Grille pixel, palette de base, zones de layout, polices, UI de jeu (HUD, sous-titres, FAIT DÉBLOQUÉ, checkpoint, choix, bulle PNJ, carte de niveau, écran de fin), rig d'Uto + âges, PNJ génériques, particules, ciels, transitions, rendu d'épisode, timing, mix audio | rien d'autre que lui-même |
+| `engine/core` | Grille pixel, palette de base, zones de layout, polices, UI de jeu (HUD, sous-titres, choix, bulle PNJ, carte de niveau, écran de fin), rig d'Uto + âges, PNJ génériques, particules, ciels, transitions, rendu d'épisode, timing, mix audio | rien d'autre que lui-même |
 | `engine/themes/<monde>` | `ThemeConfig` (couleurs, cadre d'UI, musique, libellé du monde), palette du monde, **kit de scènes réutilisables** du monde (ex. géo : carte du monde, océan, côte, village) | `core` |
 | `episodes/<slug>/video` | Beats, skin d'Uto du jour, scènes uniques | `core` + **son** thème (jamais un autre épisode) |
 
@@ -65,7 +65,8 @@ On ne modifie jamais `core` pour un besoin propre à un épisode : on ajoute un 
 - Couleurs de l'art uniquement depuis les palettes (base + monde). Pas de couleur en dur dans les scènes.
 - Zones verticales : HUD 3–9 % · bannière 10–22 % · **action 23–62 %** · sous-titres 64–76 % · bas 24 % décor seul.
   Marges horizontales symétriques de 96 px, UI centrée. Aucune animation d'ambiance derrière ni sous les sous-titres (`ambient()` dans `engine/core/scenes/shapes.ts`).
-- **Accroche** (docs/trame.md §1 bis) : le fait dès le premier mot, sans « … » ; `hook: {text}` dans `defineEpisode` (texte affiché dès l'image 0) ;
+- **Écran peu chargé** (docs/trame.md §2 bis) : un seul pop-up, le quiz A/B, une fois par vidéo ; ni FAIT DÉBLOQUÉ, ni checkpoint, ni compteur, ni mot-clé ; une idée par plan.
+- **Accroche** (docs/trame.md §1 bis) : dit le sujet **et** donne envie de rester ; le fait dès le premier mot, sans « … » ; `hook: {text}` dans `defineEpisode` (texte affiché dès l'image 0) ;
   l'image 0 est la vignette ; aucune UI de jeu (PRESS START, carte, HUD) avant le beat 02. Vidéos de 35–45 s.
 - Une seule cible visuelle par plan, et Uto est la cible quand il est à l'écran.
 - Chaque animation se termine ≥ 0,5 s avant la fin de son beat (vérifié par `npm run check`).

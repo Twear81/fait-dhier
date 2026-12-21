@@ -71,7 +71,7 @@ Passer ensuite le **test du sujet** (§0) : si une case manque, le dire franchem
 - Remplir `script.md` : beats avec leur acte, bloc « Texte envoyé au TTS » (règles du texte TTS dans `CLAUDE.md`), tableau des sources.
 - Vérifier chaque fait sur au moins une source fiable, et marquer ⚠️ ce qui reste incertain.
 - Respecter la durée et le budget de mots du mode (40 s ≈ 115–130 mots par défaut, 35–45 s).
-- Écrire l'accroche selon `docs/trame.md` §1 bis et proposer 2 ou 3 variantes à l'utilisateur.
+- Écrire l'accroche selon `docs/trame.md` §1 bis et proposer 2 ou 3 variantes à l'utilisateur, chacune disant le sujet **et** donnant envie de rester.
 - Remplir la section « Publication » (TikTok/Reels et YouTube Shorts) selon `references/publication.md`.
 - Passer la relecture de la trame (§6) avant de présenter le script.
 - **ARRÊT** : script validé.
@@ -85,7 +85,7 @@ Les télécharger dans le scratchpad, **les ouvrir et les regarder**, puis noter
 Livrer :
 - la liste des scènes, en distinguant les scènes réutilisées du kit (`engine/themes/<monde>/scenes`) et les nouvelles (dans l'épisode) ;
 - le skin d'Uto ;
-- la répartition de l'UI par beat (checkpoints, FAIT DÉBLOQUÉ, choix A/B), d'après la grammaire de `docs/da/univers.md` §2 ;
+- la place du quiz A/B (seul pop-up, une fois ; `docs/trame.md` §2 bis) et, pour chaque beat, l'idée unique montrée en grand ;
 - le still de l'image 0 (`npm run still -- <slug> 0`), une fois le code minimal en place : c'est la vignette, elle doit passer le test du pouce.
 
 **ARRÊT** : direction validée.

@@ -174,7 +174,7 @@ const bundled = (script) => {
   return r.code ? ['violations (see above)'] : [];
 };
 step('timing (all episodes)', () => bundled('tools/check-timing.ts'));
-step('hook (docs/trame.md, acte 1)', () => bundled('tools/check-hook.ts'));
+step('hook et UI (docs/trame.md, §1 bis et §2 bis)', () => bundled('tools/check-hook.ts'));
 
 console.log(failed ? `\ncheck: ${failed} step(s) failed` : '\ncheck: all good');
 process.exit(failed ? 1 : 0);

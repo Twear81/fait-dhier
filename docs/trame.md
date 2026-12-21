@@ -38,13 +38,13 @@ et une vidéo courte se revoit plus volontiers (`npm run check` avertit au-delà
 |---|---|---|---|---|---|---|
 | **1. Accroche** | 0–3 s | 0–8 % | 1 | ≈ 10 (14 max) | Arrêter le pouce : le fait le plus surprenant, **concret**, porté par le premier mot, compréhensible par quelqu'un qui n'a jamais vu la chaîne (§1 bis) | **mot-clé d'accroche dès l'image 0, rien d'autre** (pas de HUD, pas de PRESS START) |
 | **2. Lancement** | 3–6 s | 8–15 % | 1 | 8–12 | Poser le principe (« tu » : où, qui), nommer le niveau, **le chiffre d'ancrage** | PRESS START (0,3 s) puis carte de niveau ; le HUD entre |
-| **3. Installation** | 6–13 s | 15–33 % | 2 | 20–28 | Faire entrer dans la peau de « tu » : règles du monde, quotidien, premiers faits | 1–2 FAIT DÉBLOQUÉ, **choix A/B vers 9 s** |
-| **4. Montée** | 13–27 s | 33–67 % | 2–3 | 35–40 | Avancer sur **le fil** du mode (âges, heures, étapes, preuves) ; chaque fait plus fort que le précédent | checkpoints, 1–2 FAIT DÉBLOQUÉ |
-| **5. Retournement** | 27–33 s | 67–83 % | 1–2 | 18–22 | « Mais… » : l'événement, la révélation ou la contradiction qui change le regard | checkpoint ou flashback sépia, FAIT DÉBLOQUÉ |
-| **6. Chute** | 33–37 s | 83–93 % | 1 | 10–12 | Le 2ᵉ fait le plus fort, ou l'image émotionnelle qui clôt la vie, la journée, le mythe | aucun pop : on laisse respirer |
-| **7. Boucle** | 37–40 s | 93–100 % | 1 | ≤ 8 | Fermer le niveau, ouvrir le suivant : une question qui renvoie au début ou à la série | NIVEAU TERMINÉ, ⏳ n/n, SKIN DÉBLOQUÉ, logo (fin 0,8 s après la question) |
+| **3. Installation** | 6–13 s | 15–33 % | 2 | 20–28 | Faire entrer dans la peau de « tu » : règles du monde, quotidien, premiers faits | **le quiz A/B vers 9 s** (seul pop-up de la vidéo) |
+| **4. Montée** | 13–27 s | 33–67 % | 2–3 | 35–40 | Avancer sur **le fil** du mode (âges, heures, étapes, preuves) ; chaque fait plus fort que le précédent | aucune |
+| **5. Retournement** | 27–33 s | 67–83 % | 1–2 | 18–22 | « Mais… » : l'événement, la révélation ou la contradiction qui change le regard | aucune (flashback sépia possible) |
+| **6. Chute** | 33–37 s | 83–93 % | 1 | 10–12 | Le 2ᵉ fait le plus fort, ou l'image émotionnelle qui clôt la vie, la journée, le mythe | aucune : on laisse respirer |
+| **7. Boucle** | 37–40 s | 93–100 % | 1 | ≤ 8 | Fermer le niveau, ouvrir le suivant : une question qui renvoie au début ou à la série | NIVEAU TERMINÉ, SKIN DÉBLOQUÉ, logo (fin 0,8 s après la question) |
 
-Deux points de relance à ne jamais supprimer : le **choix A/B** (≈ 20–25 % de la durée), quand l'attention retombe après l'accroche,
+Deux points de relance à ne jamais supprimer : le **quiz A/B** (≈ 20–25 % de la durée), quand l'attention retombe après l'accroche,
 et le **retournement** (≈ 70 %), quand le spectateur commence à se sentir « servi ».
 
 ---
@@ -62,12 +62,21 @@ avec le sujet lui-même.
 - **Le jargon de jeu passait avant le sujet** (« Nouvelle partie. Difficulté : extrême »). Confus pour qui ne connaît pas la chaîne,
   et TikTok classait 4 vidéos sur 6 en « jeux vidéo », ce qui les montrait au mauvais public.
 
+### Retour sur les épisodes ciné (2026-12-21)
+« Dans Harry Potter, tout est faux. » nomme le sujet mais reste trop vague : on ne sait pas de quoi la vidéo va parler
+et rien ne retient après la première phrase. **L'accroche doit faire les deux :**
+- **dire le sujet** : de quoi (film, lieu, personne) et sur quoi précisément (les décors, un sabre, les noms de famille) ;
+- **donner envie de la suite** : une question ou une promesse dont la réponse n'arrive que plus tard (« Devine pourquoi. », « Et le château, c'est pire. »).
+  La promesse annonce le fait n°2 sans le donner, et la vidéo la tient à la chute.
+
 ### La règle
+0. **Sujet + envie de rester**, en une ou deux phrases courtes : « Dans Star Wars, un seul Jedi a un sabre violet. Devine pourquoi. »
+   Le texte d'accroche à l'écran porte lui aussi les deux (`SABRE VIOLET :\nQUI L'A EXIGÉ ?`).
 1. **Le premier mot prononcé porte le fait.** Pas d'introduction, pas de « … » ni de pause : la voix démarre sur l'image 0.
 2. **Un fait concret, étrange ou à fort enjeu**, qui ouvre une question (« comment ? », « pourquoi ? »). Une situation, un objet, une règle, un chiffre comparé à quelque chose de connu.
 3. **Compréhensible sans contexte** : un inconnu qui n'a jamais vu la chaîne comprend de quoi on parle. Le nom propre le plus connu du sujet (le film, la ville, la personne) est dit ou écrit dans l'accroche.
 4. **L'image 0 est une vignette** : le texte d'accroche (6 mots maximum, 2 lignes) en grand, **une seule** image qui illustre le fait, la cible en grand plan. Pas de zoom depuis une carte, pas de plan large.
-5. **Le jeu vient après** : PRESS START, carte de niveau, HUD et compteur n'apparaissent qu'au beat 02. « Tu viens de naître », « Tu es accessoiriste sur… » (le principe du mode) passent aussi au beat 02.
+5. **Le jeu vient après** : PRESS START, carte de niveau et HUD n'apparaissent qu'au beat 02. « Tu viens de naître », « Tu es accessoiriste sur… » (le principe du mode) passent aussi au beat 02.
 
 ### Ce que le moteur fait et vérifie
 Dans `video/index.ts`, l'épisode déclare `hook: {text: 'UN SEUL SABRE\nVIOLET'}` (`\n` = 2ᵉ ligne). Le moteur l'affiche dans la bannière dès l'image 0, déjà en place, jusqu'à la fin du beat 01,
@@ -116,6 +125,19 @@ le superlatif seul (« la plus isolée du monde »), le nom de lieu inconnu sans
 
 ---
 
+## 2 bis. L'écran : presque rien à lire
+
+Retour des spectateurs (2026-12-21) : **l'écran était trop chargé**. Les yeux sont sur les sous-titres la plupart du temps,
+il ne reste qu'un coup d'œil pour l'animation.
+
+- **Un seul pop-up par vidéo : le quiz A/B** (question, puis réponse). Aucun pour les modes Speedrun et Game over.
+- **Supprimés** : FAIT DÉBLOQUÉ, checkpoints, compteur ⏳ et mots-clés en bannière (hors texte d'accroche). `npm run check` les refuse.
+- **Une idée par plan, grosse et lisible d'un coup d'œil** : un sujet en grand, un mouvement. Pas d'inventaire, de jauge,
+  d'étiquettes ni de texte à lire dans le décor, sauf si c'est le fait lui-même (un seul élément, très gros).
+- Le **fil** d'un mode (§4) se raconte par la voix et par le décor (âge du personnage, lumière, lieu), sans bannière.
+
+---
+
 ## 3. Où placer chaque fait
 
 Le brief classe les faits du plus fort au plus faible. La trame leur donne une place :
@@ -131,18 +153,17 @@ Le brief classe les faits du plus fort au plus faible. La trame leur donne une p
 | Faits au-delà, ou sans image | Coupés, ou glissés dans un écran de chargement « ASTUCE : … » (0 ou 1 par vidéo) |
 | Faits ⚠️ incertains | Formulés comme tels (« on raconte que… »), jamais en accroche |
 
-Le nombre de **FAIT DÉBLOQUÉ** (3 à 6) se décide ici : un sablier par fait vraiment surprenant, pas par beat.
-Le compteur du HUD (⏳ n) annonce ce total dès le début : il crée une attente (« il en reste combien ? »).
+Aucun compteur ni pop-up de fait : un fait fort se marque par l'image (gros plan, mouvement franc), pas par une bannière (§2 bis).
 
 ---
 
 ## 4. Les variantes par mode
 
-Chaque mode garde les 7 actes, mais change **le fil** (ce qui fait avancer la vidéo et sert de checkpoint),
+Chaque mode garde les 7 actes, mais change **le fil** (ce qui fait avancer la vidéo),
 l'accroche et la boucle. Les modes eux-mêmes sont décrits dans [da/univers.md](da/univers.md) §3.
 
 ### Nouvelle partie (35–45 s) : vivre une vie
-- **Fil** : les âges de Uto (naissance → 6 ans → 16 ans → 30 ans → vieillesse). Checkpoint = un âge.
+- **Fil** : les âges de Uto (naissance → 6 ans → 16 ans → 30 ans → vieillesse). L'âge se voit sur Uto.
 - **Accroche** : la règle, l'image ou la conséquence la plus étrange du lieu (§1 bis), pas le superlatif. « Tu viens de naître à [lieu] » ouvre le beat 02 (« Normal : tu viens de naître à… »).
 - **Installation** : prénom et nom de « tu » (avec le fait qui l'explique), géographie, accès au reste du monde.
 - **Montée** : école, travail, famille ; chaque âge apporte un fait sur la société.
@@ -151,7 +172,7 @@ l'accroche et la boucle. Les modes eux-mêmes sont décrits dans [da/univers.md]
 - **Boucle** : « Où vas-tu naître la prochaine fois ? »
 
 ### Voyage dans le temps (35–45 s) : vivre une journée historique
-- **Fil** : les heures de la journée (horloge rétro, aiguilles qui reculent puis avancent). Checkpoint = une heure.
+- **Fil** : les heures de la journée (horloge rétro, aiguilles qui reculent puis avancent). L'heure se voit à la lumière.
 - **Accroche** : ce qui va arriver, dit en premier (« Dans six heures, [événement]. Et tu es [qui]. »). La date exacte passe au beat 02.
 - **Lancement** : l'horloge recule jusqu'à la date ; carte de niveau « NIVEAU [année] ».
 - **Installation** : qui tu es, ce que tu vois, manges, crains (les gens ordinaires).
@@ -161,7 +182,7 @@ l'accroche et la boucle. Les modes eux-mêmes sont décrits dans [da/univers.md]
 - **Boucle** : « À quelle date tu veux remonter la prochaine fois ? »
 
 ### Coulisses (35–45 s) : vivre un tournage ou une création
-- **Fil** : les étapes de fabrication (casting → premier jour → la scène X → montage → sortie). Checkpoint = une étape.
+- **Fil** : les étapes de fabrication (casting → premier jour → la scène X → montage → sortie). L'étape se voit au décor.
 - **Accroche** : le secret ou le problème, avec **le titre du film** (« Dans [film], [le détail que tout le monde a vu]. Et [le secret]. »). L'image 0 évoque le film (salle de cinéma du kit avec l'écran, objet culte).
 - **Lancement** : « Tu es [figurant, cascadeur, accessoiriste] sur le tournage, en [année]. » + carte de niveau.
 - **Installation** : ton métier sur le plateau, les contraintes (budget, délais, technique).
@@ -177,11 +198,11 @@ Trame resserrée en **5 actes, 60–90 mots, 5 à 7 beats**.
 |---|---|---|
 | Accroche + chrono | 0–3 s | La question ou la fausse croyance (« Tu crois que [croyance] ? ») |
 | Fausse piste | 3–8 s | Ce que tout le monde pense, présenté sérieusement |
-| Révélation | 8–16 s | Le fait, en **un seul FAIT DÉBLOQUÉ géant** |
+| Révélation | 8–16 s | Le fait, en **une seule image géante** |
 | Preuve | 16–22 s | La source ou le détail qui rend le fait indiscutable |
 | Boucle | 22–25 s | Chrono arrêté (« Fait débloqué en vingt-deux secondes ») + question pour le suivant |
 
-Pas de choix A/B (pas le temps), pas de checkpoint.
+Pas de quiz (pas le temps).
 
 ### Boss (35–45 s) : démonter un mythe ou un personnage
 - **Fil** : la barre de vie du boss. Chaque preuve est une attaque qui la fait descendre.
@@ -219,11 +240,11 @@ Même squelette, **ton sobre** ([da/univers.md](da/univers.md) §5) : pas de sci
 
 1. **Inventaire.** Lister les faits du brief avec leur rang, leur certitude et leur mécanique visuelle.
    Un fait sans mécanique visuelle descend dans le classement.
-2. **Fil et mode.** Reprendre le mode du brief et sa variante (§4). Écrire la liste des checkpoints du fil
+2. **Fil et mode.** Reprendre le mode du brief et sa variante (§4). Écrire la liste des étapes du fil
    (ex. « naissance, 6 ans, 16 ans, 1961, 30 ans, vieillesse »).
 3. **Placement.** Remplir la colonne « Acte » du tableau des beats de `script.md` avec les faits, selon le §3.
    À ce stade, une ligne par beat et 3 à 5 mots par fait, sans rédiger.
-4. **Rédaction.** Écrire la voix off beat par beat avec les règles du §2, puis le visuel et l'UI de chaque beat.
+4. **Rédaction.** Écrire la voix off beat par beat avec les règles du §2, puis le visuel de chaque beat (une idée, §2 bis).
    Compter les mots par acte et ajuster au budget du §1.
 5. **Version TTS et fact-check.** Dériver le bloc TTS (nombres en lettres, sigles épelés, « Uteau »)
    et remplir le tableau des sources, chaque fait marqué ✅ ou ⚠️.
@@ -245,7 +266,8 @@ Avant de présenter le script à l'utilisateur :
 - [ ] **Test du retournement** : y a-t-il un vrai « Mais… » qui change le regard, et un seul ?
 - [ ] **Test de la boucle** : la dernière phrase renvoie-t-elle au début ou au prochain niveau ?
 - [ ] **Budget** : total de mots dans la fourchette du mode (40 s ≈ 115–130 mots), aucun beat au-delà de 20 mots, accroche ≤ 14 mots.
-- [ ] **UI** : 3 à 6 FAIT DÉBLOQUÉ, 1 ou 2 choix A/B (sauf Speedrun et Game over), checkpoints = étapes du fil.
+- [ ] **UI** : un seul quiz A/B (aucun en Speedrun et Game over), aucun autre pop-up (§2 bis).
+- [ ] **Test du sujet et de l'envie** : après l'accroche seule, sait-on de quoi parle la vidéo, et quelle réponse on attend ?
 - [ ] **Faits** : tous ✅, ou ⚠️ formulés comme incertains.
 
 ---
@@ -253,7 +275,7 @@ Avant de présenter le script à l'utilisateur :
 ## 7. Exemple : geo-01 dans la trame
 
 [episodes/geo-01-tristan-da-cunha/script.md](../episodes/geo-01-tristan-da-cunha/script.md), mode Nouvelle partie, 13 beats.
-Écrit **avant la règle d'accroche** (§1 bis) : avec elle, le beat 01 deviendrait « Sur ton île, il n'existe que sept noms de famille. »
+Écrit **avant les règles d'accroche et d'écran** (§1 bis, §2 bis : ses checkpoints et FAIT DÉBLOQUÉ n'existent plus) : avec elle, le beat 01 deviendrait « Sur ton île, il n'existe que sept noms de famille. »
 (texte d'accroche : `7 NOMS\nPOUR TOUTE L'ÎLE`), et le beat 02 « Normal : tu viens de naître à Tristan da Cunha, deux cent quarante habitants. »
 
 | Acte | Beats | Contenu | Fil / UI |

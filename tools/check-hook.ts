@@ -13,6 +13,18 @@ const LEGACY = new Set([
   'geo-04-longyearbyen',
   'geo-05-oimiakon',
 ]);
+/** Episodes made before 2026-12-21 (FAIT DÉBLOQUÉ, checkpoints, keywords, counter). Do not add new episodes here. */
+const LEGACY_UI = new Set([
+  ...LEGACY,
+  'cine-01-sabre-violet',
+  'cine-02-plateau-repas',
+  'cine-03-jurassic-park',
+  'cine-04-soupe-titanic',
+  'cine-05-hagrid',
+  'cine-06-poudlard-faux',
+]);
+/** removed after viewer feedback: the eyes are on the captions, the only pop-up is the quiz */
+const REMOVED_UI = new Set(['fact', 'checkpoint', 'keyword']);
 /** the voice starts on the first frame */
 const FIRST_WORD_MAX = 0.3;
 /** the hook beat ends before the viewer decides to stay (target 3 s) */
@@ -32,6 +44,18 @@ for (const ep of EPISODES) {
     bad++;
     console.log(`FAIL ${ep.slug}: ${msg}`);
   };
+  if (!LEGACY_UI.has(ep.slug)) {
+    d.beats.forEach((b, n) => {
+      b.ui.forEach((u, i) => {
+        // beat 01, first element = the hook text placed by the engine
+        if (REMOVED_UI.has(u.type) && !(n === 0 && i === 0 && u.type === 'keyword')) fail(`beat ${b.id} shows « ${u.type} » (only the quiz pops up, docs/trame.md §2 bis)`);
+      });
+    });
+    const quizzes = d.beats.flatMap((b) => b.ui).filter((u) => u.type === 'choice' && u.revealAt !== undefined).length;
+    if (quizzes > 1) fail(`${quizzes} quizzes (max 1 per video)`);
+    if (!quizzes) console.log(`warn ${ep.slug}: no quiz (expected once, except Speedrun and Game over)`);
+    if (d.hud.total) fail('hud.total: the hourglass counter is removed, delete it');
+  }
   if (!d.hook) {
     if (LEGACY.has(ep.slug)) legacy++;
     else fail('no `hook` in defineEpisode (docs/trame.md §1, acte 1)');

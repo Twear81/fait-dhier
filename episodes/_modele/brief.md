@@ -6,7 +6,7 @@
 ## Express
 - **Le fait en une phrase :**
 - **Ce que le spectateur va apprendre (qu'il ne savait pas) :**
-- **L'accroche (≤ 14 mots, le fait dès le premier mot) :**
+- **L'accroche (≤ 14 mots : le sujet + ce qui donne envie de rester, le fait dès le premier mot) :**
 - **Test du sujet ([guide-sujets.md](../../docs/guide-sujets.md) §0) :** je ne savais pas ☐ · je vais le raconter ☐ · connu de tous ☐ · accroche concrète ☐ · de la matière ☐
 - **Ce qui m'a fait réagir (et quand) :**
 - **« Tu » est… (où, quand, qui) :**

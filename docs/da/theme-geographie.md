@@ -42,7 +42,7 @@ Le skin doit être **juste culturellement**, documenté par des photos de réfé
 Population réaliste du lieu (peaux, vêtements, âges). La foule sert d'échelle (« 240 habitants » = une foule visible).
 
 ## Modes privilégiés
-- **Nouvelle partie** (format phare) : tu nais quelque part, les âges sont des checkpoints.
+- **Nouvelle partie** (format phare) : tu nais quelque part, on le voit grandir.
 - **Speedrun** pour un record géographique isolé.
 
 ## Mécaniques visuelles signatures
@@ -55,7 +55,7 @@ Population réaliste du lieu (peaux, vêtements, âges). La foule sert d'échell
 | Record | Tableau des meilleurs scores |
 
 ## Transition signature
-**Zoom carte → lieu** en ouverture. Pour un changement d'âge : glissement latéral du décor avec le drapeau de checkpoint.
+**Zoom carte → lieu** en ouverture. Pour un changement d'âge : glissement latéral du décor.
 
 ## Son
 - Musique : `assets/musique/theme-geo.wav`, chiptune calme et chaleureuse (pulse doux, basse triangle), ~105 BPM.
