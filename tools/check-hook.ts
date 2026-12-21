@@ -11,7 +11,6 @@ const LEGACY = new Set([
   'geo-02-pitcairn',
   'geo-03-tuvalu',
   'geo-04-longyearbyen',
-  'geo-05-oimiakon',
 ]);
 /** Episodes made before 2026-12-21 (FAIT DÉBLOQUÉ, checkpoints, keywords, counter). Do not add new episodes here. */
 const LEGACY_UI = new Set([
