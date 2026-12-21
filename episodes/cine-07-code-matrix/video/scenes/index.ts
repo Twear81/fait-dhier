@@ -56,3 +56,7 @@ export const hookScene = (): Scene => ({
     vignette(ctx, 0.25);
   },
 });
+
+export {chefScene, closingScene, hallEndScene} from './finale';
+export {mirrorScene, turnScene} from './code';
+export {choiceScene, drawingScene, pileScene, studioScene} from './studio';

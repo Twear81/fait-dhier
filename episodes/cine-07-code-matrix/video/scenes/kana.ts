@@ -37,6 +37,8 @@ const KANA = [
 ].map((g) => g.split('|'));
 
 export const KANA_N = KANA.length;
+/** « ni » (ニ) et « ho » (ホ), pour écrire « ニホン » (le Japon) sur le tampon. */
+export const NIHON = ['.XXX.|.....|.....|.....|XXXXX', KANA[19].join('|'), KANA[27].join('|')].map((g) => g.split('|'));
 /** « su » (ス), absent du jeu de la pluie, et « shi » (シ) : l'en-tête de la page. */
 export const SUSHI = ['XXXX.|...X.|..X..|.X.X.|X...X', KANA[10].join('|')].map((g) => g.split('|'));
 
@@ -48,3 +50,6 @@ export const kana = (ctx: Ctx, n: number, x: number, y: number, k: PalKey, s = 1
 
 /** « スシ » (sushi), l'en-tête de la page de recettes. */
 export const sushiWord = (ctx: Ctx, x: number, y: number, k: PalKey, s = 1) => SUSHI.forEach((g, n) => draw(ctx, g, x + n * 7 * s, y, k, s, false));
+
+/** « ニホン » (Japon), écrit de gauche à droite. */
+export const nihonWord = (ctx: Ctx, x: number, y: number, k: PalKey, s = 1) => NIHON.forEach((g, n) => draw(ctx, g, x + n * 6 * s, y, k, s, false));

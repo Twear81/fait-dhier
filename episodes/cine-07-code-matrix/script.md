@@ -64,7 +64,7 @@ Règles : `.claude/skills/nouvel-episode/references/publication.md`. Couverture 
 ### TikTok / Reels
 - **Légende** : Matrix : le code vert vient des livres de cuisine japonais de la femme de son graphiste. Impossible pourtant d'y lire une recette. Tu le savais ?
 - **Hashtags** : #matrix #codematrix #cinema #anecdote #film
-- **Commentaire épinglé** : Sources : interview de Simon Whiteley (befores & afters, 2019) ; Snopes, qui cite CNET et Wired. Bonus : la première version du code était faite de lettres en 3D qui basculaient, et les Wachowski l'ont refusée.
+- **Commentaire épinglé** : Sources : interview de Simon Whiteley (befores & afters, 2019) ; Snopes, qui cite CNET et Wired. Bonus : la première version du code était faite de lettres en 3D qui basculaient, et les Wachowski (réalisatrices) l'ont refusée.
 
 ### YouTube Shorts
 - **Titre** : Le code vert de Matrix vient-il vraiment de recettes de sushi ?

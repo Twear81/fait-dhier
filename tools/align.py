@@ -1,7 +1,7 @@
 """Align faster-whisper word timings (voix/words.json) with the episode script.
 Usage: align.py <slug>
 
-Display words carry `|n` = number of TTS tokens they cover (e.g. TDCU|4 = "T, D, C, U").
+Display words carry `|n` = number of TTS tokens they cover (e.g. TDCU|4 = "T, D, C, U"; |0 = not spoken).
 Output: episodes/<slug>/video/timeline.json  (per beat: per-display-word timings).
 """
 import json, re, sys, unicodedata, difflib, pathlib, subprocess
@@ -130,6 +130,9 @@ for b, line in enumerate(DISPLAY):
     out = []
     cursor = sum(1 for bb, _ in tts_tokens if bb < b)
     for txt, cnt in dw:
+        if not cnt and out:  # |0: shown but not spoken (a role in brackets), lit with the word before it
+            out.append({**out[-1], "w": txt})
+            continue
         a, z = cursor, min(cursor + cnt - 1, n - 1)
         out.append({"w": txt, "start": round(tt[a][0], 3), "end": round(tt[z][1], 3)})
         cursor += cnt

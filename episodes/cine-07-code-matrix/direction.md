@@ -42,10 +42,10 @@ Réutilisé :
 | S4 | 04 | **La page** en grand, entre un scanner et un pinceau | **nouvelle** |
 | S5 | 05 | **Le pinceau** trace un grand katakana ; l'abécédaire d'enfant s'ouvre (grille de caractères) | **nouvelle** |
 | S6 | 06 | **Le code plein cadre** : il défile de côté, bascule d'un quart de tour, puis tombe en pluie | **nouvelle** (réutilise `codeRain`) |
-| S7 | 07 | **Un chiffre géant** qui se retourne comme dans un miroir | **nouvelle** |
+| S7 | 07 | **Un « 4 » géant** qui se retourne comme une feuille, en miroir | **nouvelle** |
 | S8 | 08 | **L'assiette vide** : Uto en toque devant l'écran, le code illisible | **nouvelle** |
 | S9 | 09 | **Le livre qui se referme**, couverture sans titre, scintillement | **nouvelle** |
-| S10 | 10 | **La salle de cinéma**, pluie verte sur l'écran, Uto avec des baguettes ; puis écran de fin | kit + core `endScene` |
+| S10 | 10 | **La salle de cinéma vue de derrière Uto**, assis dans son fauteuil face à la pluie verte, liseré de l'écran sur sa tête ; à « ce code », les makis tombent à l'écran et Uto en lève un au bout de ses baguettes ; puis écran de fin | kit + core `endScene` |
 
 **Promotion à surveiller** : rien pour l'instant. La pluie de code et les katakana restent dans l'épisode.
 
@@ -74,8 +74,6 @@ Réutilisé :
 
 Test du pouce : le titre, les maki et le vert qui tombe disent « Matrix + sushis » sans le son.
 
-Le still est produit avec un `video/index.ts` **provisoire** (voix muette `voix/_tmp.wav`, minutage fictif `_tmp_timeline.json`), remplacé à l'étape 6.
-
 ## 8. Références visuelles
 
 Vérifiées avant de dessiner (règle du 2026-12-16) : photos réelles, jamais de fan art.
@@ -89,8 +87,7 @@ Vérifiées avant de dessiner (règle du 2026-12-16) : photos réelles, jamais d
 | Katakana | [tableau des cinquante sons](https://commons.wikimedia.org/wiki/File:Hiragana-Katakana-Gojuuon.jpg) | traits droits et simples |
 | Abécédaire d'enfant | [Syougaku11.jpg](https://commons.wikimedia.org/wiki/File:Syougaku11.jpg) | grille de cases, un caractère par case |
 | Moniteur cathodique | [Applecolor RGB Monitor](https://commons.wikimedia.org/wiki/File:Applecolor_RGB_Monitor.jpg) | boîtier beige profond, ouïes sur le côté, cadre épais (sans logo) |
-| Station graphique | [Silicon Graphics O2](https://commons.wikimedia.org/wiki/File:Silicon_Graphics_O2_Plus.jpg) | petite tour arrondie, sous la table |
 | Scanner à plat | [Epson V850 ouvert](https://commons.wikimedia.org/wiki/File:Epson_V850_scanner_open_20230920.jpg) | caisse basse, vitre, capot relevé |
+| Toque | [Le Chef de l'Hôtel Chatham, W. Orpen](https://commons.wikimedia.org/wiki/File:William_Orpen_Le_Chef_de_l%27H%C3%B4tel_Chatham,_Paris.jpg) | haute, à plis, bandeau sur le front |
 | Pinceau | [pinceau de calligraphie](https://commons.wikimedia.org/wiki/File:CMOC_Treasures_of_Ancient_China_exhibit_-_calligraphy_brush_with_dragon_design.jpg) | long manche, touffe en pointe |
-
-La toque (S8) reste à vérifier sur photo avant d'être dessinée, à l'étape 6.
+| Spectateurs vus de dos (têtes devant l'écran, oreilles, liseré de lumière) | [Sailors watch the Christmas film « Elf », Wikimedia Commons](https://commons.wikimedia.org/wiki/File:061217-N-0336C-052_Sailors_watch_the_Christmas_film_%22Elf%22.jpg) |
