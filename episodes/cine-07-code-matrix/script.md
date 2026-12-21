@@ -10,7 +10,7 @@ Fil (étapes) : la commande → le dessin → la verticale → le miroir → le 
 
 ## Choix d'écriture
 
-- **Accroche** : variante A, validée avec le brief. « Des recettes de sushi » reprend la formule du graphiste ; « Enfin, presque » est tenu au beat 08. Le beat 01 doit tenir en 4 s (`npm run check`) : si la prise dépasse, on retire « vert » avant toute autre coupe.
+- **Accroche** : variante A, validée avec le brief. « Des recettes de sushi » reprend la formule du graphiste ; « Enfin, presque » est tenu au beat 08. Le beat 01 doit tenir en 4 s (`npm run check`). Prise retenue : la 3, avec 0,26 s de silences retirés de l’accroche (`voix/take3-court.wav`), sans accélération.
 - **Quiz** : « scanner ou redessiner ? ». La version répandue dit que les caractères ont été numérisés depuis le livre : la bonne réponse corrige donc une croyance.
 - **Crescendo de la montée** : la verticale et la pluie, puis le miroir.
 - **Coupés pour le budget** : l'essai en lettres 3D refusé et la couleur des vieux écrans IBM (le premier part dans le commentaire épinglé).
