@@ -69,13 +69,13 @@ function Install-FaitDhier {
     node tools/python.mjs -c "from faster_whisper import download_model; download_model('large-v3-turbo')"
     if ($LASTEXITCODE -ne 0) { Write-Host 'Téléchargement incomplet : il reprendra à la première vidéo.' -ForegroundColor Yellow }
 
-    Step '6/6 Clé pour la voix (OpenRouter)'
+    Step '6/6 Clé gratuite pour la voix (Google AI Studio)'
     $envFile = Join-Path $dir '.env'
-    if ((Test-Path $envFile) -and (Select-String -Path $envFile -Pattern '^OPENROUTER_API_KEY=\s*\S+' -Quiet)) { Write-Host 'déjà enregistrée' }
+    if ((Test-Path $envFile) -and (Select-String -Path $envFile -Pattern '^(GEMINI|OPENROUTER)_API_KEY=\s*\S+' -Quiet)) { Write-Host 'déjà enregistrée' }
     else {
-      Write-Host 'Crée une clé sur https://openrouter.ai/keys (il faut un peu de crédit sur le compte).'
+      Write-Host 'Crée une clé gratuite sur https://aistudio.google.com/apikey (compte Google, sans carte bancaire).'
       $key = "$(Read-Host 'Colle la clé ici puis Entrée (ou Entrée seule pour le faire plus tard)')".Trim()
-      if ($key) { [IO.File]::WriteAllText($envFile, "OPENROUTER_API_KEY=$key`n") }
+      if ($key) { [IO.File]::WriteAllText($envFile, "GEMINI_API_KEY=$key`n") }
     }
 
     Step 'Vérification'

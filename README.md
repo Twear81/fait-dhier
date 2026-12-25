@@ -18,7 +18,7 @@ uv venv -p 3.12 tools/.venv && uv pip install -p tools/.venv -r tools/requiremen
 | Commande | Rôle |
 |---|---|
 | `npm run new -- <slug>` | crée `episodes/<slug>/` depuis le modèle |
-| `npm run tts -- <slug> [--takes 3]` | nouvelles prises TTS, numérotées après les existantes (`OPENROUTER_API_KEY` dans l'environnement ou `.env`) |
+| `npm run tts -- <slug> [--takes 3]` | nouvelles prises TTS, numérotées après les existantes (`GEMINI_API_KEY`, gratuite, ou `OPENROUTER_API_KEY`, dans l'environnement ou `.env`) |
 | `npm run align -- <slug> <prise>` | atempo, Whisper, `voix/words.json`, `video/timeline.json` |
 | `npm run studio` | prévisualisation de tous les épisodes |
 | `npm run still -- <slug> <frame>` | image fixe dans `out/<slug>/` |

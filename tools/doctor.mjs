@@ -18,7 +18,7 @@ const checks = [
   ['environnement Python', fs.existsSync(PYTHON), 'uv venv -p 3.12 tools/.venv, puis uv pip install -p tools/.venv -r tools/requirements.txt'],
   ['transcription (faster-whisper)', py(['-c', 'import faster_whisper']).status === 0, 'réinstaller tools/requirements.txt ; sous Windows, installer aussi Microsoft Visual C++ Redistributable x64'],
   ['ffmpeg', py(['tools/ffmpeg_bin.py', '-version']).status === 0, 'réinstaller tools/requirements.txt'],
-  ['clé de la voix (OPENROUTER_API_KEY)', !!process.env.OPENROUTER_API_KEY || /^OPENROUTER_API_KEY=[ \t]*\S+/m.test(envFile), 'la mettre dans le fichier .env (modèle : .env.example)'],
+  ['clé de la voix (GEMINI_API_KEY, gratuite, ou OPENROUTER_API_KEY)', !!(process.env.GEMINI_API_KEY || process.env.OPENROUTER_API_KEY) || /^(GEMINI|OPENROUTER)_API_KEY=[ \t]*\S+/m.test(envFile), 'la mettre dans le fichier .env (modèle : .env.example)'],
 ];
 let missing = 0;
 for (const [name, ok, fix] of checks) {

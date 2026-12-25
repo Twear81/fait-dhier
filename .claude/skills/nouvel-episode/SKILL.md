@@ -92,7 +92,7 @@ Livrer :
 **ARRÊT** : direction validée.
 
 ### 5. Voix
-1. Lancer `npm run tts -- <slug> --takes 3`.
+1. Relire le texte TTS (le quota gratuit est de quelques prises par jour, chaque essai compte), puis lancer `npm run tts -- <slug> --takes 3`.
 2. Donner la durée et le débit de chaque prise (affichés par la commande) avec les liens. Ne pas recommander d'office la plus courte. Le débit visé est ≈ 2,9 mots/s : signaler une prise trop rapide.
 3. **ARRÊT** : l'utilisateur écoute et choisit la prise. Il vérifie aussi la prononciation des noms propres, des sigles et d'« Uto ».
 4. Lancer `npm run align -- <slug> <prise>`, qui crée `voix/final.wav`, `words.json` et `video/timeline.json`.
