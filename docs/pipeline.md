@@ -18,7 +18,7 @@ Le skill `/nouvel-episode` (`.claude/skills/nouvel-episode/`) guide ces étapes 
 
 ## Définition de « terminé » (rendu final)
 
-- [ ] `npm run check` passe (types, timing, accroche, palette, zones, imports).
+- [ ] `npm run check` passe (types, timing, accroche, palette, zones, imports, références visuelles).
 - [ ] Check-list visuelle de la [bible §13](da/00-bible.md) cochée sur les stills.
 - [ ] Prononciation vérifiée à l'écoute (noms propres, sigles, Uto).
 - [ ] Tous les faits ✅ ou marqués ⚠️ assumés dans `script.md`, avec leurs sources (plus affichées à l'écran ; le champ `credits` de `video/index.ts` reste rempli pour la description de la vidéo).

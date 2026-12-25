@@ -83,7 +83,10 @@ Passer ensuite le **test du sujet** (§0) : si une case manque, le dire franchem
 Les télécharger dans le scratchpad, **les ouvrir et les regarder**, puis noter dans `direction.md` (§ « Références ») ce qui doit se reconnaître
 (silhouette, couleurs, matières, forme du toit…) avec le lien. Ne jamais dessiner de mémoire. Relire chaque still en le comparant à ces images.
 
-Livrer :
+Le fichier est créé par `npm run new`, une ligne par élément. Ne jamais remplir une ligne sans avoir ouvert la photo : si aucune n'est trouvable, le dire à l'utilisateur et changer de plan.
+`npm run check` bloque le rendu tant que le tableau est incomplet, mais il ne juge pas la ressemblance.
+
+Livrer (dans `direction.md`) :
 - la liste des scènes, en distinguant les scènes réutilisées du kit (`engine/themes/<monde>/scenes`) et les nouvelles (dans l'épisode) ;
 - le skin d'Uto ;
 - la place du quiz A/B (seul pop-up, une fois ; `docs/trame.md` §2 bis) et, pour chaque beat, l'idée unique montrée en grand ;
@@ -108,7 +111,7 @@ Livrer :
 
 ### 7–8. Revue et itérations
 1. Faire un still par beat avec `npm run still -- <slug> <frame>`. **Ouvrir et relire chaque PNG soi-même.**
-2. Cocher la check-list de la bible §13.
+2. Comparer chaque still aux photos de `direction.md` §1, noter le résultat en §5, puis cocher la check-list de la bible §13.
 3. Lancer `npm run render -- <slug>`, qui produit `out/<slug>/<slug>_vNN.mp4`.
 4. **ARRÊT** : l'utilisateur regarde la vidéo. Chaque passe de retours donne une nouvelle version (v+1).
 

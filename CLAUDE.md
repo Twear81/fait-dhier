@@ -25,6 +25,7 @@ fait-dhier/
 │   ├── _modele/            ← modèle copié par `npm run new`
 │   └── <slug>/             ← TOUT ce qui concerne un épisode
 │       ├── brief.md        ← idée, angle, faits (rempli avec l'utilisateur)
+│       ├── direction.md    ← références visuelles (photos regardées), scènes, skin, quiz
 │       ├── script.md       ← beats, texte TTS, fact-check + sources
 │       ├── voix/           ← prises TTS (locales, non versionnées), final.wav, words.json
 │       └── video/          ← code Remotion propre à l'épisode
@@ -72,7 +73,7 @@ On ne modifie jamais `core` pour un besoin propre à un épisode : on ajoute un 
 - Une seule cible visuelle par plan, et Uto est la cible quand il est à l'écran.
 - **Personnage raccord avec le décor** : même point de vue, même échelle, assis ou posé quelque part ; jamais debout face caméra par-dessus un fond vu autrement. La dernière scène dit ce qui se passe.
 - **Noms propres** : un nom que le public ne connaît pas forcément est suivi de son rôle entre parenthèses dans le sous-titre, ex. « Les Wachowski (réalisatrices) » (`voix/display.txt`, mot affiché non prononcé noté `|0`).
-- **Références avant de dessiner (bloquant)** : pour chaque personne ou personnage évoqué, décor et objet reconnaissable, chercher des photos sur internet (œuvre, lieu réel, presse), **les ouvrir et les regarder**, puis noter dans `direction.md` § Références ce qu'on en retient, avec le lien, **avant d'écrire le code du plan** ; comparer ensuite chaque still à ces photos. Jamais de mémoire. Les références servent aux costumes, décors, accessoires et à la mise en scène ; les personnages restent des dessins originaux, pas des sosies (fiche du monde).
+- **Références avant de dessiner (bloquant)** : pour chaque personne ou personnage évoqué, décor et objet reconnaissable, chercher des photos sur internet (œuvre, lieu réel, presse), **les ouvrir et les regarder**, puis noter dans `direction.md` § Références ce qu'on en retient, avec le lien, **avant d'écrire le code du plan** ; comparer ensuite chaque still à ces photos. `npm run check` bloque le rendu si le tableau des références est vide ou sans liens. Jamais de mémoire. Les références servent aux costumes, décors, accessoires et à la mise en scène ; les personnages restent des dessins originaux, pas des sosies (fiche du monde).
 - **Chaque plan se rattache au sujet** : un personnage dans un décor de l'univers évoqué (ou du tournage), jamais un objet isolé sur un fond passe-partout.
 - Chaque animation se termine ≥ 0,5 s avant la fin de son beat (vérifié par `npm run check`).
 - L'écharpe orange d'Uto est présente sur tous les skins.
@@ -89,7 +90,7 @@ On ne modifie jamais `core` pour un besoin propre à un épisode : on ajoute un 
 | `npm run studio` | prévisualisation de tous les épisodes |
 | `npm run still -- <slug> <frame>` | image fixe dans `out/<slug>/` |
 | `npm run render -- <slug>` | vidéo dans `out/<slug>/<slug>_vNN.mp4` (numéro auto), après `check` |
-| `npm run check` | typecheck + imports + palette + zones + mondes + timing + accroche |
+| `npm run check` | typecheck + imports + palette + zones + mondes + références visuelles + timing + accroche |
 | `npm run doctor` | vérifie que l'ordinateur a tout ce qu'il faut (Node, Python, ffmpeg, clé) et dit quoi réparer |
 
 ## Poste Windows (utilisateur non technique)

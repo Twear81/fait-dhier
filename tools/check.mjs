@@ -1,9 +1,10 @@
-// npm run check : sync, typecheck, import boundaries, palette, layout, timing and hook of ALL episodes. Exit code 1 on failure.
+// npm run check : sync, typecheck, import boundaries, palette, layout, visual references, timing and hook of ALL episodes. Exit code 1 on failure.
 import {execFileSync, spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {buildSync} from 'esbuild';
+import {checkReferences} from './check-references.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 let failed = 0;
@@ -162,6 +163,9 @@ step('worlds (themes, fiches, episode prefixes)', () => {
   }
   return errs;
 });
+
+// 4d. visual references: photos listed in direction.md before drawing
+step('références visuelles (direction.md)', () => checkReferences(root));
 
 // 5-6. timing and hook of every episode (esbuild bundle of a tools/check-*.ts script, run with node)
 const bundled = (script) => {
