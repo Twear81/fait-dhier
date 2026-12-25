@@ -4,7 +4,7 @@ Usage: tts.py <slug> [--takes N]      ->  N new takes in episodes/<slug>/voix/, 
 (take1..take3 the first time, then take4..take6, ...): an existing take is never overwritten.
 The key OPENROUTER_API_KEY comes from the environment or from the .env at the repo root (never printed).
 """
-import argparse, concurrent.futures as cf, json, os, pathlib, re, sys, urllib.request, wave
+import argparse, concurrent.futures as cf, json, os, pathlib, re, sys, urllib.error, urllib.request, wave
 
 root = pathlib.Path(__file__).resolve().parents[1]
 INSTR = ("Narrateur français de vidéo courte type TikTok, accent de France métropolitaine. Ton complice, vivant et un peu amusé, "
@@ -37,7 +37,13 @@ def run(t):
     body = dict(model="google/gemini-3.8-flash-tts", voice="Charon", instructions=INSTR, input=txt, response_format="wav")
     r = urllib.request.Request("https://openrouter.ai/api/v1/audio/speech", data=json.dumps(body).encode(),
                                headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
-    (out / f"take{t}.wav").write_bytes(urllib.request.urlopen(r, timeout=300).read())
+    try:
+        audio = urllib.request.urlopen(r, timeout=300).read()
+    except urllib.error.HTTPError as e:
+        why = {401: "clé refusée : en créer une autre sur https://openrouter.ai/keys et la mettre dans .env",
+               402: "plus de crédit : en ajouter sur https://openrouter.ai/credits"}.get(e.code, e.read().decode("utf-8", "replace")[:300])
+        sys.exit(f"OpenRouter {e.code} : {why}")
+    (out / f"take{t}.wav").write_bytes(audio)
     return t
 
 
