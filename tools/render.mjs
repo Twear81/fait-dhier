@@ -11,7 +11,7 @@ if (!slug) {
   process.exit(1);
 }
 const sh = (cmd, args) => spawnSync(cmd, args, {cwd: root, stdio: 'inherit'}).status ?? 1;
-if (sh('node', ['tools/check.mjs'])) {
+if (sh(process.execPath, ['tools/check.mjs'])) {
   console.error('check failed: render cancelled');
   process.exit(1);
 }
@@ -20,6 +20,6 @@ fs.mkdirSync(dir, {recursive: true});
 // the highest vN found in the folder counts, legacy names (episode-01-v4.mp4) included
 const last = Math.max(0, ...fs.readdirSync(dir).map((f) => /v(\d+)\.mp4$/.exec(f)?.[1]).filter(Boolean).map(Number));
 const file = path.join(dir, `${slug}_v${String(last + 1).padStart(2, '0')}.mp4`);
-const code = sh(path.join(root, 'node_modules/.bin/remotion'), ['render', 'engine/entry/index.ts', slug, file, ...extra]);
+const code = sh(process.execPath, [path.join(root, 'node_modules/@remotion/cli/remotion-cli.js'), 'render', 'engine/entry/index.ts', slug, file, ...extra]);
 if (!code) console.log(`\nrendered: ${path.relative(root, file)}`);
 process.exit(code);

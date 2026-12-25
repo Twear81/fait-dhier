@@ -1,0 +1,7 @@
+# Fins de ligne LF partout, y compris sous Windows ; audio et images jamais convertis
+* text=auto eol=lf
+*.ps1 text eol=lf
+*.wav binary
+*.mp3 binary
+*.png binary
+*.jpg binary

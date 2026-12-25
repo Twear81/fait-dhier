@@ -1,6 +1,7 @@
-# Python deps of tools/ (Python 3.12). Only transcribe.py (npm run align) needs them; tts.py, align.py and gen_audio.py use the stdlib.
+# Python deps of tools/ (Python 3.12). transcribe.py (npm run align) needs them; imageio-ffmpeg brings ffmpeg when it is not in the PATH.
 # Install from the repo root:
 #   uv venv -p 3.12 tools/.venv && uv pip install -p tools/.venv -r tools/requirements.txt
 faster-whisper==1.2.1
 ctranslate2==4.9.2
 numpy==2.5.5
+imageio-ffmpeg==0.6.0

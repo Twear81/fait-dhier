@@ -3,9 +3,9 @@ import {execFileSync, spawnSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {buildSync} from 'esbuild';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const bin = (n) => path.join(root, 'node_modules/.bin', n);
 let failed = 0;
 const step = (name, fn) => {
   const errs = fn();
@@ -34,11 +34,11 @@ const walk = (dir, exts, out = []) => {
 const rel = (p) => path.relative(root, p);
 const codeFiles = [...walk(path.join(root, 'engine'), ['.ts', '.tsx']), ...walk(path.join(root, 'episodes'), ['.ts', '.tsx'])];
 
-execFileSync('node', [path.join(root, 'tools/sync-assets.mjs')], {cwd: root, stdio: 'ignore'});
+execFileSync(process.execPath, [path.join(root, 'tools/sync-assets.mjs')], {cwd: root, stdio: 'ignore'});
 
 // 1. typecheck
 step('tsc', () => {
-  const r = run(bin('tsc'), ['--noEmit', '-p', '.']);
+  const r = run(process.execPath, [path.join(root, 'node_modules/typescript/bin/tsc'), '--noEmit', '-p', '.']);
   return r.code ? r.out.split('\n').filter(Boolean) : [];
 });
 
@@ -167,9 +167,12 @@ step('worlds (themes, fiches, episode prefixes)', () => {
 const bundled = (script) => {
   const out = path.join(root, `out/.${path.basename(script, '.ts')}.cjs`);
   fs.mkdirSync(path.dirname(out), {recursive: true});
-  const b = run(bin('esbuild'), [script, '--bundle', '--platform=node', '--format=cjs', '--jsx=automatic', '--loader:.json=json', '--log-level=error', `--outfile=${out}`]);
-  if (b.code) return b.out.split('\n').filter(Boolean);
-  const r = run('node', [out]);
+  try {
+    buildSync({entryPoints: [path.join(root, script)], bundle: true, platform: 'node', format: 'cjs', jsx: 'automatic', logLevel: 'silent', outfile: out});
+  } catch (e) {
+    return String(e.message).split('\n').filter(Boolean);
+  }
+  const r = run(process.execPath, [out]);
   console.log(r.out.trim().split('\n').map((l) => '       ' + l).join('\n'));
   return r.code ? ['violations (see above)'] : [];
 };

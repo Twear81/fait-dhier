@@ -1,10 +1,10 @@
 // npm run align -- <slug> <prise> [--tempo 1.0]
 // Default tempo 1.0 (no speed-up, decision 2026-12-12: the voice must not feel rushed); too long = cut the text, not speed up.
 // <prise> = take number (voix/take<N>.wav) or a wav file name of voix/. Result: voix/final.wav, voix/words.json, video/timeline.json
-import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {python} from './python.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -22,10 +22,12 @@ if (!fs.existsSync(src)) {
   console.error(`missing ${src}`);
   process.exit(1);
 }
-const py = path.join(root, 'tools/.venv/bin/python');
-const run = (cmd, a) => execFileSync(cmd, a, {cwd: root, stdio: 'inherit'});
-run('ffmpeg', ['-y', '-v', 'error', '-i', src, '-filter:a', `atempo=${tempo}`, path.join(voix, 'final.wav')]);
-run(py, ['tools/transcribe.py', path.join(voix, 'final.wav'), path.join(voix, 'words.json')]);
+const run = (...a) => {
+  const code = python(a);
+  if (code) process.exit(code);
+};
+run('tools/ffmpeg_bin.py', '-y', '-v', 'error', '-i', src, '-filter:a', `atempo=${tempo}`, path.join(voix, 'final.wav'));
+run('tools/transcribe.py', path.join(voix, 'final.wav'), path.join(voix, 'words.json'));
 fs.mkdirSync(path.join(root, 'episodes', slug, 'video'), {recursive: true});
-run(py, ['tools/align.py', slug]);
+run('tools/align.py', slug);
 console.log(`ok: voix/final.wav, voix/words.json, video/timeline.json (atempo ${tempo})`);

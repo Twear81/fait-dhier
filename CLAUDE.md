@@ -12,6 +12,7 @@ fait-dhier/
 ├── CLAUDE.md               ← ce fichier (règles, à lire en premier)
 ├── docs/
 │   ├── PLAN.md             ← historique des décisions
+│   ├── demarrage-windows.md ← guide d'installation et d'usage pour un non-technicien
 │   ├── pipeline.md         ← étapes de production d'un épisode + définition de « terminé »
 │   ├── guide-sujets.md     ← comment creuser un sujet
 │   ├── trame.md            ← trame narrative : sujet + trame = script
@@ -69,6 +70,8 @@ On ne modifie jamais `core` pour un besoin propre à un épisode : on ajoute un 
 - **Accroche** (docs/trame.md §1 bis) : dit le sujet **et** donne envie de rester ; le fait dès le premier mot, sans « … » ; `hook: {text}` dans `defineEpisode` (texte affiché dès l'image 0) ;
   l'image 0 est la vignette ; aucune UI de jeu (PRESS START, carte, HUD) avant le beat 02. Vidéos de 35–45 s.
 - Une seule cible visuelle par plan, et Uto est la cible quand il est à l'écran.
+- **Personnage raccord avec le décor** : même point de vue, même échelle, assis ou posé quelque part ; jamais debout face caméra par-dessus un fond vu autrement. La dernière scène dit ce qui se passe.
+- **Noms propres** : un nom que le public ne connaît pas forcément est suivi de son rôle entre parenthèses dans le sous-titre, ex. « Les Wachowski (réalisatrices) » (`voix/display.txt`, mot affiché non prononcé noté `|0`).
 - **Références avant de dessiner (bloquant)** : pour chaque personne ou personnage évoqué, décor et objet reconnaissable, chercher des photos sur internet (œuvre, lieu réel, presse), **les ouvrir et les regarder**, puis noter dans `direction.md` § Références ce qu'on en retient, avec le lien, **avant d'écrire le code du plan** ; comparer ensuite chaque still à ces photos. Jamais de mémoire. Les références servent aux costumes, décors, accessoires et à la mise en scène ; les personnages restent des dessins originaux, pas des sosies (fiche du monde).
 - **Chaque plan se rattache au sujet** : un personnage dans un décor de l'univers évoqué (ou du tournage), jamais un objet isolé sur un fond passe-partout.
 - Chaque animation se termine ≥ 0,5 s avant la fin de son beat (vérifié par `npm run check`).
@@ -87,12 +90,22 @@ On ne modifie jamais `core` pour un besoin propre à un épisode : on ajoute un 
 | `npm run still -- <slug> <frame>` | image fixe dans `out/<slug>/` |
 | `npm run render -- <slug>` | vidéo dans `out/<slug>/<slug>_vNN.mp4` (numéro auto), après `check` |
 | `npm run check` | typecheck + imports + palette + zones + mondes + timing + accroche |
+| `npm run doctor` | vérifie que l'ordinateur a tout ce qu'il faut (Node, Python, ffmpeg, clé) et dit quoi réparer |
+
+## Poste Windows (utilisateur non technique)
+
+Le projet tourne aussi sous Windows, installé par `tools/windows/installer.ps1` (guide : docs/demarrage-windows.md). Sur ce poste :
+- L'utilisateur ne code pas : parler de la vidéo, pas du code. Lancer les commandes soi-même, ne jamais lui demander d'éditer un fichier. Donner le chemin complet des fichiers à écouter ou à regarder.
+- Commande qui échoue : lancer `npm run doctor` d'abord et réparer. Dans PowerShell, écrire `npm.cmd` au lieu de `npm`.
+- La clé reste dans `.env` : ne jamais la lire, l'afficher ni la demander dans la conversation (elle se saisit en relançant l'installateur).
+- Commits locaux seulement : ne pas pousser, sauf demande explicite.
+- Scripts de `tools/` : pas de chemin propre à un système (`python.mjs` pour Python, `ffmpeg_bin.py` pour ffmpeg), encodage UTF-8 explicite.
 
 ## Façon de travailler
 
 - Nouvel épisode ou nouveau monde : suivre le skill `nouvel-episode` (`.claude/skills/nouvel-episode/`), qui déroule docs/pipeline.md avec ses arrêts de validation.
 - Avant de produire un épisode : `brief.md` puis `script.md` validés par l'utilisateur (voir docs/pipeline.md). Le script s'écrit en coulant le brief dans `docs/trame.md`.
-- Skills Remotion officiels versionnés dans le repo (`.agents/skills/`, liés depuis `.claude/skills/`) : avant d'écrire ou de modifier du code Remotion, agent comme sous-agent, charger `remotion-best-practices` (routeur vers les autres). Les règles de ce fichier et de la bible DA priment sur ces skills. Mise à jour : `npx remotion skills update`.
+- Skills Remotion officiels versionnés dans le repo (`.claude/skills/remotion-*`, vrais dossiers et non des liens, pour Windows) : avant d'écrire ou de modifier du code Remotion, agent comme sous-agent, charger `remotion-best-practices` (routeur vers les autres). Les règles de ce fichier et de la bible DA priment sur ces skills. Mise à jour : `npx skills@1.7.0 add remotion-dev/skills --agent claude-code --copy --yes`.
 - Le travail de code React lourd peut être délégué à un sous-agent Sonnet avec une spec précise. La DA et la relecture des images restent chez l'agent principal.
 - Relire soi-même les stills (ouvrir les PNG) avant d'annoncer un rendu. Ne jamais déclarer « terminé » sans avoir lancé `npm run check`.
 - Commits : un commit par étape cohérente, message en français.

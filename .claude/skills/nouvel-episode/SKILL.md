@@ -70,6 +70,7 @@ Passer ensuite le **test du sujet** (§0) : si une case manque, le dire franchem
 - Lire `docs/trame.md` et appliquer sa méthode en 5 passes (§5) : le brief est coulé dans le squelette et la variante du mode.
 - Remplir `script.md` : beats avec leur acte, bloc « Texte envoyé au TTS » (règles du texte TTS dans `CLAUDE.md`), tableau des sources.
 - Vérifier chaque fait sur au moins une source fiable, et marquer ⚠️ ce qui reste incertain.
+- Repérer les noms propres peu connus : leur rôle s'affiche entre parenthèses dans le sous-titre (`CLAUDE.md`, règles DA).
 - Respecter la durée et le budget de mots du mode (40 s ≈ 115–130 mots par défaut, 35–45 s).
 - Écrire l'accroche selon `docs/trame.md` §1 bis et proposer 2 ou 3 variantes à l'utilisateur, chacune disant le sujet **et** donnant envie de rester.
 - Remplir la section « Publication » (TikTok/Reels et YouTube Shorts) selon `references/publication.md`.
@@ -92,7 +93,7 @@ Livrer :
 
 ### 5. Voix
 1. Lancer `npm run tts -- <slug> --takes 3`.
-2. Mesurer la durée de chaque prise et la donner avec les liens. Le débit visé est ≈ 2,9 mots/s : signaler une prise trop rapide.
+2. Donner la durée et le débit de chaque prise (affichés par la commande) avec les liens. Ne pas recommander d'office la plus courte. Le débit visé est ≈ 2,9 mots/s : signaler une prise trop rapide.
 3. **ARRÊT** : l'utilisateur écoute et choisit la prise. Il vérifie aussi la prononciation des noms propres, des sigles et d'« Uto ».
 4. Lancer `npm run align -- <slug> <prise>`, qui crée `voix/final.wav`, `words.json` et `video/timeline.json`.
    La voix n'est **jamais accélérée** (tempo 1.0 par défaut) : si la prise dépasse 45 s, couper du texte et régénérer.

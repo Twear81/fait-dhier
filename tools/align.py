@@ -5,11 +5,12 @@ Display words carry `|n` = number of TTS tokens they cover (e.g. TDCU|4 = "T, D,
 Output: episodes/<slug>/video/timeline.json  (per beat: per-display-word timings).
 """
 import json, re, sys, unicodedata, difflib, pathlib, subprocess
+from ffmpeg_bin import ffmpeg
 
 root = pathlib.Path(__file__).resolve().parents[1]
 ep = root / "episodes" / sys.argv[1]
-words = json.load(open(ep / "voix/words.json"))["words"]
-script = (ep / "script.md").read_text()
+words = json.load(open(ep / "voix/words.json", encoding="utf-8"))["words"]
+script = (ep / "script.md").read_text(encoding="utf-8")
 tts_block = re.search(r"## Texte envoyé au TTS.*?```\n(.*?)```", script, re.S).group(1).strip().splitlines()
 
 # Display lines (one per beat): voix/display.txt if present, else the TTS lines themselves.
@@ -21,7 +22,7 @@ def spelled(line):
     for k, v in PHONETIC.items():
         line = re.sub(rf"\b{k}\b", v, line)
     return line
-DISPLAY = [spelled(l) for l in (dfile.read_text().strip().splitlines() if dfile.exists() else tts_block)]
+DISPLAY = [spelled(l) for l in (dfile.read_text(encoding="utf-8").strip().splitlines() if dfile.exists() else tts_block)]
 
 
 def norm(t):
@@ -91,7 +92,7 @@ while k < n:
 # Whisper often starts a word inside the pause before it (or ends it inside the next pause): snap the edges
 # out of the real silences of final.wav so a caption word never lights up before it is heard.
 def silences(wav):
-    r = subprocess.run(["ffmpeg", "-i", str(wav), "-af", "silencedetect=n=-35dB:d=0.2", "-f", "null", "-"], capture_output=True, text=True)
+    r = subprocess.run([ffmpeg(), "-i", str(wav), "-af", "silencedetect=n=-35dB:d=0.2", "-f", "null", "-"], capture_output=True, encoding="utf-8", errors="replace")
     st = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", r.stderr)]
     en = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", r.stderr)]
     return list(zip(st, en))
@@ -138,6 +139,6 @@ for b, line in enumerate(DISPLAY):
         cursor += cnt
     beats.append({"id": f"{b+1:02d}", "words": out})
 # fix drift if counts mismatched: resync cursor to the beat start
-json.dump({"duration": words[-1]["end"], "beats": beats}, open(ep / "video/timeline.json", "w"), ensure_ascii=False, indent=1)
+json.dump({"duration": words[-1]["end"], "beats": beats}, open(ep / "video/timeline.json", "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
 for bt in beats:
     print(bt["id"], round(bt["words"][0]["start"], 2), round(bt["words"][-1]["end"], 2), " ".join(w["w"] for w in bt["words"])[:60])

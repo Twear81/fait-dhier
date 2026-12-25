@@ -4,7 +4,7 @@ Usage: tts.py <slug> [--takes N]      ->  N new takes in episodes/<slug>/voix/, 
 (take1..take3 the first time, then take4..take6, ...): an existing take is never overwritten.
 The key OPENROUTER_API_KEY comes from the environment or from the .env at the repo root (never printed).
 """
-import argparse, concurrent.futures as cf, json, os, pathlib, re, sys, urllib.request
+import argparse, concurrent.futures as cf, json, os, pathlib, re, sys, urllib.request, wave
 
 root = pathlib.Path(__file__).resolve().parents[1]
 INSTR = ("Narrateur français de vidéo courte type TikTok, accent de France métropolitaine. Ton complice, vivant et un peu amusé, "
@@ -19,13 +19,13 @@ a = ap.parse_args()
 key = os.environ.get("OPENROUTER_API_KEY", "")
 env = root / ".env"
 if not key and env.exists():
-    m = re.search(r"^OPENROUTER_API_KEY=(.*)$", env.read_text(), re.M)
+    m = re.search(r"^OPENROUTER_API_KEY=(.*)$", env.read_text(encoding="utf-8"), re.M)
     key = m.group(1).strip().strip("\"'") if m else ""
 if not key:
     sys.exit("OPENROUTER_API_KEY missing (environment or .env at the repo root)")
 
 ep = root / "episodes" / a.slug
-m = re.search(r"## Texte envoyé au TTS.*?```\n(.*?)```", (ep / "script.md").read_text(), re.S)
+m = re.search(r"## Texte envoyé au TTS.*?```\n(.*?)```", (ep / "script.md").read_text(encoding="utf-8"), re.S)
 if not m:
     sys.exit('no fenced block under "## Texte envoyé au TTS" in script.md')
 txt = m.group(1).strip()
@@ -45,4 +45,8 @@ existing = [int(m.group(1)) for f in out.iterdir() if (m := re.fullmatch(r"take(
 first = max(existing, default=0) + 1
 with cf.ThreadPoolExecutor(min(a.takes, 4)) as ex:
     done = list(ex.map(run, range(first, first + a.takes)))
-print("new takes:", ", ".join(f"voix/take{t}.wav" for t in done))
+words = len([w for w in txt.split() if re.search(r"\w", w)])
+for t in done:
+    with wave.open(str(out / f"take{t}.wav")) as w:
+        d = w.getnframes() / w.getframerate()
+    print(f"new take: voix/take{t}.wav  {d:.1f} s  {words / d:.2f} words/s")

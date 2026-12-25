@@ -5,9 +5,11 @@ habillée comme un jeu rétro : chaque vidéo est un niveau, Uto est la mascotte
 
 Les règles du projet (DA, 3 couches de code, commandes) sont dans [CLAUDE.md](CLAUDE.md). Le plan et la DA sont dans [docs/](docs/).
 
+**Sous Windows, sans rien connaître à la technique : suivre [docs/demarrage-windows.md](docs/demarrage-windows.md).**
+
 ## Commandes
 
-Depuis la racine, après `npm install`. Pour l'alignement (`npm run align`), il faut aussi l'environnement Python et `ffmpeg` :
+Depuis la racine, après `npm install`. Pour l'alignement (`npm run align`), il faut aussi l'environnement Python (qui apporte `ffmpeg` s'il est absent) :
 
 ```
 uv venv -p 3.12 tools/.venv && uv pip install -p tools/.venv -r tools/requirements.txt
@@ -21,6 +23,7 @@ uv venv -p 3.12 tools/.venv && uv pip install -p tools/.venv -r tools/requiremen
 | `npm run studio` | prévisualisation de tous les épisodes |
 | `npm run still -- <slug> <frame>` | image fixe dans `out/<slug>/` |
 | `npm run render -- <slug>` | `out/<slug>/<slug>_vNN.mp4` (après `check`) |
+| `npm run doctor` | vérifie l'installation et dit quoi réparer |
 | `npm run check` | typecheck, frontières d'import, palette, zones, timing de tous les épisodes |
 
 Un nouvel épisode est détecté automatiquement (`tools/sync-assets.mjs`) : aucune modification de `engine/`.
